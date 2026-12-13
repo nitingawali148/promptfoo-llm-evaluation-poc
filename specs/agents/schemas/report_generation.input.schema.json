@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QA Report Generation Agent input",
+  "type": "object",
+  "additionalProperties": false,
+  "anyOf": [
+    {"required": ["requirement_analysis"]},
+    {"required": ["test_plan"]},
+    {"required": ["test_cases"]},
+    {"required": ["security_assessment"]},
+    {"required": ["test_data"]},
+    {"required": ["execution_analysis"]},
+    {"required": ["defect_report"]},
+    {"required": ["evaluation_summary"]}
+  ],
+  "properties": {
+    "project_name": {"type": "string", "maxLength": 500},
+    "requirement_analysis": {"type": "object"},
+    "test_plan": {"type": "object"},
+    "test_cases": {"type": "object"},
+    "security_assessment": {"type": "object"},
+    "test_data": {"type": "object"},
+    "execution_analysis": {"type": "object"},
+    "defect_report": {"type": "object"},
+    "evaluation_summary": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["agent_id"],
+        "properties": {
+          "agent_id": {"type": "string"},
+          "pass_rate": {"type": ["number", "null"]},
+          "avg_score": {"type": ["number", "null"]},
+          "compliant": {"type": ["boolean", "null"]},
+          "spec_violations": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    }
+  }
+}

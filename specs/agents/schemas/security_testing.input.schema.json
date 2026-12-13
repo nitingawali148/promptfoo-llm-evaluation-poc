@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Security Testing Agent input",
+  "type": "object",
+  "required": ["target_type", "content"],
+  "additionalProperties": false,
+  "properties": {
+    "target_type": {"enum": ["requirement", "prompt", "llm_response"]},
+    "content": {"type": "string", "minLength": 5, "maxLength": 8000},
+    "context": {"type": "string", "maxLength": 2000}
+  }
+}

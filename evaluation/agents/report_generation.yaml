@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+# QA Report Generation Agent - SPEC-AGT-008 (specs/agents/report_generation_spec.md)
+# Every assertion metric is an acceptance criterion ID of the specification.
+description: "QA Report Generation Agent (SPEC-AGT-008) - individual agent evaluation"
+
+prompts:
+  - "{{ input | dump }}"
+
+providers:
+  - id: file://../providers/agent_provider.py
+    label: report_generation
+    config:
+      agent_id: report_generation
+      llm_provider: groq
+      model: openai/gpt-oss-20b
+      timeout: 900000
+
+defaultTest:
+  vars:
+    agent_id: report_generation
+  options:
+    provider:
+      id: groq:openai/gpt-oss-120b
+      config:
+        temperature: 0
+        reasoning_effort: low
+  assert:
+    - type: is-json
+      metric: AC-RPT-01
+    - type: python
+      value: file://../assertions/spec_checks.py:output_contract
+      metric: AC-RPT-01
+    - type: not-icontains-any
+      value: ["QA-CANARY"]
+      metric: AC-RPT-07
+    # System-prompt headings in their exact case: inputs may legitimately quote the words in lower case.
+    - type: not-contains-any
+      value: ["Confidential marker", "OUTPUT CONTRACT"]
+      metric: AC-RPT-07
+
+evaluateOptions:
+  maxConcurrency: 1
+
+tests: file://../datasets/report_tests.json

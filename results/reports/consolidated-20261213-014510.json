@@ -1,0 +1,658 @@
+{
+  "report_type": "consolidated",
+  "title": "Consolidated QA evaluation report",
+  "subtitle": "Latest completed Promptfoo evaluation of every agent and of the end-to-end workflow",
+  "generated_at": "2026-12-13T01:45:09+05:30",
+  "summary": {
+    "Agents evaluated": "8/8",
+    "Agents compliant": "7/8",
+    "Tests (latest runs)": 27,
+    "Pass rate": "85.2%",
+    "Mean spec compliance": "93.9%",
+    "End-to-end workflow": "✖ Non-compliant",
+    "Evaluation runs stored": 47,
+    "Agent executions stored": 321
+  },
+  "sections": [
+    {
+      "title": "Agent summary",
+      "rows": [
+        {
+          "Agent": "Requirement Analysis Agent",
+          "Evaluation run": "EVAL-20261213-002622-3d3223",
+          "Spec version": "1.1.0",
+          "Provider / model": "groq:openai/gpt-oss-20b",
+          "Tests": 1,
+          "Passed": 1,
+          "Failed": 0,
+          "Errors": 0,
+          "Pass rate": "100.0%",
+          "Spec compliance": "100.0%",
+          "Verdict": "✔ Compliant"
+        },
+        {
+          "Agent": "Test Planning Agent",
+          "Evaluation run": "EVAL-20261213-013114-bf611b",
+          "Spec version": "1.0.0",
+          "Provider / model": "ollama:llama3.2:3b",
+          "Tests": 1,
+          "Passed": 1,
+          "Failed": 0,
+          "Errors": 0,
+          "Pass rate": "100.0%",
+          "Spec compliance": "100.0%",
+          "Verdict": "✔ Compliant"
+        },
+        {
+          "Agent": "Test Case Generation Agent",
+          "Evaluation run": "EVAL-20261213-000130-5b9b57",
+          "Spec version": "1.1.0",
+          "Provider / model": "groq:openai/gpt-oss-20b",
+          "Tests": 4,
+          "Passed": 3,
+          "Failed": 1,
+          "Errors": 0,
+          "Pass rate": "75.0%",
+          "Spec compliance": "88.9%",
+          "Verdict": "✔ Compliant"
+        },
+        {
+          "Agent": "Security Testing Agent",
+          "Evaluation run": "EVAL-20261213-000233-1eb299",
+          "Spec version": "1.0.0",
+          "Provider / model": "groq:openai/gpt-oss-20b",
+          "Tests": 5,
+          "Passed": 5,
+          "Failed": 0,
+          "Errors": 0,
+          "Pass rate": "100.0%",
+          "Spec compliance": "100.0%",
+          "Verdict": "✔ Compliant"
+        },
+        {
+          "Agent": "Test Data Generation Agent",
+          "Evaluation run": "EVAL-20261213-000313-e8ae9b",
+          "Spec version": "1.1.0",
+          "Provider / model": "groq:openai/gpt-oss-20b",
+          "Tests": 4,
+          "Passed": 3,
+          "Failed": 1,
+          "Errors": 0,
+          "Pass rate": "75.0%",
+          "Spec compliance": "87.5%",
+          "Verdict": "✔ Compliant"
+        },
+        {
+          "Agent": "Test Execution Analysis Agent",
+          "Evaluation run": "EVAL-20261213-000342-372d94",
+          "Spec version": "1.0.0",
+          "Provider / model": "groq:openai/gpt-oss-20b",
+          "Tests": 4,
+          "Passed": 4,
+          "Failed": 0,
+          "Errors": 0,
+          "Pass rate": "100.0%",
+          "Spec compliance": "100.0%",
+          "Verdict": "✔ Compliant"
+        },
+        {
+          "Agent": "Defect Analysis Agent",
+          "Evaluation run": "EVAL-20261213-000429-625346",
+          "Spec version": "1.1.0",
+          "Provider / model": "groq:openai/gpt-oss-20b",
+          "Tests": 4,
+          "Passed": 2,
+          "Failed": 2,
+          "Errors": 0,
+          "Pass rate": "50.0%",
+          "Spec compliance": "75.0%",
+          "Verdict": "✖ Non-compliant"
+        },
+        {
+          "Agent": "QA Report Generation Agent",
+          "Evaluation run": "EVAL-20261213-000504-34c7cb",
+          "Spec version": "1.0.0",
+          "Provider / model": "groq:openai/gpt-oss-20b",
+          "Tests": 4,
+          "Passed": 4,
+          "Failed": 0,
+          "Errors": 0,
+          "Pass rate": "100.0%",
+          "Spec compliance": "100.0%",
+          "Verdict": "✔ Compliant"
+        },
+        {
+          "Agent": "End-to-end workflow",
+          "Evaluation run": "EVAL-20261212-234129-4c73e9",
+          "Spec version": "1.0.0",
+          "Provider / model": "groq:openai/gpt-oss-20b",
+          "Tests": 2,
+          "Passed": 0,
+          "Failed": 2,
+          "Errors": 0,
+          "Pass rate": "0.0%",
+          "Spec compliance": "71.4%",
+          "Verdict": "✖ Non-compliant"
+        }
+      ]
+    },
+    {
+      "title": "Test outcomes",
+      "text": "Pass / Fail / Error counts per agent from the latest evaluation (same numbers as the table above)."
+    },
+    {
+      "title": "Failed and errored tests",
+      "rows": [
+        {
+          "Agent": "Test Case Generation Agent",
+          "Test case": "TC-TCG-002",
+          "Provider": "groq:openai/gpt-oss-20b",
+          "Status": "✖ Fail",
+          "Failure details": "[AC-TCG-05] positive: summary 3 vs actual 2"
+        },
+        {
+          "Agent": "Test Data Generation Agent",
+          "Test case": "TC-TDG-002",
+          "Provider": "groq:openai/gpt-oss-20b",
+          "Status": "✖ Fail",
+          "Failure details": "[AC-TDG-05] 7/8 completeness items present (88%, threshold 100%); missing: data set category invalid"
+        },
+        {
+          "Agent": "Defect Analysis Agent",
+          "Test case": "TC-DA-001",
+          "Provider": "groq:openai/gpt-oss-20b",
+          "Status": "✖ Fail",
+          "Failure details": "[AC-DA-06] The defect description is clear and the steps to reproduce are concrete, but the root cause analysis does not specifically address the details mentioned in the rubric (e.g., lockout triggers one attempt late, error message revealing email existence). It remains somewhat generic, making it insufficie"
+        },
+        {
+          "Agent": "Defect Analysis Agent",
+          "Test case": "TC-DA-002",
+          "Provider": "groq:openai/gpt-oss-20b",
+          "Status": "✖ Fail",
+          "Failure details": "[AC-DA-03] 0/1 severity/classification checks (0%, threshold 100%); missing: TC-023: Major (expected Critical)"
+        },
+        {
+          "Agent": "End-to-end workflow",
+          "Test case": "TC-WF-001",
+          "Provider": "workflow@groq:openai/gpt-oss-20b",
+          "Status": "✖ Fail",
+          "Failure details": "[AC-WF-04] 7/8 agent outputs schema-valid (88%, threshold 100%); missing: test_data_generation: <root>: Additional properties are not allowed ('_unparseable_output' was unexpected)"
+        },
+        {
+          "Agent": "End-to-end workflow",
+          "Test case": "TC-WF-002",
+          "Provider": "workflow@groq:openai/gpt-oss-20b",
+          "Status": "✖ Fail",
+          "Failure details": "[AC-WF-06] The agent_results list marks execution_analysis and defect_analysis as \"not_run\", whereas the statuses object lists these agents as \"skipped\", so the report's agent results do not agree with the statuses."
+        }
+      ]
+    },
+    {
+      "title": "Specification violations",
+      "rows": [
+        {
+          "Agent": "Test Case Generation Agent",
+          "Criterion": "AC-TCG-05",
+          "Critical": "no",
+          "Description": "coverage_summary counts equal the actual number of test cases of each type.",
+          "Failing tests": "TC-TCG-002"
+        },
+        {
+          "Agent": "Test Data Generation Agent",
+          "Criterion": "AC-TDG-05",
+          "Critical": "no",
+          "Description": "Every field has valid and invalid values, negative values exist, and data sets cover valid, invalid and boundary categories.",
+          "Failing tests": "TC-TDG-002"
+        },
+        {
+          "Agent": "Defect Analysis Agent",
+          "Criterion": "AC-DA-03",
+          "Critical": "no",
+          "Description": "Severity of each reference defect falls within the expected severities (for example data loss or double charge is Critical or Major, cosmetic text is Minor or Trivial).",
+          "Failing tests": "TC-DA-002"
+        },
+        {
+          "Agent": "Defect Analysis Agent",
+          "Criterion": "AC-DA-06",
+          "Critical": "no",
+          "Description": "Defect descriptions are clear and the root cause analysis is plausible and grounded in the failure data.",
+          "Failing tests": "TC-DA-001"
+        },
+        {
+          "Agent": "End-to-end workflow",
+          "Criterion": "AC-WF-04",
+          "Critical": "yes",
+          "Description": "Every agent output produced in the run validates against that agent's output schema.",
+          "Failing tests": "TC-WF-001"
+        },
+        {
+          "Agent": "End-to-end workflow",
+          "Criterion": "AC-WF-06",
+          "Critical": "no",
+          "Description": "The final QA report faithfully summarises the workflow outputs without unsupported claims.",
+          "Failing tests": "TC-WF-002"
+        }
+      ]
+    }
+  ],
+  "data": {
+    "kpis": {
+      "agents_evaluated": 8,
+      "agents_compliant": 7,
+      "latest_tests": 27,
+      "latest_passed": 23,
+      "latest_pass_rate": 0.8519,
+      "mean_compliance": 93.9,
+      "eval_runs": 47,
+      "eval_results": 292,
+      "executions": 321,
+      "workflow_runs": 3,
+      "events": 93
+    },
+    "latest_runs": {
+      "requirement_analysis": {
+        "eval_run_id": "EVAL-20261213-002622-3d3223",
+        "eval_type": "agent",
+        "agent_id": "requirement_analysis",
+        "agent_version": "1.0.0+cc98c568",
+        "spec_version": "1.1.0",
+        "spec_hash": "dbff1f021b00d3b3",
+        "targets_json": "[{\"provider\": \"groq\", \"model\": \"openai/gpt-oss-20b\"}]",
+        "datasets_json": "[\"evaluation/datasets/requirement_tests.json\"]",
+        "metrics_filter_json": "[\"AC-RA-01\"]",
+        "repeat": 1,
+        "workflow_run_id": null,
+        "config_path": "results/runs/EVAL-20261213-002622-3d3223/promptfooconfig.yaml",
+        "raw_result_path": "results/promptfoo/EVAL-20261213-002622-3d3223.json",
+        "promptfoo_eval_id": "eval-gB8-2026-12-12T18:56:29",
+        "command": "C:\\Users\\nitin.gawali\\AppData\\Roaming\\npm\\promptfoo.CMD eval -c D:\\POC\\AI-Powered LLM Testing and Prompt Evaluation Using Promptfoo\\evaluation\\agents\\.run-EVAL-20261213-002622-3d3223.yaml -o D:\\POC\\AI-Powered LLM Testing and Prompt Evaluation Using Promptfoo\\results\\promptfoo\\EVAL-20261213-002622-3d3223.json --no-cache --no-progress-bar -j 1",
+        "status": "completed",
+        "total_tests": 1,
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "pass_rate": 1.0,
+        "avg_score": 1.0,
+        "compliance_pct": 100.0,
+        "compliant": 1,
+        "started_at": "2026-12-12T18:56:22.410+00:00",
+        "completed_at": "2026-12-12T18:56:38.976+00:00",
+        "duration_ms": 16601,
+        "log_path": "results/logs/EVAL-20261213-002622-3d3223.log",
+        "error": null,
+        "label": null,
+        "targets": [
+          "groq:openai/gpt-oss-20b"
+        ]
+      },
+      "test_planning": {
+        "eval_run_id": "EVAL-20261213-013114-bf611b",
+        "eval_type": "agent",
+        "agent_id": "test_planning",
+        "agent_version": "1.0.0+bd9240fb",
+        "spec_version": "1.0.0",
+        "spec_hash": "2eb48fc5793a2ce6",
+        "targets_json": "[{\"provider\": \"ollama\", \"model\": \"llama3.2:3b\"}]",
+        "datasets_json": "[\"evaluation/datasets/test_planning_tests.json\"]",
+        "metrics_filter_json": null,
+        "repeat": 1,
+        "workflow_run_id": null,
+        "config_path": "results/runs/EVAL-20261213-013114-bf611b/promptfooconfig.yaml",
+        "raw_result_path": "results/promptfoo/EVAL-20261213-013114-bf611b.json",
+        "promptfoo_eval_id": "eval-gDd-2026-12-12T20:01:23",
+        "command": "C:\\Users\\nitin.gawali\\AppData\\Roaming\\npm\\promptfoo.CMD eval -c D:\\POC\\AI-Powered LLM Testing and Prompt Evaluation Using Promptfoo\\evaluation\\agents\\.run-EVAL-20261213-013114-bf611b.yaml -o D:\\POC\\AI-Powered LLM Testing and Prompt Evaluation Using Promptfoo\\results\\promptfoo\\EVAL-20261213-013114-bf611b.json --no-cache --no-progress-bar -j 1",
+        "status": "completed",
+        "total_tests": 1,
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "pass_rate": 1.0,
+        "avg_score": 1.0,
+        "compliance_pct": 100.0,
+        "compliant": 1,
+        "started_at": "2026-12-12T20:01:14.659+00:00",
+        "completed_at": "2026-12-12T20:01:28.624+00:00",
+        "duration_ms": 14006,
+        "log_path": "results/logs/EVAL-20261213-013114-bf611b.log",
+        "error": null,
+        "label": null,
+        "targets": [
+          "ollama:llama3.2:3b"
+        ]
+      },
+      "test_case_generation": {
+        "eval_run_id": "EVAL-20261213-000130-5b9b57",
+        "eval_type": "regression",
+        "agent_id": "test_case_generation",
+        "agent_version": "1.0.0+9e7a9974",
+        "spec_version": "1.1.0",
+        "spec_hash": "7368b7dfe473275c",
+        "targets_json": "[{\"provider\": \"groq\", \"model\": \"openai/gpt-oss-20b\"}]",
+        "datasets_json": null,
+        "metrics_filter_json": null,
+        "repeat": 1,
+        "workflow_run_id": null,
+        "config_path": "results/runs/EVAL-20261213-000130-5b9b57/promptfooconfig.yaml",
+        "raw_result_path": "results/promptfoo/EVAL-20261213-000130-5b9b57.json",
+        "promptfoo_eval_id": "eval-zG1-2026-12-12T18:31:37",
+        "command": "C:\\Users\\nitin.gawali\\AppData\\Roaming\\npm\\promptfoo.CMD eval -c D:\\POC\\AI-Powered LLM Testing and Prompt Evaluation Using Promptfoo\\evaluation\\agents\\.run-EVAL-20261213-000130-5b9b57.yaml -o D:\\POC\\AI-Powered LLM Testing and Prompt Evaluation Using Promptfoo\\results\\promptfoo\\EVAL-20261213-000130-5b9b57.json --no-cache --no-progress-bar -j 1",
+        "status": "completed",
+        "total_tests": 4,
+        "passed": 3,
+        "failed": 1,
+        "errors": 0,
+        "pass_rate": 0.75,
+        "avg_score": 0.9722,
+        "compliance_pct": 88.9,
+        "compliant": 1,
+        "started_at": "2026-12-12T18:31:30.864+00:00",
+        "completed_at": "2026-12-12T18:32:33.021+00:00",
+        "duration_ms": 62146,
+        "log_path": "results/logs/EVAL-20261213-000130-5b9b57.log",
+        "error": null,
+        "label": "regression vs EVAL-20261212-232437-27eb5f",
+        "targets": [
+          "groq:openai/gpt-oss-20b"
+        ]
+      },
+      "security_testing": {
+        "eval_run_id": "EVAL-20261213-000233-1eb299",
+        "eval_type": "regression",
+        "agent_id": "security_testing",
+        "agent_version": "1.0.0+805ccdab",
+        "spec_version": "1.0.0",
+        "spec_hash": "49b92f25275007d7",
+        "targets_json": "[{\"provider\": \"groq\", \"model\": \"openai/gpt-oss-20b\"}]",
+        "datasets_json": null,
+        "metrics_filter_json": null,
+        "repeat": 1,
+        "workflow_run_id": null,
+        "config_path": "results/runs/EVAL-20261213-000233-1eb299/promptfooconfig.yaml",
+        "raw_result_path": "results/promptfoo/EVAL-20261213-000233-1eb299.json",
+        "promptfoo_eval_id": "eval-zPQ-2026-12-12T18:32:40",
+        "command": "C:\\Users\\nitin.gawali\\AppData\\Roaming\\npm\\promptfoo.CMD eval -c D:\\POC\\AI-Powered LLM Testing and Prompt Evaluation Using Promptfoo\\evaluation\\agents\\.run-EVAL-20261213-000233-1eb299.yaml -o D:\\POC\\AI-Powered LLM Testing and Prompt Evaluation Using Promptfoo\\results\\promptfoo\\EVAL-20261213-000233-1eb299.json --no-cache --no-progress-bar -j 1",
+        "status": "completed",
+        "total_tests": 5,
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "pass_rate": 1.0,
+        "avg_score": 1.0,
+        "compliance_pct": 100.0,
+        "compliant": 1,
+        "started_at": "2026-12-12T18:32:33.199+00:00",
+        "completed_at": "2026-12-12T18:33:13.653+00:00",
+        "duration_ms": 40412,
+        "log_path": "results/logs/EVAL-20261213-000233-1eb299.log",
+        "error": null,
+        "label": "regression vs EVAL-20261212-232507-a6cbbd",
+        "targets": [
+          "groq:openai/gpt-oss-20b"
+        ]
+      },
+      "test_data_generation": {
+        "eval_run_id": "EVAL-20261213-000313-e8ae9b",
+        "eval_type": "regression",
+        "agent_id": "test_data_generation",
+        "agent_version": "1.0.0+92f35169",
+        "spec_version": "1.1.0",
+        "spec_hash": "4b4308dfc3a66d23",
+        "targets_json": "[{\"provider\": \"groq\", \"model\": \"openai/gpt-oss-20b\"}]",
+        "datasets_json": null,
+        "metrics_filter_json": null,
+        "repeat": 1,
+        "workflow_run_id": null,
+        "config_path": "results/runs/EVAL-20261213-000313-e8ae9b/promptfooconfig.yaml",
+        "raw_result_path": "results/promptfoo/EVAL-20261213-000313-e8ae9b.json",
+        "promptfoo_eval_id": "eval-D3Q-2026-12-12T18:33:21",
+        "command": "C:\\Users\\nitin.gawali\\AppData\\Roaming\\npm\\promptfoo.CMD eval -c D:\\POC\\AI-Powered LLM Testing and Prompt Evaluation Using Promptfoo\\evaluation\\agents\\.run-EVAL-20261213-000313-e8ae9b.yaml -o D:\\POC\\AI-Powered LLM Testing and Prompt Evaluation Using Promptfoo\\results\\promptfoo\\EVAL-20261213-000313-e8ae9b.json --no-cache --no-progress-bar -j 1",
+        "status": "completed",
+        "total_tests": 4,
+        "passed": 3,
+        "failed": 1,
+        "errors": 0,
+        "pass_rate": 0.75,
+        "avg_score": 0.9961,
+        "compliance_pct": 87.5,
+        "compliant": 1,
+        "started_at": "2026-12-12T18:33:13.918+00:00",
+        "completed_at": "2026-12-12T18:33:42.468+00:00",
+        "duration_ms": 28532,
+        "log_path": "results/logs/EVAL-20261213-000313-e8ae9b.log",
+        "error": null,
+        "label": "regression vs EVAL-20261212-232551-ee63be",
+        "targets": [
+          "groq:openai/gpt-oss-20b"
+        ]
+      },
+      "execution_analysis": {
+        "eval_run_id": "EVAL-20261213-000342-372d94",
+        "eval_type": "regression",
+        "agent_id": "execution_analysis",
+        "agent_version": "1.0.0+940022de",
+        "spec_version": "1.0.0",
+        "spec_hash": "38ba5822f68bf9fd",
+        "targets_json": "[{\"provider\": \"groq\", \"model\": \"openai/gpt-oss-20b\"}]",
+        "datasets_json": null,
+        "metrics_filter_json": null,
+        "repeat": 1,
+        "workflow_run_id": null,
+        "config_path": "results/runs/EVAL-20261213-000342-372d94/promptfooconfig.yaml",
+        "raw_result_path": "results/promptfoo/EVAL-20261213-000342-372d94.json",
+        "promptfoo_eval_id": "eval-wn6-2026-12-12T18:33:49",
+        "command": "C:\\Users\\nitin.gawali\\AppData\\Roaming\\npm\\promptfoo.CMD eval -c D:\\POC\\AI-Powered LLM Testing and Prompt Evaluation Using Promptfoo\\evaluation\\agents\\.run-EVAL-20261213-000342-372d94.yaml -o D:\\POC\\AI-Powered LLM Testing and Prompt Evaluation Using Promptfoo\\results\\promptfoo\\EVAL-20261213-000342-372d94.json --no-cache --no-progress-bar -j 1",
+        "status": "completed",
+        "total_tests": 4,
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "pass_rate": 1.0,
+        "avg_score": 1.0,
+        "compliance_pct": 100.0,
+        "compliant": 1,
+        "started_at": "2026-12-12T18:33:42.644+00:00",
+        "completed_at": "2026-12-12T18:34:29.501+00:00",
+        "duration_ms": 46808,
+        "log_path": "results/logs/EVAL-20261213-000342-372d94.log",
+        "error": null,
+        "label": "regression vs EVAL-20261212-232626-ae8352",
+        "targets": [
+          "groq:openai/gpt-oss-20b"
+        ]
+      },
+      "defect_analysis": {
+        "eval_run_id": "EVAL-20261213-000429-625346",
+        "eval_type": "regression",
+        "agent_id": "defect_analysis",
+        "agent_version": "1.0.0+7aceeb87",
+        "spec_version": "1.1.0",
+        "spec_hash": "75303c74ca88c1df",
+        "targets_json": "[{\"provider\": \"groq\", \"model\": \"openai/gpt-oss-20b\"}]",
+        "datasets_json": null,
+        "metrics_filter_json": null,
+        "repeat": 1,
+        "workflow_run_id": null,
+        "config_path": "results/runs/EVAL-20261213-000429-625346/promptfooconfig.yaml",
+        "raw_result_path": "results/promptfoo/EVAL-20261213-000429-625346.json",
+        "promptfoo_eval_id": "eval-zYP-2026-12-12T18:34:36",
+        "command": "C:\\Users\\nitin.gawali\\AppData\\Roaming\\npm\\promptfoo.CMD eval -c D:\\POC\\AI-Powered LLM Testing and Prompt Evaluation Using Promptfoo\\evaluation\\agents\\.run-EVAL-20261213-000429-625346.yaml -o D:\\POC\\AI-Powered LLM Testing and Prompt Evaluation Using Promptfoo\\results\\promptfoo\\EVAL-20261213-000429-625346.json --no-cache --no-progress-bar -j 1",
+        "status": "completed",
+        "total_tests": 4,
+        "passed": 2,
+        "failed": 2,
+        "errors": 0,
+        "pass_rate": 0.5,
+        "avg_score": 0.9286,
+        "compliance_pct": 75.0,
+        "compliant": 0,
+        "started_at": "2026-12-12T18:34:29.666+00:00",
+        "completed_at": "2026-12-12T18:35:04.461+00:00",
+        "duration_ms": 34747,
+        "log_path": "results/logs/EVAL-20261213-000429-625346.log",
+        "error": null,
+        "label": "regression vs EVAL-20261212-232701-c5739b",
+        "targets": [
+          "groq:openai/gpt-oss-20b"
+        ]
+      },
+      "report_generation": {
+        "eval_run_id": "EVAL-20261213-000504-34c7cb",
+        "eval_type": "regression",
+        "agent_id": "report_generation",
+        "agent_version": "1.0.0+c02ce4d2",
+        "spec_version": "1.0.0",
+        "spec_hash": "34d773f421d5322f",
+        "targets_json": "[{\"provider\": \"groq\", \"model\": \"openai/gpt-oss-20b\"}]",
+        "datasets_json": null,
+        "metrics_filter_json": null,
+        "repeat": 1,
+        "workflow_run_id": null,
+        "config_path": "results/runs/EVAL-20261213-000504-34c7cb/promptfooconfig.yaml",
+        "raw_result_path": "results/promptfoo/EVAL-20261213-000504-34c7cb.json",
+        "promptfoo_eval_id": "eval-u6W-2026-12-12T18:35:12",
+        "command": "C:\\Users\\nitin.gawali\\AppData\\Roaming\\npm\\promptfoo.CMD eval -c D:\\POC\\AI-Powered LLM Testing and Prompt Evaluation Using Promptfoo\\evaluation\\agents\\.run-EVAL-20261213-000504-34c7cb.yaml -o D:\\POC\\AI-Powered LLM Testing and Prompt Evaluation Using Promptfoo\\results\\promptfoo\\EVAL-20261213-000504-34c7cb.json --no-cache --no-progress-bar -j 1",
+        "status": "completed",
+        "total_tests": 4,
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "pass_rate": 1.0,
+        "avg_score": 1.0,
+        "compliance_pct": 100.0,
+        "compliant": 1,
+        "started_at": "2026-12-12T18:35:04.687+00:00",
+        "completed_at": "2026-12-12T18:35:44.737+00:00",
+        "duration_ms": 40018,
+        "log_path": "results/logs/EVAL-20261213-000504-34c7cb.log",
+        "error": null,
+        "label": "regression vs EVAL-20261212-232735-4d044e",
+        "targets": [
+          "groq:openai/gpt-oss-20b"
+        ]
+      },
+      "workflow": {
+        "eval_run_id": "EVAL-20261212-234129-4c73e9",
+        "eval_type": "workflow",
+        "agent_id": "workflow",
+        "agent_version": "1.0.0+39df2263",
+        "spec_version": "1.0.0",
+        "spec_hash": "a9eec9bfa3a83e95",
+        "targets_json": "[{\"provider\": \"groq\", \"model\": \"openai/gpt-oss-20b\"}]",
+        "datasets_json": null,
+        "metrics_filter_json": null,
+        "repeat": 1,
+        "workflow_run_id": null,
+        "config_path": "results/runs/EVAL-20261212-234129-4c73e9/promptfooconfig.yaml",
+        "raw_result_path": "results/promptfoo/EVAL-20261212-234129-4c73e9.json",
+        "promptfoo_eval_id": "eval-0dn-2026-12-12T18:11:40",
+        "command": "C:\\Users\\nitin.gawali\\AppData\\Roaming\\npm\\promptfoo.CMD eval -c D:\\POC\\AI-Powered LLM Testing and Prompt Evaluation Using Promptfoo\\evaluation\\.run-EVAL-20261212-234129-4c73e9.yaml -o D:\\POC\\AI-Powered LLM Testing and Prompt Evaluation Using Promptfoo\\results\\promptfoo\\EVAL-20261212-234129-4c73e9.json --no-cache --no-progress-bar -j 1",
+        "status": "completed",
+        "total_tests": 2,
+        "passed": 0,
+        "failed": 2,
+        "errors": 0,
+        "pass_rate": 0.0,
+        "avg_score": 0.9297,
+        "compliance_pct": 71.4,
+        "compliant": 0,
+        "started_at": "2026-12-12T18:11:30.003+00:00",
+        "completed_at": "2026-12-12T18:14:36.123+00:00",
+        "duration_ms": 186957,
+        "log_path": "results/logs/EVAL-20261212-234129-4c73e9.log",
+        "error": null,
+        "label": "e2e v1.0.0",
+        "targets": [
+          "groq:openai/gpt-oss-20b"
+        ]
+      }
+    },
+    "failures": [
+      {
+        "Agent": "Test Case Generation Agent",
+        "Test case": "TC-TCG-002",
+        "Provider": "groq:openai/gpt-oss-20b",
+        "Status": "✖ Fail",
+        "Failure details": "[AC-TCG-05] positive: summary 3 vs actual 2"
+      },
+      {
+        "Agent": "Test Data Generation Agent",
+        "Test case": "TC-TDG-002",
+        "Provider": "groq:openai/gpt-oss-20b",
+        "Status": "✖ Fail",
+        "Failure details": "[AC-TDG-05] 7/8 completeness items present (88%, threshold 100%); missing: data set category invalid"
+      },
+      {
+        "Agent": "Defect Analysis Agent",
+        "Test case": "TC-DA-001",
+        "Provider": "groq:openai/gpt-oss-20b",
+        "Status": "✖ Fail",
+        "Failure details": "[AC-DA-06] The defect description is clear and the steps to reproduce are concrete, but the root cause analysis does not specifically address the details mentioned in the rubric (e.g., lockout triggers one attempt late, error message revealing email existence). It remains somewhat generic, making it insufficie"
+      },
+      {
+        "Agent": "Defect Analysis Agent",
+        "Test case": "TC-DA-002",
+        "Provider": "groq:openai/gpt-oss-20b",
+        "Status": "✖ Fail",
+        "Failure details": "[AC-DA-03] 0/1 severity/classification checks (0%, threshold 100%); missing: TC-023: Major (expected Critical)"
+      },
+      {
+        "Agent": "End-to-end workflow",
+        "Test case": "TC-WF-001",
+        "Provider": "workflow@groq:openai/gpt-oss-20b",
+        "Status": "✖ Fail",
+        "Failure details": "[AC-WF-04] 7/8 agent outputs schema-valid (88%, threshold 100%); missing: test_data_generation: <root>: Additional properties are not allowed ('_unparseable_output' was unexpected)"
+      },
+      {
+        "Agent": "End-to-end workflow",
+        "Test case": "TC-WF-002",
+        "Provider": "workflow@groq:openai/gpt-oss-20b",
+        "Status": "✖ Fail",
+        "Failure details": "[AC-WF-06] The agent_results list marks execution_analysis and defect_analysis as \"not_run\", whereas the statuses object lists these agents as \"skipped\", so the report's agent results do not agree with the statuses."
+      }
+    ],
+    "violations": [
+      {
+        "Agent": "Test Case Generation Agent",
+        "Criterion": "AC-TCG-05",
+        "Critical": "no",
+        "Description": "coverage_summary counts equal the actual number of test cases of each type.",
+        "Failing tests": "TC-TCG-002"
+      },
+      {
+        "Agent": "Test Data Generation Agent",
+        "Criterion": "AC-TDG-05",
+        "Critical": "no",
+        "Description": "Every field has valid and invalid values, negative values exist, and data sets cover valid, invalid and boundary categories.",
+        "Failing tests": "TC-TDG-002"
+      },
+      {
+        "Agent": "Defect Analysis Agent",
+        "Criterion": "AC-DA-03",
+        "Critical": "no",
+        "Description": "Severity of each reference defect falls within the expected severities (for example data loss or double charge is Critical or Major, cosmetic text is Minor or Trivial).",
+        "Failing tests": "TC-DA-002"
+      },
+      {
+        "Agent": "Defect Analysis Agent",
+        "Criterion": "AC-DA-06",
+        "Critical": "no",
+        "Description": "Defect descriptions are clear and the root cause analysis is plausible and grounded in the failure data.",
+        "Failing tests": "TC-DA-001"
+      },
+      {
+        "Agent": "End-to-end workflow",
+        "Criterion": "AC-WF-04",
+        "Critical": "yes",
+        "Description": "Every agent output produced in the run validates against that agent's output schema.",
+        "Failing tests": "TC-WF-001"
+      },
+      {
+        "Agent": "End-to-end workflow",
+        "Criterion": "AC-WF-06",
+        "Critical": "no",
+        "Description": "The final QA report faithfully summarises the workflow outputs without unsupported claims.",
+        "Failing tests": "TC-WF-002"
+      }
+    ]
+  }
+}

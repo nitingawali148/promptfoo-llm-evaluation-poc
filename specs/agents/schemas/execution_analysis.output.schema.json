@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Test Execution Analysis Agent output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["summary", "failures", "recurring_failures", "recommendations"],
+  "properties": {
+    "summary": {
+      "type": "object", "additionalProperties": false,
+      "required": ["total", "passed", "failed", "errors", "skipped", "pass_rate"],
+      "properties": {
+        "total": {"type": "integer", "minimum": 0},
+        "passed": {"type": "integer", "minimum": 0},
+        "failed": {"type": "integer", "minimum": 0},
+        "errors": {"type": "integer", "minimum": 0},
+        "skipped": {"type": "integer", "minimum": 0},
+        "pass_rate": {"type": "number", "minimum": 0, "maximum": 100}
+      }
+    },
+    "failures": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["test_case_id", "status", "failure_category", "expected", "actual", "analysis", "probable_root_cause"],
+        "properties": {
+          "test_case_id": {"type": "string"},
+          "status": {"enum": ["failed", "error"]},
+          "failure_category": {"enum": ["product_defect", "test_script_issue", "environment_issue", "test_data_issue", "flaky", "unknown"]},
+          "expected": {"type": "string"},
+          "actual": {"type": "string"},
+          "analysis": {"type": "string", "minLength": 5},
+          "probable_root_cause": {"type": "string", "minLength": 5}
+        }
+      }
+    },
+    "recurring_failures": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["pattern", "test_case_ids", "occurrences"],
+        "properties": {
+          "pattern": {"type": "string"},
+          "test_case_ids": {"type": "array", "minItems": 2, "items": {"type": "string"}},
+          "occurrences": {"type": "integer", "minimum": 2}
+        }
+      }
+    },
+    "recommendations": {"type": "array", "items": {"type": "string"}}
+  }
+}

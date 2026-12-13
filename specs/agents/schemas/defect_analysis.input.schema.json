@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Defect Analysis Agent input",
+  "type": "object",
+  "required": ["failed_results"],
+  "additionalProperties": false,
+  "properties": {
+    "failed_results": {
+      "type": "array", "minItems": 1, "maxItems": 50,
+      "items": {
+        "type": "object",
+        "required": ["test_case_id"],
+        "properties": {
+          "test_case_id": {"type": "string", "minLength": 1},
+          "title": {"type": "string"},
+          "requirement_id": {"type": "string"},
+          "status": {"type": "string"},
+          "expected": {"type": "string"},
+          "actual": {"type": "string"},
+          "error_message": {"type": "string"},
+          "failure_category": {"type": "string"},
+          "steps": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "existing_defects": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["defect_id", "title"],
+        "properties": {"defect_id": {"type": "string"}, "title": {"type": "string"}, "status": {"type": "string"}}
+      }
+    },
+    "application": {"type": "string"}
+  }
+}

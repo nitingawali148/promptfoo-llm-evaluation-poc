@@ -1,0 +1,2 @@
+agent_id,provider_label,tests,passed,errors,avg_score,avg_compliance,avg_latency_ms,avg_tokens,runs,pass_rate
+test_case_generation,groq:openai/gpt-oss-20b,4,1,0,0.925,0.9028,4603.75,1230.5,1,0.25

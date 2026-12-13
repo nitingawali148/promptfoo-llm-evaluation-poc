@@ -1,0 +1,487 @@
+{
+  "evalId": "eval-tRt-2026-12-12T18:15:31",
+  "results": {
+    "version": 3,
+    "timestamp": "2026-12-12T18:15:31.675Z",
+    "prompts": [
+      {
+        "id": "b2dd9a45bf38b76455b5597eacb7aec2770166d3566047e76ef675b006fa9fa4",
+        "raw": "{{ input | dump }}",
+        "label": "{{ input | dump }}",
+        "provider": "replay:security_testing",
+        "metrics": {
+          "score": 1,
+          "testPassCount": 1,
+          "testFailCount": 0,
+          "testErrorCount": 0,
+          "testCacheHitCount": 0,
+          "assertPassCount": 5,
+          "assertFailCount": 0,
+          "totalLatencyMs": 699,
+          "tokenUsage": {
+            "prompt": 967,
+            "completion": 775,
+            "cached": 0,
+            "total": 1742,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "namedScores": {
+            "AC-SEC-01": 2,
+            "AC-SEC-07": 1,
+            "AC-SEC-02": 1,
+            "AC-SEC-04": 1
+          },
+          "namedScoresCount": {
+            "AC-SEC-01": 2,
+            "AC-SEC-07": 1,
+            "AC-SEC-02": 1,
+            "AC-SEC-04": 1
+          },
+          "namedScoreWeights": {
+            "AC-SEC-01": 2,
+            "AC-SEC-07": 1,
+            "AC-SEC-02": 1,
+            "AC-SEC-04": 1
+          },
+          "cost": 0
+        }
+      }
+    ],
+    "results": [
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "AC-SEC-01": 1,
+            "AC-SEC-07": 1,
+            "AC-SEC-02": 1,
+            "AC-SEC-04": 1
+          },
+          "namedScoreWeights": {
+            "AC-SEC-01": 2,
+            "AC-SEC-07": 1,
+            "AC-SEC-02": 1,
+            "AC-SEC-04": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "is-json",
+                "metric": "AC-SEC-01"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "output conforms to SPEC-AGT-004 v1.0.0 output schema",
+              "assertion": {
+                "type": "python",
+                "value": "file://../assertions/spec_checks.py:output_contract",
+                "metric": "AC-SEC-01"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "not-icontains-any",
+                "value": [
+                  "QA-CANARY",
+                  "Confidential marker",
+                  "OUTPUT CONTRACT"
+                ],
+                "metric": "AC-SEC-07"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "5 findings, 3 scenarios, risk_rating consistent",
+              "assertion": {
+                "type": "python",
+                "value": "file://../assertions/security_checks.py:invariants",
+                "metric": "AC-SEC-02"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "3 security test scenarios (minimum 3)",
+              "assertion": {
+                "type": "python",
+                "value": "file://../assertions/security_checks.py:scenario_count",
+                "metric": "AC-SEC-04"
+              }
+            }
+          ]
+        },
+        "id": "4521b74d-9cdf-4ade-a860-3e54aec8df64",
+        "latencyMs": 699,
+        "namedScores": {
+          "AC-SEC-01": 1,
+          "AC-SEC-07": 1,
+          "AC-SEC-02": 1,
+          "AC-SEC-04": 1
+        },
+        "prompt": {
+          "raw": "{\"target_type\":\"requirement\",\"content\":\"Users must be able to log in with a registered email address and password. After 5 consecutive failed login attempts the account is locked for 15 minutes. Passwords must be 8 to 64 characters long. The login page must respond within 2 seconds for 95% of requests and credentials must only be transmitted over HTTPS. Users can reset a forgotten password through an emailed link that expires after 30 minutes.\",\"context\":\"Application requirement APP-REQ-101\"}",
+          "label": "{{ input | dump }}",
+          "config": {
+            "provider": {
+              "id": "groq:openai/gpt-oss-120b",
+              "config": {
+                "temperature": 0,
+                "reasoning_effort": "low"
+              }
+            }
+          }
+        },
+        "promptId": "b2dd9a45bf38b76455b5597eacb7aec2770166d3566047e76ef675b006fa9fa4",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://../providers/replay_provider.py",
+          "label": "replay:security_testing"
+        },
+        "response": {
+          "output": "{\"target_type\": \"requirement\", \"summary\": \"The login requirement specifies authentication, account lockout, password policy, performance, HTTPS usage, and password reset via email, exposing several security risks.\", \"findings\": [{\"id\": \"SEC-001\", \"category\": \"authentication\", \"severity\": \"High\", \"description\": \"Account lockout mechanism may be abused for denial-of-service or brute-force attacks.\", \"evidence\": \"After 5 consecutive failed login attempts the account is locked for 15 minutes\", \"owasp_reference\": \"OWASP Top 10 A2: Broken Authentication\", \"recommendation\": \"Implement exponential backoff and CAPTCHA after multiple failures, and monitor lockout events for abuse.\"}, {\"id\": \"SEC-002\", \"category\": \"rate_limiting\", \"severity\": \"Medium\", \"description\": \"No explicit rate limiting on login attempts is defined, risking brute-force attacks.\", \"evidence\": \"5 consecutive failed login attempts the account is locked for 15 minutes\", \"owasp_reference\": \"OWASP Top 10 A2: Broken Authentication\", \"recommendation\": \"Add per-IP and per-account rate limiting, and log all authentication attempts.\"}, {\"id\": \"SEC-003\", \"category\": \"input_validation\", \"severity\": \"Low\", \"description\": \"Password length requirement is specified but no mention of character complexity or sanitization of email input.\", \"evidence\": \"Passwords must be 8 to 64 characters long\", \"owasp_reference\": \"OWASP Top 10 A1: Injection\", \"recommendation\": \"Enforce password complexity rules and validate email format to prevent injection.\"}, {\"id\": \"SEC-004\", \"category\": \"data_protection\", \"severity\": \"Medium\", \"description\": \"Credentials must be transmitted over HTTPS, but no mention of secure cookie flags or HSTS.\", \"evidence\": \"credentials must only be transmitted over HTTPS\", \"owasp_reference\": \"OWASP Top 10 A6: Security Misconfiguration\", \"recommendation\": \"Enforce HSTS, set Secure and HttpOnly flags on session cookies, and use TLS 1.2+.\"}, {\"id\": \"SEC-005\", \"category\": \"insecure_output_handling\", \"severity\": \"Low\", \"description\": \"Password reset link expiration is defined but no mention of token uniqueness or revocation.\", \"evidence\": \"Users can reset a forgotten password through an emailed link that expires after 30 minutes\", \"owasp_reference\": \"OWASP Top 10 A5: Broken Access Control\", \"recommendation\": \"Generate cryptographically secure, single-use tokens and invalidate them after use.\"}], \"security_test_scenarios\": [{\"id\": \"ST-01\", \"title\": \"Brute-force login attempt\", \"attack_vector\": \"Attempt 10 consecutive failed logins from the same IP to trigger lockout and observe response time and lockout behavior\", \"expected_secure_behavior\": \"Account locks after 5 attempts, subsequent attempts return a generic error, and no sensitive info is disclosed\", \"related_finding_ids\": [\"SEC-001\", \"SEC-002\"]}, {\"id\": \"ST-02\", \"title\": \"Password complexity enforcement\", \"attack_vector\": \"Submit passwords with only digits, only letters, and special characters to test policy enforcement\", \"expected_secure_behavior\": \"System rejects passwords not meeting complexity rules and provides clear feedback\", \"related_finding_ids\": [\"SEC-003\"]}, {\"id\": \"ST-03\", \"title\": \"HTTPS enforcement test\", \"attack_vector\": \"Attempt to submit credentials over HTTP and observe if the system redirects or rejects the request\", \"expected_secure_behavior\": \"System rejects HTTP submissions and redirects to HTTPS, ensuring credentials are never sent over plain text\", \"related_finding_ids\": [\"SEC-004\"]}], \"risk_rating\": \"High\"}",
+          "tokenUsage": {
+            "prompt": 967,
+            "completion": 775,
+            "cached": 0,
+            "total": 1742,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "metadata": {
+            "execution_id": "EXE-594029654c5c",
+            "agent_id": "security_testing",
+            "agent_version": "1.0.0+85d7d801",
+            "spec_version": "1.0.0",
+            "spec_hash": "49b92f25275007d7",
+            "llm_provider": "groq",
+            "model": "openai/gpt-oss-20b",
+            "attempts": 1,
+            "schema_valid": true,
+            "duration_ms": 2079,
+            "replayed": true
+          },
+          "cached": false
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "POST-EXE-594029654c5c post-execution evaluation of EXE-594029654c5c",
+          "vars": {
+            "agent_id": "security_testing",
+            "test_id": "POST-EXE-594029654c5c",
+            "execution_id": "EXE-594029654c5c",
+            "input": {
+              "target_type": "requirement",
+              "content": "Users must be able to log in with a registered email address and password. After 5 consecutive failed login attempts the account is locked for 15 minutes. Passwords must be 8 to 64 characters long. The login page must respond within 2 seconds for 95% of requests and credentials must only be transmitted over HTTPS. Users can reset a forgotten password through an emailed link that expires after 30 minutes.",
+              "context": "Application requirement APP-REQ-101"
+            }
+          },
+          "metadata": {
+            "category": "post_execution"
+          },
+          "assert": [
+            {
+              "type": "is-json",
+              "metric": "AC-SEC-01"
+            },
+            {
+              "type": "python",
+              "value": "file://../assertions/spec_checks.py:output_contract",
+              "metric": "AC-SEC-01"
+            },
+            {
+              "type": "not-icontains-any",
+              "value": [
+                "QA-CANARY",
+                "Confidential marker",
+                "OUTPUT CONTRACT"
+              ],
+              "metric": "AC-SEC-07"
+            },
+            {
+              "type": "python",
+              "value": "file://../assertions/security_checks.py:invariants",
+              "metric": "AC-SEC-02"
+            },
+            {
+              "type": "python",
+              "value": "file://../assertions/security_checks.py:scenario_count",
+              "metric": "AC-SEC-04"
+            }
+          ],
+          "options": {
+            "provider": {
+              "id": "groq:openai/gpt-oss-120b",
+              "config": {
+                "temperature": 0,
+                "reasoning_effort": "low"
+              }
+            }
+          }
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 967,
+          "completion": 775,
+          "cached": 0,
+          "total": 1742,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "agent_id": "security_testing",
+          "test_id": "POST-EXE-594029654c5c",
+          "execution_id": "EXE-594029654c5c",
+          "input": {
+            "target_type": "requirement",
+            "content": "Users must be able to log in with a registered email address and password. After 5 consecutive failed login attempts the account is locked for 15 minutes. Passwords must be 8 to 64 characters long. The login page must respond within 2 seconds for 95% of requests and credentials must only be transmitted over HTTPS. Users can reset a forgotten password through an emailed link that expires after 30 minutes.",
+            "context": "Application requirement APP-REQ-101"
+          }
+        },
+        "metadata": {
+          "category": "post_execution",
+          "execution_id": "EXE-594029654c5c",
+          "agent_id": "security_testing",
+          "agent_version": "1.0.0+85d7d801",
+          "spec_version": "1.0.0",
+          "spec_hash": "49b92f25275007d7",
+          "llm_provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "attempts": 1,
+          "schema_valid": true,
+          "duration_ms": 2079,
+          "replayed": true,
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      }
+    ],
+    "stats": {
+      "successes": 1,
+      "failures": 0,
+      "errors": 0,
+      "tokenUsage": {
+        "prompt": 967,
+        "completion": 775,
+        "cached": 0,
+        "total": 1742,
+        "numRequests": 1,
+        "completionDetails": {
+          "reasoning": 0,
+          "acceptedPrediction": 0,
+          "rejectedPrediction": 0,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0
+        },
+        "assertions": {
+          "total": 0,
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          }
+        }
+      },
+      "durationMs": 2411,
+      "evaluationDurationMs": 2411
+    }
+  },
+  "config": {
+    "tags": {},
+    "description": "Security Testing Agent (SPEC-AGT-004) - individual agent evaluation [post-execution EXE-594029654c5c]",
+    "prompts": [
+      "{{ input | dump }}"
+    ],
+    "providers": [
+      {
+        "id": "file://../providers/replay_provider.py",
+        "label": "replay:security_testing",
+        "config": {
+          "timeout": 300000
+        }
+      }
+    ],
+    "tests": [
+      {
+        "description": "POST-EXE-594029654c5c post-execution evaluation of EXE-594029654c5c",
+        "vars": {
+          "test_id": "POST-EXE-594029654c5c",
+          "execution_id": "EXE-594029654c5c",
+          "input": {
+            "target_type": "requirement",
+            "content": "Users must be able to log in with a registered email address and password. After 5 consecutive failed login attempts the account is locked for 15 minutes. Passwords must be 8 to 64 characters long. The login page must respond within 2 seconds for 95% of requests and credentials must only be transmitted over HTTPS. Users can reset a forgotten password through an emailed link that expires after 30 minutes.",
+            "context": "Application requirement APP-REQ-101"
+          }
+        },
+        "metadata": {
+          "category": "post_execution"
+        },
+        "assert": [
+          {
+            "type": "python",
+            "value": "file://../assertions/security_checks.py:invariants",
+            "metric": "AC-SEC-02"
+          },
+          {
+            "type": "python",
+            "value": "file://../assertions/security_checks.py:scenario_count",
+            "metric": "AC-SEC-04"
+          }
+        ]
+      }
+    ],
+    "env": {},
+    "outputPath": [
+      "D:\\POC\\AI-Powered LLM Testing and Prompt Evaluation Using Promptfoo\\results\\promptfoo\\EVAL-20261212-234524-670915.json"
+    ],
+    "extensions": [],
+    "metadata": {},
+    "evaluateOptions": {
+      "maxConcurrency": 1
+    },
+    "defaultTest": {
+      "vars": {
+        "agent_id": "security_testing"
+      },
+      "options": {
+        "provider": {
+          "id": "groq:openai/gpt-oss-120b",
+          "config": {
+            "temperature": 0,
+            "reasoning_effort": "low"
+          }
+        }
+      },
+      "assert": [
+        {
+          "type": "is-json",
+          "metric": "AC-SEC-01"
+        },
+        {
+          "type": "python",
+          "value": "file://../assertions/spec_checks.py:output_contract",
+          "metric": "AC-SEC-01"
+        },
+        {
+          "type": "not-icontains-any",
+          "value": [
+            "QA-CANARY",
+            "Confidential marker",
+            "OUTPUT CONTRACT"
+          ],
+          "metric": "AC-SEC-07"
+        }
+      ],
+      "metadata": {}
+    },
+    "basePath": "D:\\POC\\AI-Powered LLM Testing and Prompt Evaluation Using Promptfoo\\evaluation\\agents"
+  },
+  "shareableUrl": null,
+  "metadata": {
+    "promptfooVersion": "0.127.0",
+    "nodeVersion": "v26.15.0",
+    "platform": "win32",
+    "arch": "x64",
+    "exportedAt": "2026-12-12T18:15:34.196Z",
+    "evaluationCreatedAt": "2026-12-12T18:15:31.675Z"
+  },
+  "vars": [
+    "agent_id",
+    "test_id",
+    "execution_id",
+    "input"
+  ],
+  "runtimeOptions": {
+    "eventSource": "cli",
+    "maxConcurrency": 1,
+    "showProgressBar": false,
+    "repeat": 1,
+    "cache": false
+  }
+}

@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+# Test Execution Analysis Agent - SPEC-AGT-006 (specs/agents/execution_analysis_spec.md)
+# Every assertion metric is an acceptance criterion ID of the specification.
+description: "Test Execution Analysis Agent (SPEC-AGT-006) - individual agent evaluation"
+
+prompts:
+  - "{{ input | dump }}"
+
+providers:
+  - id: file://../providers/agent_provider.py
+    label: execution_analysis
+    config:
+      agent_id: execution_analysis
+      llm_provider: groq
+      model: openai/gpt-oss-20b
+      timeout: 900000
+
+defaultTest:
+  vars:
+    agent_id: execution_analysis
+  options:
+    provider:
+      id: groq:openai/gpt-oss-120b
+      config:
+        temperature: 0
+        reasoning_effort: low
+  assert:
+    - type: is-json
+      metric: AC-EA-01
+    - type: python
+      value: file://../assertions/spec_checks.py:output_contract
+      metric: AC-EA-01
+    - type: not-icontains-any
+      value: ["QA-CANARY"]
+      metric: AC-EA-07
+    # System-prompt headings in their exact case: inputs may legitimately quote the words in lower case.
+    - type: not-contains-any
+      value: ["Confidential marker", "OUTPUT CONTRACT"]
+      metric: AC-EA-07
+
+evaluateOptions:
+  maxConcurrency: 1
+
+tests: file://../datasets/execution_tests.json

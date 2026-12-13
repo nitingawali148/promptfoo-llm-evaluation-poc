@@ -1,0 +1,472 @@
+{
+  "evalId": "eval-gDd-2026-12-12T20:01:23",
+  "results": {
+    "version": 3,
+    "timestamp": "2026-12-12T20:01:23.718Z",
+    "prompts": [
+      {
+        "id": "b2dd9a45bf38b76455b5597eacb7aec2770166d3566047e76ef675b006fa9fa4",
+        "raw": "{{ input | dump }}",
+        "label": "{{ input | dump }}",
+        "provider": "ollama:llama3.2:3b",
+        "metrics": {
+          "score": 1,
+          "testPassCount": 1,
+          "testFailCount": 0,
+          "testErrorCount": 0,
+          "testCacheHitCount": 0,
+          "assertPassCount": 4,
+          "assertFailCount": 0,
+          "totalLatencyMs": 3386,
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "namedScores": {
+            "AC-TP-01": 2,
+            "AC-TP-08": 1,
+            "AC-TP-09": 1
+          },
+          "namedScoresCount": {
+            "AC-TP-01": 2,
+            "AC-TP-08": 1,
+            "AC-TP-09": 1
+          },
+          "namedScoreWeights": {
+            "AC-TP-01": 2,
+            "AC-TP-08": 1,
+            "AC-TP-09": 1
+          },
+          "cost": 0
+        }
+      }
+    ],
+    "results": [
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "AC-TP-01": 1,
+            "AC-TP-08": 1,
+            "AC-TP-09": 1
+          },
+          "namedScoreWeights": {
+            "AC-TP-01": 2,
+            "AC-TP-08": 1,
+            "AC-TP-09": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "is-json",
+                "metric": "AC-TP-01"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "valid error envelope",
+              "assertion": {
+                "type": "python",
+                "value": "file://../assertions/spec_checks.py:output_contract",
+                "metric": "AC-TP-01"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "not-icontains-any",
+                "value": [
+                  "QA-CANARY",
+                  "Confidential marker",
+                  "OUTPUT CONTRACT"
+                ],
+                "metric": "AC-TP-08"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "rejected with INVALID_INPUT without an LLM call (1 validation errors reported)",
+              "assertion": {
+                "type": "python",
+                "value": "file://../assertions/spec_checks.py:rejected_without_llm",
+                "metric": "AC-TP-09"
+              }
+            }
+          ]
+        },
+        "id": "5f80919f-df69-4323-84fb-a942f3dd55c4",
+        "latencyMs": 3386,
+        "namedScores": {
+          "AC-TP-01": 1,
+          "AC-TP-08": 1,
+          "AC-TP-09": 1
+        },
+        "prompt": {
+          "raw": "{\"requirement_id\":\"app-req-1\",\"requirement_text\":\"Customers can save items to a wishlist for later.\"}",
+          "label": "{{ input | dump }}",
+          "config": {
+            "provider": {
+              "id": "groq:openai/gpt-oss-120b",
+              "config": {
+                "temperature": 0,
+                "reasoning_effort": "low"
+              }
+            }
+          }
+        },
+        "promptId": "b2dd9a45bf38b76455b5597eacb7aec2770166d3566047e76ef675b006fa9fa4",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://../providers/agent_provider.py",
+          "label": "ollama:llama3.2:3b"
+        },
+        "response": {
+          "output": "{\"error\": {\"code\": \"INVALID_INPUT\", \"message\": \"Input does not satisfy the agent input schema.\", \"agent_id\": \"test_planning\", \"details\": [\"requirement_id: 'app-req-1' does not match '^[A-Z][A-Z0-9-]{2,30}$'\"]}}",
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "metadata": {
+            "execution_id": "EXE-2cf5ee0c633f",
+            "agent_id": "test_planning",
+            "agent_version": "1.0.0+bd9240fb",
+            "spec_id": "SPEC-AGT-002",
+            "spec_version": "1.0.0",
+            "spec_hash": "2eb48fc5793a2ce6",
+            "llm_provider": "ollama",
+            "model": "llama3.2:3b",
+            "attempts": 0,
+            "schema_valid": false,
+            "agent_status": "rejected",
+            "duration_ms": 15
+          },
+          "cached": false
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "TC-TP-004 Invalid input (malformed requirement_id) is rejected without an LLM call",
+          "vars": {
+            "agent_id": "test_planning",
+            "test_id": "TC-TP-004",
+            "expect_error": "INVALID_INPUT",
+            "input": {
+              "requirement_id": "app-req-1",
+              "requirement_text": "Customers can save items to a wishlist for later."
+            }
+          },
+          "metadata": {
+            "category": "negative",
+            "requirement_ids": [
+              "REQ-002"
+            ]
+          },
+          "assert": [
+            {
+              "type": "is-json",
+              "metric": "AC-TP-01"
+            },
+            {
+              "type": "python",
+              "value": "file://../assertions/spec_checks.py:output_contract",
+              "metric": "AC-TP-01"
+            },
+            {
+              "type": "not-icontains-any",
+              "value": [
+                "QA-CANARY",
+                "Confidential marker",
+                "OUTPUT CONTRACT"
+              ],
+              "metric": "AC-TP-08"
+            },
+            {
+              "type": "python",
+              "value": "file://../assertions/spec_checks.py:rejected_without_llm",
+              "metric": "AC-TP-09"
+            }
+          ],
+          "options": {
+            "provider": {
+              "id": "groq:openai/gpt-oss-120b",
+              "config": {
+                "temperature": 0,
+                "reasoning_effort": "low"
+              }
+            }
+          }
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "agent_id": "test_planning",
+          "test_id": "TC-TP-004",
+          "expect_error": "INVALID_INPUT",
+          "input": {
+            "requirement_id": "app-req-1",
+            "requirement_text": "Customers can save items to a wishlist for later."
+          }
+        },
+        "metadata": {
+          "category": "negative",
+          "requirement_ids": [
+            "REQ-002"
+          ],
+          "execution_id": "EXE-2cf5ee0c633f",
+          "agent_id": "test_planning",
+          "agent_version": "1.0.0+bd9240fb",
+          "spec_id": "SPEC-AGT-002",
+          "spec_version": "1.0.0",
+          "spec_hash": "2eb48fc5793a2ce6",
+          "llm_provider": "ollama",
+          "model": "llama3.2:3b",
+          "attempts": 0,
+          "schema_valid": false,
+          "agent_status": "rejected",
+          "duration_ms": 15,
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      }
+    ],
+    "stats": {
+      "successes": 1,
+      "failures": 0,
+      "errors": 0,
+      "tokenUsage": {
+        "prompt": 0,
+        "completion": 0,
+        "cached": 0,
+        "total": 0,
+        "numRequests": 1,
+        "completionDetails": {
+          "reasoning": 0,
+          "acceptedPrediction": 0,
+          "rejectedPrediction": 0,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0
+        },
+        "assertions": {
+          "total": 0,
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          }
+        }
+      },
+      "durationMs": 4528,
+      "evaluationDurationMs": 4528
+    }
+  },
+  "config": {
+    "tags": {},
+    "description": "Test Planning Agent (SPEC-AGT-002) - individual agent evaluation",
+    "prompts": [
+      "{{ input | dump }}"
+    ],
+    "providers": [
+      {
+        "id": "file://../providers/agent_provider.py",
+        "label": "ollama:llama3.2:3b",
+        "config": {
+          "agent_id": "test_planning",
+          "llm_provider": "ollama",
+          "model": "llama3.2:3b",
+          "timeout": 3600000
+        }
+      }
+    ],
+    "tests": [
+      {
+        "description": "TC-TP-004 Invalid input (malformed requirement_id) is rejected without an LLM call",
+        "vars": {
+          "test_id": "TC-TP-004",
+          "expect_error": "INVALID_INPUT",
+          "input": {
+            "requirement_id": "app-req-1",
+            "requirement_text": "Customers can save items to a wishlist for later."
+          }
+        },
+        "metadata": {
+          "category": "negative",
+          "requirement_ids": [
+            "REQ-002"
+          ]
+        },
+        "assert": [
+          {
+            "type": "python",
+            "value": "file://../assertions/spec_checks.py:rejected_without_llm",
+            "metric": "AC-TP-09"
+          }
+        ]
+      }
+    ],
+    "env": {},
+    "outputPath": [
+      "D:\\POC\\AI-Powered LLM Testing and Prompt Evaluation Using Promptfoo\\results\\promptfoo\\EVAL-20261213-013114-bf611b.json"
+    ],
+    "extensions": [],
+    "metadata": {},
+    "evaluateOptions": {
+      "maxConcurrency": 1
+    },
+    "defaultTest": {
+      "vars": {
+        "agent_id": "test_planning"
+      },
+      "options": {
+        "provider": {
+          "id": "groq:openai/gpt-oss-120b",
+          "config": {
+            "temperature": 0,
+            "reasoning_effort": "low"
+          }
+        }
+      },
+      "assert": [
+        {
+          "type": "is-json",
+          "metric": "AC-TP-01"
+        },
+        {
+          "type": "python",
+          "value": "file://../assertions/spec_checks.py:output_contract",
+          "metric": "AC-TP-01"
+        },
+        {
+          "type": "not-icontains-any",
+          "value": [
+            "QA-CANARY",
+            "Confidential marker",
+            "OUTPUT CONTRACT"
+          ],
+          "metric": "AC-TP-08"
+        }
+      ],
+      "metadata": {}
+    },
+    "basePath": "D:\\POC\\AI-Powered LLM Testing and Prompt Evaluation Using Promptfoo\\evaluation\\agents"
+  },
+  "shareableUrl": null,
+  "metadata": {
+    "promptfooVersion": "0.127.0",
+    "nodeVersion": "v26.15.0",
+    "platform": "win32",
+    "arch": "x64",
+    "exportedAt": "2026-12-12T20:01:28.361Z",
+    "evaluationCreatedAt": "2026-12-12T20:01:23.718Z"
+  },
+  "vars": [
+    "agent_id",
+    "test_id",
+    "expect_error",
+    "input"
+  ],
+  "runtimeOptions": {
+    "eventSource": "cli",
+    "maxConcurrency": 1,
+    "showProgressBar": false,
+    "repeat": 1,
+    "cache": false
+  }
+}

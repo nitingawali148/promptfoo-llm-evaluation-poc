@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Test Execution Analysis Agent input",
+  "type": "object",
+  "required": ["execution_results"],
+  "additionalProperties": false,
+  "properties": {
+    "execution_results": {
+      "type": "array", "minItems": 1, "maxItems": 100,
+      "items": {
+        "type": "object",
+        "required": ["test_case_id", "status"],
+        "properties": {
+          "test_case_id": {"type": "string", "minLength": 1},
+          "status": {"enum": ["passed", "failed", "error", "skipped"]},
+          "title": {"type": "string"},
+          "requirement_id": {"type": "string"},
+          "expected": {"type": "string"},
+          "actual": {"type": "string"},
+          "error_message": {"type": "string"},
+          "duration_ms": {"type": "number"},
+          "logs": {"type": "string"}
+        }
+      }
+    },
+    "run_id": {"type": "string"}
+  }
+}

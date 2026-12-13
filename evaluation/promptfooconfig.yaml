@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+# End-to-end evaluation of the LangGraph multi-agent workflow - SPEC-WF-001
+# (specs/architecture/agent_workflow.md). Each test runs the complete workflow.
+description: "Multi-agent QA workflow (SPEC-WF-001) - end-to-end evaluation"
+
+prompts:
+  - "{{ input | dump }}"
+
+providers:
+  - id: file://providers/workflow_provider.py
+    label: qa_workflow
+    config:
+      llm_provider: groq
+      model: openai/gpt-oss-20b
+      timeout: 3600000
+
+defaultTest:
+  options:
+    provider:
+      id: groq:openai/gpt-oss-120b
+      config:
+        temperature: 0
+        reasoning_effort: low
+  assert:
+    - type: is-json
+      metric: AC-WF-04
+    - type: python
+      value: file://assertions/workflow_checks.py:agents_completed
+      metric: AC-WF-01
+    - type: python
+      value: file://assertions/workflow_checks.py:routing
+      metric: AC-WF-02
+    - type: python
+      value: file://assertions/workflow_checks.py:traceability
+      metric: AC-WF-03
+    - type: python
+      value: file://assertions/workflow_checks.py:output_schemas
+      metric: AC-WF-04
+    - type: python
+      value: file://assertions/workflow_checks.py:report_consistency
+      metric: AC-WF-05
+    - type: python
+      value: file://assertions/workflow_checks.py:events_recorded
+      metric: AC-WF-07
+    - type: llm-rubric
+      metric: AC-WF-06
+      transform: "JSON.stringify({statuses: JSON.parse(output).statuses, report: JSON.parse(output).outputs.report_generation})"
+      value: "The input is the workflow agent statuses and the final QA report of a multi-agent QA workflow. By specification (SPEC-AGT-008) the report uses only two agent result values: 'completed' for an agent whose artefact was produced, and 'not_run' for any agent that was skipped, blocked or failed - so a workflow status of 'skipped' reported as 'not_run' is correct agreement. PASS if every agent's report status agrees with the workflow statuses under that mapping, and the summary, risks and release readiness are consistent with the report's own metrics without unsupported claims. FAIL otherwise."
+
+evaluateOptions:
+  maxConcurrency: 1
+
+tests: file://datasets/workflow_tests.json

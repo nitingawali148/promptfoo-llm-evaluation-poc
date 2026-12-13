@@ -1,0 +1,38 @@
+[
+  {
+    "description": "TC-WF-001 Login requirement with real sample SUT execution results: all eight agents run",
+    "vars": {
+      "test_id": "TC-WF-001",
+      "input": {
+        "requirement_id": "APP-REQ-101",
+        "requirement_text": "Users must be able to log in with a registered email address and password. After 5 consecutive failed login attempts the account is locked for 15 minutes. Passwords must be 8 to 64 characters long. The login page must respond within 2 seconds for 95% of requests and credentials must only be transmitted over HTTPS. Users can reset a forgotten password through an emailed link that expires after 30 minutes.",
+        "field_constraints": [
+          {"field": "email", "data_type": "email", "rules": "required, valid email format, max 254 characters"},
+          {"field": "password", "data_type": "string", "rules": "required, 8 to 64 characters"}
+        ],
+        "execution_results_file": "data/samples/sut_execution_results.json"
+      },
+      "expected": {
+        "completed": ["requirement_analysis", "test_planning", "test_case_generation", "security_testing", "test_data_generation", "execution_analysis", "defect_analysis", "report_generation"]
+      }
+    },
+    "metadata": {"category": "end_to_end", "requirement_ids": ["REQ-009", "REQ-012"]}
+  },
+  {
+    "description": "TC-WF-002 Password reset requirement without execution results: execution and defect analysis are routed around",
+    "vars": {
+      "test_id": "TC-WF-002",
+      "input": {
+        "requirement_id": "APP-REQ-120",
+        "requirement_text": "Users who forget their password can request a reset link by entering their registered email address. The link is sent by email, can be used once, and expires after 30 minutes. The response must not reveal whether the email address is registered.",
+        "field_constraints": [
+          {"field": "email", "data_type": "email", "rules": "required, valid email format"}
+        ]
+      },
+      "expected": {
+        "completed": ["requirement_analysis", "test_planning", "test_case_generation", "security_testing", "test_data_generation", "report_generation"]
+      }
+    },
+    "metadata": {"category": "routing", "requirement_ids": ["REQ-009", "REQ-010", "REQ-012"]}
+  }
+]

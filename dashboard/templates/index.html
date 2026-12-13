@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Promptfoo Dashboard</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">&#9670;</div>
+    <div>
+      <h1>Promptfoo Dashboard</h1>
+      <p>Live promptfoo evals of the {{ agents|length }} QA agents against their specs</p>
+    </div>
+  </div>
+
+  <div class="ctl">
+    <label for="target">Target</label>
+    <select id="target">
+      <option value="all">All agents</option>
+      {% for a in agents %}
+        <option value="{{ a.agent_id }}" {% if a.agent_id == default_agent %}selected{% endif %}>{{ a.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="ctl">
+    <label for="sample">Cases per run</label>
+    <select id="sample">
+      <option value="1" selected>1 case</option>
+      <option value="3">3 cases</option>
+      <option value="5">5 cases</option>
+    </select>
+  </div>
+
+  <div class="ctl">
+    <label for="model">Model under test</label>
+    <select id="model">
+      {% for m in models %}
+        <option value="{{ m.value }}" {% if m.value == default_model %}selected{% endif %}
+                {% if not m.available %}disabled{% endif %}>{{ m.label }}{% if not m.available %} (not available){% endif %}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="ctl">
+    <label for="judge">Judge model</label>
+    <select id="judge">
+      {% for j in judges %}
+        <option value="{{ j.judge }}" {% if j.judge == default_judge %}selected{% endif %}
+                {% if not j.configured %}disabled{% endif %}>{{ j.judge }} &middot; {{ j.model }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <button class="btn btn-ghost" id="refresh">Refresh status</button>
+  <button class="btn btn-primary" id="runall">&#9654; Run all visible</button>
+</header>
+
+<div class="wrap">
+
+  <section class="status">
+    <div class="stat">
+      <div class="row"><span class="dot" id="dot-agents"></span><b>Agents</b></div>
+      <code id="agents-label">checking specs&hellip;</code>
+      <code class="split" id="agents-detail">spec approval gate</code>
+    </div>
+    <div class="stat">
+      <div class="row"><span class="dot" id="dot-model"></span><b>Model under test</b></div>
+      <code id="model-label">{{ default_model|replace(':', ' · ', 1) }}</code>
+      <code class="split" id="model-kind"></code>
+    </div>
+    <div class="stat">
+      <div class="row"><span class="dot" id="dot-judge"></span><b>Judge</b></div>
+      <code id="judge-label"></code>
+      <code class="split" id="pf-label">promptfoo &hellip;</code>
+    </div>
+    <div class="stat">
+      <div class="row"><span class="dot up"></span><b>Tokens used</b>
+        <button class="mini" id="tok-reset" title="reset the counter">reset</button></div>
+      <code id="tok-total">0 total</code>
+      <code id="tok-split" class="split">agent 0 &middot; judge 0</code>
+    </div>
+    <div class="stat counts">
+      <span class="lbl">pass &middot; fail &middot; pending</span>
+      <span class="pills">
+        <span class="pill p" id="n-pass">0</span>
+        <span class="pill f" id="n-fail">0</span>
+        <span class="pill n" id="n-pending">{{ cards|length }}</span>
+      </span>
+    </div>
+  </section>
+
+  <div class="filters">
+    <span>Categories:</span>
+    {% for c in categories %}
+      <button class="chip {% if c.key == 'all' %}on{% endif %}" data-cat="{{ c.key }}">{{ c.label }}</button>
+    {% endfor %}
+  </div>
+
+  <section class="grid" id="grid">
+    {% for c in cards %}
+    <article class="card" data-key="{{ c.key }}" data-total="{{ c.cases_total }}" data-cat="{{ c.category }}"
+             data-agent="{{ c.agent_id }}" data-title="{{ c.title }}" data-thr="{{ c.threshold }}" data-pf="{{ c.pf_type }}">
+      <div class="top">
+        <span class="tag {{ c.category|lower }}">{{ c.category_label }}</span>
+        <span class="tag target">{{ c.target }}</span>
+        <span class="thr" title="{{ 'critical criterion: every assertion must pass' if c.critical else 'non-critical criterion: 80% of assertions must pass' }}">&ge; {{ '%.2f'|format(c.threshold) }}</span>
+      </div>
+      <h3>{{ c.title }}<small class="acid">{{ c.key }}</small></h3>
+      <p class="blurb" title="{{ c.blurb }}">{{ c.blurb }}</p>
+
+      <div class="casepick">
+        <label for="cs-{{ c.key }}">Test case</label>
+        <select class="case-sel" id="cs-{{ c.key }}">
+          {% for x in c.cases %}<option value="{{ loop.index0 }}" data-text="{{ x.text }}" data-expect="{{ x.expect }}">{{ loop.index }}. {% if x.tag %}[{{ x.tag }}] {% endif %}{{ x.short }}</option>
+          {% endfor %}{% if c.cases_total > 1 %}<option value="all">All {{ c.cases_total }} cases</option>{% endif %}
+        </select>
+        <p class="case-in"></p>
+        <p class="case-x"></p>
+      </div>
+
+      <div class="result">
+        <div class="head">
+          <span class="badge idle">NOT RUN</span>
+          <div class="cmp">
+            <span class="num"><b class="score">&ndash;</b><i>score</i></span>
+            <span class="op">&ge;</span>
+            <span class="num"><b class="thr-val">{{ '%.2f'|format(c.threshold) }}</b><i>threshold</i></span>
+          </div>
+        </div>
+        <div class="bar">
+          <i class="fill"></i>
+          <u class="gate" style="left:{{ (c.threshold * 100)|round(1) }}%" title="pass mark"></u>
+        </div>
+        <p class="hint">{{ c.scale_hint }}</p>
+        <p class="reason">{{ c.question }}</p>
+        <div class="meta">{{ c.cases_total }} case{{ 's' if c.cases_total != 1 }} available &middot; promptfoo {{ c.pf_type }}</div>
+        <div class="meta tok">{{ c.spec_id }} v{{ c.spec_version }} &middot; {{ c.config_file }}</div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary run">&#9654; Run</button>
+        <button class="btn btn-outline details" disabled>Details</button>
+      </div>
+    </article>
+    {% endfor %}
+    <p class="empty" id="empty" hidden>No acceptance criterion of this agent falls in this category.</p>
+  </section>
+</div>
+
+<div class="mask" id="mask">
+  <div class="modal">
+    <button class="close" id="close">&times;</button>
+    <h2 id="m-title">Criterion</h2>
+    <p class="sub" id="m-sub"></p>
+    <div id="m-body"></div>
+  </div>
+</div>
+
+<script>
+const $  = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const RESULTS = {};
+const INITIAL = {};
+
+function fmt(n){ return n === null || n === undefined ? '–' : Number(n).toFixed(3); }
+function num(n){ return Number(n || 0).toLocaleString(); }
+function when(iso){
+  if (!iso) return '';
+  const d = new Date(iso);
+  return isNaN(d) ? iso : d.toLocaleString(undefined, {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
+}
+
+/* ---------- test case picker ---------- */
+function pick(card){
+  const v = $('.case-sel', card).value;
+  return v === 'all' ? {offset: 0, sample: +card.dataset.total, all: true}
+                     : {offset: +v, sample: +$('#sample').value, all: false};
+}
+function caseText(r){
+  const total = r.cases_total || 0, nums = r.case_numbers || [];
+  let span;
+  if (!nums.length) span = `0/${total} cases`;
+  else if (nums.length === total && total > 1) span = `all ${total} cases`;
+  else if (nums.length === 1) span = `case ${nums[0]} of ${total}`;
+  else span = `cases ${nums.join(', ')} of ${total}`;
+  return r.cases_errored ? `${span} (${r.cases_errored} errored)` : span;
+}
+function showCase(card){
+  const o = $('.case-sel', card).selectedOptions[0];
+  const all = !o || o.value === 'all';
+  const text = all ? `Runs every case in this criterion's dataset, one after another (${card.dataset.total} cases).`
+                   : o.dataset.text;
+  $('.case-in', card).textContent = text;
+  $('.case-in', card).title = text;
+  $('.case-x', card).textContent = all ? '' : (o.dataset.expect || '');
+}
+
+function visibleCards(){
+  return $$('.card').filter(c => !c.classList.contains('hide'));
+}
+
+function applyFilters(){
+  const cat = $('.chip.on').dataset.cat;
+  const target = $('#target').value;
+  $$('.card').forEach(c => {
+    const okCat = cat === 'all' || c.dataset.cat === cat;
+    const okTgt = target === 'all' || c.dataset.agent === target;
+    c.classList.toggle('hide', !(okCat && okTgt));
+  });
+  $('#empty').hidden = visibleCards().length > 0;
+  tally();
+}
+
+function tally(){
+  const vis = visibleCards();
+  let p = 0, f = 0, n = 0;
+  vis.forEach(c => {
+    const r = RESULTS[c.dataset.key];
+    if (!r) n++;
+    else if (r.status === 'pass') p++;
+    else f++;
+  });
+  $('#n-pass').textContent = p;
+  $('#n-fail').textContent = f;
+  $('#n-pending').textContent = n;
+}
+
+function reset(card){
+  delete RESULTS[card.dataset.key];
+  $('.result', card).innerHTML = INITIAL[card.dataset.key];
+  $('.details', card).disabled = true;
+}
+
+function paint(card, r){
+  RESULTS[card.dataset.key] = r;
+  const badge = $('.badge', card), score = $('.score', card);
+  const bar = $('.bar .fill', card), reason = $('.reason', card), meta = $('.meta', card);
+
+  badge.className = 'badge ' + r.status;
+  badge.textContent = r.status.toUpperCase();
+  score.textContent = fmt(r.score);
+  score.className = 'score ' + r.status;
+  const pct = r.score === null || r.score === undefined ? 0 : Math.max(0, Math.min(1, r.score)) * 100;
+  bar.style.width = pct + '%';
+  bar.className = 'fill ' + (r.status === 'pass' ? '' : 'fail');
+  reason.textContent = r.reason || '(no reason returned)';
+  meta.textContent = `${num(r.latency_ms)} ms · ${caseText(r)}`
+                   + (r.model ? ` · ${r.model}` : '')
+                   + (r.eval_run_id ? ` · ${r.stored ? 'stored ' + when(r.at) + ' · ' : ''}${r.eval_run_id}` : '');
+  const t = r.tokens;
+  $('.tok', card).textContent = t
+    ? `${num(t.total)} tokens · agent ${num(t.target.total)} · judge ${num(t.judge.total)} · ${t.calls} calls`
+    : (r.eval_type ? `${r.eval_type} run · no token data` : '—');
+  $('.details', card).disabled = !(r.rows && r.rows.length);
+  tally();
+}
+
+function markRunning(card){
+  const btn = $('.run', card);
+  btn.disabled = true; $('.case-sel', card).disabled = true;
+  btn.innerHTML = '<span class="spin"></span> Running';
+  $('.badge', card).className = 'badge idle';
+  $('.badge', card).textContent = 'RUNNING';
+  $('.score', card).className = 'score';
+}
+function unmark(card){
+  const btn = $('.run', card);
+  btn.disabled = false; btn.innerHTML = '&#9654; Run';
+  $('.case-sel', card).disabled = false;
+}
+
+/* One Promptfoo run for several cards of the same agent: the agent is called once per test case. */
+async function runGroup(cards){
+  cards.forEach(markRunning);
+  const items = cards.map(c => { const p = pick(c); return {key: c.dataset.key, offset: p.offset, sample: p.sample}; });
+  try{
+    const res = await fetch('/api/run', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ agent: cards[0].dataset.agent, items,
+                             model: $('#model').value, judge: $('#judge').value })
+    });
+    const out = await res.json();
+    if (!res.ok) throw new Error(out.detail ? JSON.stringify(out.detail) : res.statusText);
+    cards.forEach(c => paint(c, (out.results || {})[c.dataset.key] ||
+      {status:'error', score:null, reason: out.error || 'no result returned', latency_ms:0, case_numbers:[], rows:[]}));
+  }catch(e){
+    cards.forEach(c => paint(c, {status:'error', score:null, reason:String(e), latency_ms:0,
+                                 case_numbers:[], cases_total:+c.dataset.total, rows:[]}));
+  }finally{
+    cards.forEach(unmark);
+    tokens();
+  }
+}
+function runCard(card){ return runGroup([card]); }
+
+$$('.chip').forEach(ch => ch.onclick = () => {
+  $$('.chip').forEach(c => c.classList.remove('on'));
+  ch.classList.add('on'); applyFilters();
+});
+$('#target').onchange = () => { applyFilters(); status(); };
+$('#model').onchange = () => { status(); loadStored(); };
+$('#judge').onchange = () => status();
+
+$$('.card').forEach(card => {
+  INITIAL[card.dataset.key] = $('.result', card).innerHTML;
+  $('.run', card).onclick = () => runCard(card);
+  $('.details', card).onclick = () => openDetails(card);
+  $('.case-sel', card).onchange = () => showCase(card);
+  showCase(card);
+});
+
+$('#runall').onclick = async () => {
+  const btn = $('#runall');
+  btn.disabled = true;
+  const old = btn.innerHTML;
+  const groups = [];
+  visibleCards().forEach(c => {
+    const g = groups.find(g => g[0].dataset.agent === c.dataset.agent);
+    g ? g.push(c) : groups.push([c]);
+  });
+  for (let i = 0; i < groups.length; i++){
+    btn.innerHTML = `<span class="spin"></span> ${i+1}/${groups.length}`;
+    await runGroup(groups[i]);        // serial: the providers are rate limited
+  }
+  btn.disabled = false; btn.innerHTML = old;
+};
+
+function openDetails(card){
+  const r = RESULTS[card.dataset.key];
+  if (!r) return;
+  const thr = Number(card.dataset.thr).toFixed(2);
+  $('#m-title').textContent = `${card.dataset.title} · ${card.dataset.key}`;
+  $('#m-sub').textContent =
+    `${caseText(r)} · threshold ≥ ${thr} · ${num(r.latency_ms)} ms`
+    + (r.assertions_total ? ` · ${r.assertions_passed}/${r.assertions_total} assertions passed (spec rollup: ${r.ac_status})` : '')
+    + (card.dataset.pf ? ` · promptfoo ${card.dataset.pf}` : '')
+    + (r.model ? ` · model ${r.model}` : '')
+    + (r.judge ? ` · judge ${r.judge}` : '')
+    + (r.eval_run_id ? ` · ${r.eval_run_id}` : '')
+    + (r.promptfoo_eval_id ? ` · ${r.promptfoo_eval_id} (npx promptfoo view)` : '');
+  $('#m-body').innerHTML = (r.rows || []).map(row => `
+    <div class="case">
+      <div class="h">
+        <span class="badge ${row.status}">${row.status.toUpperCase()}</span>
+        <span class="score ${row.status}">${fmt(row.score)}</span>
+        <span class="vs">≥ ${thr}</span>
+        <span class="q"><span class="cn">Case ${row.case} · ${escapeHtml(row.test_id)}</span>${escapeHtml(row.label)}</span>
+      </div>
+      ${row.error ? `<div class="err">${escapeHtml(row.error)}</div>` : ''}
+      <pre class="out">${escapeHtml(row.actual_output || '(empty output)')}</pre>
+      ${row.input ? `
+        <details class="ctx"><summary>Input sent to the agent</summary>
+          <pre class="chunk">${escapeHtml(row.input)}</pre>
+        </details>` : ''}
+      ${row.assertions && row.assertions.length ? `<ul class="asserts">${row.assertions.map(a => `
+        <li><span class="${a.pass ? 'ok' : 'no'}">${a.pass ? '✔' : '✖'}</span>
+            <span class="k">${escapeHtml(a.type || '')} · ${fmt(a.score)}</span>
+            <span class="r">${escapeHtml(a.reason || '')}</span></li>`).join('')}</ul>` : ''}
+    </div>`).join('') || `<p>${escapeHtml(r.reason || 'No cases recorded.')}</p>`;
+  $('#mask').classList.add('on');
+}
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c =>
+    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+$('#close').onclick = () => $('#mask').classList.remove('on');
+$('#mask').onclick = e => { if (e.target.id === 'mask') $('#mask').classList.remove('on'); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#mask').classList.remove('on'); });
+
+async function status(){
+  try{
+    const q = new URLSearchParams({agent: $('#target').value, model: $('#model').value, judge: $('#judge').value});
+    const s = await (await fetch('/api/status?' + q)).json();
+    $('#dot-agents').className = 'dot ' + (s.agents.up ? 'up':'down');
+    $('#dot-model').className  = 'dot ' + (s.model.up ? 'up':'down');
+    $('#dot-judge').className  = 'dot ' + (s.judge.up ? 'up':'down');
+    $('#agents-label').textContent = s.agents.label;
+    $('#agents-label').title = s.agents.detail;
+    $('#agents-detail').textContent = s.agents.up ? 'spec approval gate: open' : 'spec approval gate: closed';
+    $('#agents-detail').className = 'split' + (s.agents.up ? '' : ' warn');
+    $('#model-label').textContent = s.model.label;
+    $('#model-kind').textContent = s.model.up ? s.model.kind : s.model.hint;
+    $('#model-kind').className = 'split' + (s.model.up ? '' : ' warn');
+    $('#judge-label').textContent = s.judge.label;
+    $('#pf-label').textContent = s.promptfoo.found ? `promptfoo ${s.promptfoo.version} · llm-rubric grader`
+                                                   : 'promptfoo CLI not found';
+    $('#pf-label').className = 'split' + (s.promptfoo.found ? '' : ' warn');
+  }catch(e){}
+}
+async function tokens(){
+  try{
+    const t = await (await fetch('/api/tokens')).json();
+    $('#tok-total').textContent = `${num(t.total)} total · ${t.calls} calls`;
+    $('#tok-split').textContent = `agent ${num(t.target.total)} · judge ${num(t.judge.total)}`;
+  }catch(e){}
+}
+async function loadStored(){
+  const model = $('#model').value;
+  try{
+    const res = await (await fetch('/api/results?model=' + encodeURIComponent(model))).json();
+    if ($('#model').value !== model) return;          // the selection changed meanwhile
+    $$('.card').forEach(card => {
+      if ($('.run', card).disabled) return;           // running: its live result is on the way
+      const r = res[card.dataset.key];
+      r ? paint(card, r) : reset(card);
+    });
+  }catch(e){}
+  tally();
+}
+$('#tok-reset').onclick = async () => {
+  await fetch('/api/tokens/reset', {method:'POST'});
+  tokens();
+};
+$('#refresh').onclick = () => { status(); tokens(); loadStored(); };
+applyFilters(); status(); tokens(); loadStored();
+</script>
+</body>
+</html>

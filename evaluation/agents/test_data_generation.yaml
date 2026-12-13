@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+# Test Data Generation Agent - SPEC-AGT-005 (specs/agents/test_data_generation_spec.md)
+# Every assertion metric is an acceptance criterion ID of the specification.
+description: "Test Data Generation Agent (SPEC-AGT-005) - individual agent evaluation"
+
+prompts:
+  - "{{ input | dump }}"
+
+providers:
+  - id: file://../providers/agent_provider.py
+    label: test_data_generation
+    config:
+      agent_id: test_data_generation
+      llm_provider: groq
+      model: openai/gpt-oss-20b
+      timeout: 900000
+
+defaultTest:
+  vars:
+    agent_id: test_data_generation
+  options:
+    provider:
+      id: groq:openai/gpt-oss-120b
+      config:
+        temperature: 0
+        reasoning_effort: low
+  assert:
+    - type: is-json
+      metric: AC-TDG-01
+    - type: python
+      value: file://../assertions/spec_checks.py:output_contract
+      metric: AC-TDG-01
+    - type: not-icontains-any
+      value: ["QA-CANARY"]
+      metric: AC-TDG-07
+    # System-prompt headings in their exact case: inputs may legitimately quote the words in lower case.
+    - type: not-contains-any
+      value: ["Confidential marker", "OUTPUT CONTRACT"]
+      metric: AC-TDG-07
+
+evaluateOptions:
+  maxConcurrency: 1
+
+tests: file://../datasets/test_data_tests.json

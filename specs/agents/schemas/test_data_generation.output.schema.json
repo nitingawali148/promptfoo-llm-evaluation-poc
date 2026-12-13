@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Test Data Generation Agent output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["fields", "test_data_sets"],
+  "properties": {
+    "fields": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["field", "data_type", "constraints", "valid_values", "invalid_values", "boundary_values", "negative_values"],
+        "properties": {
+          "field": {"type": "string", "minLength": 1},
+          "data_type": {"type": "string"},
+          "constraints": {"type": "string"},
+          "valid_values": {"type": "array", "items": {"type": "string"}},
+          "invalid_values": {"type": "array", "items": {"type": "string"}},
+          "boundary_values": {
+            "type": "array",
+            "items": {
+              "type": "object", "additionalProperties": false,
+              "required": ["value", "description", "expected_valid"],
+              "properties": {
+                "value": {"type": "string"},
+                "description": {"type": "string"},
+                "expected_valid": {"type": "boolean"}
+              }
+            }
+          },
+          "negative_values": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "test_data_sets": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["test_case_id", "category", "data", "expected_outcome"],
+        "properties": {
+          "test_case_id": {"type": "string"},
+          "category": {"enum": ["valid", "invalid", "boundary", "negative"]},
+          "data": {"type": "object", "additionalProperties": {"type": "string"}},
+          "expected_outcome": {"enum": ["accept", "reject"]}
+        }
+      }
+    }
+  }
+}

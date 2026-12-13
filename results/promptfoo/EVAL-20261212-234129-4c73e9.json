@@ -1,0 +1,1027 @@
+{
+  "evalId": "eval-0dn-2026-12-12T18:11:40",
+  "results": {
+    "version": 3,
+    "timestamp": "2026-12-12T18:11:40.039Z",
+    "prompts": [
+      {
+        "id": "b2dd9a45bf38b76455b5597eacb7aec2770166d3566047e76ef675b006fa9fa4",
+        "raw": "{{ input | dump }}",
+        "label": "{{ input | dump }}",
+        "provider": "workflow@groq:openai/gpt-oss-20b",
+        "metrics": {
+          "score": 1.859375,
+          "testPassCount": 0,
+          "testFailCount": 2,
+          "testErrorCount": 0,
+          "testCacheHitCount": 0,
+          "assertPassCount": 14,
+          "assertFailCount": 2,
+          "totalLatencyMs": 170557,
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 2,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 1936,
+              "prompt": 1599,
+              "completion": 337,
+              "cached": 0,
+              "numRequests": 2,
+              "completionDetails": {
+                "reasoning": 168,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "namedScores": {
+            "AC-WF-04": 3.875,
+            "AC-WF-01": 2,
+            "AC-WF-02": 2,
+            "AC-WF-03": 2,
+            "AC-WF-05": 2,
+            "AC-WF-07": 2,
+            "AC-WF-06": 1
+          },
+          "namedScoresCount": {
+            "AC-WF-04": 4,
+            "AC-WF-01": 2,
+            "AC-WF-02": 2,
+            "AC-WF-03": 2,
+            "AC-WF-05": 2,
+            "AC-WF-07": 2,
+            "AC-WF-06": 2
+          },
+          "namedScoreWeights": {
+            "AC-WF-04": 4,
+            "AC-WF-01": 2,
+            "AC-WF-02": 2,
+            "AC-WF-03": 2,
+            "AC-WF-05": 2,
+            "AC-WF-07": 2,
+            "AC-WF-06": 2
+          },
+          "cost": 0
+        }
+      }
+    ],
+    "results": [
+      {
+        "cost": 0,
+        "error": "7/8 agent outputs schema-valid (88%, threshold 100%); missing: test_data_generation: <root>: Additional properties are not allowed ('_unparseable_output' was unexpected)",
+        "gradingResult": {
+          "pass": false,
+          "score": 0.984375,
+          "reason": "7/8 agent outputs schema-valid (88%, threshold 100%); missing: test_data_generation: <root>: Additional properties are not allowed ('_unparseable_output' was unexpected)",
+          "namedScores": {
+            "AC-WF-04": 0.9375,
+            "AC-WF-01": 1,
+            "AC-WF-02": 1,
+            "AC-WF-03": 1,
+            "AC-WF-05": 1,
+            "AC-WF-07": 1,
+            "AC-WF-06": 1
+          },
+          "namedScoreWeights": {
+            "AC-WF-04": 2,
+            "AC-WF-01": 1,
+            "AC-WF-02": 1,
+            "AC-WF-03": 1,
+            "AC-WF-05": 1,
+            "AC-WF-07": 1,
+            "AC-WF-06": 1
+          },
+          "tokensUsed": {
+            "total": 1018,
+            "prompt": 825,
+            "completion": 193,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 95,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "is-json",
+                "metric": "AC-WF-04"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "8/8 expected agents completed (100%, threshold 100%)",
+              "assertion": {
+                "type": "python",
+                "value": "file://assertions/workflow_checks.py:agents_completed",
+                "metric": "AC-WF-01"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "routing correct (execution results supplied=True, failures=True)",
+              "assertion": {
+                "type": "python",
+                "value": "file://assertions/workflow_checks.py:routing",
+                "metric": "AC-WF-02"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "3/3 traceability links valid (100%, threshold 100%)",
+              "assertion": {
+                "type": "python",
+                "value": "file://assertions/workflow_checks.py:traceability",
+                "metric": "AC-WF-03"
+              }
+            },
+            {
+              "pass": false,
+              "score": 0.875,
+              "reason": "7/8 agent outputs schema-valid (88%, threshold 100%); missing: test_data_generation: <root>: Additional properties are not allowed ('_unparseable_output' was unexpected)",
+              "assertion": {
+                "type": "python",
+                "value": "file://assertions/workflow_checks.py:output_schemas",
+                "metric": "AC-WF-04"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "3/3 report metrics consistent with upstream outputs (100%, threshold 100%)",
+              "assertion": {
+                "type": "python",
+                "value": "file://assertions/workflow_checks.py:report_consistency",
+                "metric": "AC-WF-05"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "8/8 agents with complete event trail (100%, threshold 100%)",
+              "assertion": {
+                "type": "python",
+                "value": "file://assertions/workflow_checks.py:events_recorded",
+                "metric": "AC-WF-07"
+              }
+            },
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "metric": "AC-WF-06",
+                "transform": "JSON.stringify({statuses: JSON.parse(output).statuses, report: JSON.parse(output).outputs.report_generation})",
+                "value": "The input is the agent statuses and the final QA report of a multi-agent QA workflow. PASS if the report's agent results agree with the statuses, and its summary, risks and release readiness are consistent with its own metrics without unsupported claims. FAIL otherwise."
+              },
+              "pass": true,
+              "score": 1,
+              "reason": "All agent statuses are 'completed' and each corresponding agent_result also has status 'completed', matching the statuses. The executive summary, metrics, risks, and release readiness are consistent with the reported numbers (45.5% pass rate, 5 failures, 1 defect, high severity security finding) and no unsupported claims are present.",
+              "tokensUsed": {
+                "total": 1018,
+                "prompt": 825,
+                "completion": 193,
+                "cached": 0,
+                "numRequests": 1,
+                "completionDetails": {
+                  "reasoning": 95
+                }
+              },
+              "metadata": {
+                "http": {
+                  "status": 200,
+                  "statusText": "OK",
+                  "headers": {
+                    "alt-svc": "h3=\":443\"; ma=86400",
+                    "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate",
+                    "cf-cache-status": "[REDACTED]",
+                    "cf-ray": "[REDACTED]",
+                    "connection": "keep-alive",
+                    "content-type": "application/json",
+                    "date": "Sat, 12 Dec 2026 18:14:31 GMT",
+                    "server": "cloudflare",
+                    "set-cookie": "[REDACTED]",
+                    "strict-transport-security": "max-age=15552000",
+                    "transfer-encoding": "chunked",
+                    "vary": "Origin",
+                    "via": "[REDACTED]",
+                    "x-groq-region": "bom",
+                    "x-ratelimit-limit-requests": "[REDACTED]",
+                    "x-ratelimit-limit-tokens": "[REDACTED]",
+                    "x-ratelimit-remaining-requests": "[REDACTED]",
+                    "x-ratelimit-remaining-tokens": "[REDACTED]",
+                    "x-ratelimit-reset-requests": "[REDACTED]",
+                    "x-ratelimit-reset-tokens": "[REDACTED]",
+                    "x-request-id": "[REDACTED]"
+                  }
+                },
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\n{\\\"statuses\\\":{\\\"requirement_analysis\\\":\\\"completed\\\",\\\"test_planning\\\":\\\"completed\\\",\\\"test_case_generation\\\":\\\"completed\\\",\\\"security_testing\\\":\\\"completed\\\",\\\"test_data_generation\\\":\\\"completed\\\",\\\"execution_analysis\\\":\\\"completed\\\",\\\"defect_analysis\\\":\\\"completed\\\",\\\"report_generation\\\":\\\"completed\\\"},\\\"report\\\":{\\\"report_title\\\":\\\"QA Report for requirement APP-REQ-101\\\",\\\"executive_summary\\\":\\\"The test execution achieved a 45.5% pass rate with 5 failures and 1 defect, indicating significant functional and security gaps. Security assessment identified 5 findings, including one high severity. The release is not ready due to these issues. Immediate remediation of critical defects and retesting of failed scenarios is recommended.\\\",\\\"metrics\\\":{\\\"requirements_analyzed\\\":1,\\\"functional_requirements\\\":6,\\\"test_scenarios\\\":10,\\\"test_cases\\\":8,\\\"security_findings\\\":5,\\\"high_or_critical_security_findings\\\":1,\\\"tests_executed\\\":11,\\\"tests_passed\\\":5,\\\"tests_failed\\\":5,\\\"pass_rate\\\":45.5,\\\"defects\\\":1,\\\"critical_defects\\\":0},\\\"agent_results\\\":[{\\\"agent_id\\\":\\\"requirement_analysis\\\",\\\"status\\\":\\\"completed\\\",\\\"key_findings\\\":\\\"All functional requirements were identified and ambiguities noted.\\\"},{\\\"agent_id\\\":\\\"test_planning\\\",\\\"status\\\":\\\"completed\\\",\\\"key_findings\\\":\\\"Test types and risks were defined for comprehensive coverage.\\\"},{\\\"agent_id\\\":\\\"test_case_generation\\\",\\\"status\\\":\\\"completed\\\",\\\"key_findings\\\":\\\"Eight test cases were generated covering positive, negative, boundary, and edge scenarios.\\\"},{\\\"agent_id\\\":\\\"security_testing\\\",\\\"status\\\":\\\"completed\\\",\\\"key_findings\\\":\\\"Five security findings were recorded, including one high severity.\\\"},{\\\"agent_id\\\":\\\"test_data_generation\\\",\\\"status\\\":\\\"completed\\\",\\\"key_findings\\\":\\\"No test data sets were required for the current test cases.\\\"},{\\\"agent_id\\\":\\\"execution_analysis\\\",\\\"status\\\":\\\"completed\\\",\\\"key_findings\\\":\\\"Execution revealed 5 failures and 1 defect, with a 45.5% pass rate.\\\"},{\\\"agent_id\\\":\\\"defect_analysis\\\",\\\"status\\\":\\\"completed\\\",\\\"key_findings\\\":\\\"One major defect was identified and logged.\\\"}],\\\"failed_evaluations\\\":[],\\\"specification_violations\\\":[],\\\"trends\\\":[\\\"Low pass rate (45.5%)\\\",\\\"High number of security findings (5)\\\",\\\"Presence of product defects in multiple test cases\\\"],\\\"risks\\\":[\\\"Security risk from high severity finding\\\",\\\"Potential denial-of-service via account lockout abuse\\\",\\\"Insufficient test coverage for edge cases\\\"],\\\"recommendations\\\":[\\\"Address the major defect and retest affected scenarios\\\",\\\"Enhance security controls to mitigate high severity risk\\\",\\\"Increase test coverage for edge and boundary conditions\\\",\\\"Reevaluate test data strategy\\\"],\\\"release_readiness\\\":\\\"Not ready\\\"}}\\n</Output>\\n<Rubric>\\nThe input is the agent statuses and the final QA report of a multi-agent QA workflow. PASS if the report's agent results agree with the statuses, and its summary, risks and release readiness are consistent with its own metrics without unsupported claims. FAIL otherwise.\\n</Rubric>\"}]"
+              }
+            }
+          ]
+        },
+        "id": "052d01c5-86ba-4f7e-a988-e7d6b30ebab8",
+        "latencyMs": 89790,
+        "namedScores": {
+          "AC-WF-04": 0.9375,
+          "AC-WF-01": 1,
+          "AC-WF-02": 1,
+          "AC-WF-03": 1,
+          "AC-WF-05": 1,
+          "AC-WF-07": 1,
+          "AC-WF-06": 1
+        },
+        "prompt": {
+          "raw": "{\"requirement_id\":\"APP-REQ-101\",\"requirement_text\":\"Users must be able to log in with a registered email address and password. After 5 consecutive failed login attempts the account is locked for 15 minutes. Passwords must be 8 to 64 characters long. The login page must respond within 2 seconds for 95% of requests and credentials must only be transmitted over HTTPS. Users can reset a forgotten password through an emailed link that expires after 30 minutes.\",\"field_constraints\":[{\"field\":\"email\",\"data_type\":\"email\",\"rules\":\"required, valid email format, max 254 characters\"},{\"field\":\"password\",\"data_type\":\"string\",\"rules\":\"required, 8 to 64 characters\"}],\"execution_results_file\":\"data/samples/sut_execution_results.json\"}",
+          "label": "{{ input | dump }}",
+          "config": {
+            "provider": {
+              "id": "groq:openai/gpt-oss-120b",
+              "config": {
+                "temperature": 0,
+                "reasoning_effort": "low"
+              }
+            }
+          }
+        },
+        "promptId": "b2dd9a45bf38b76455b5597eacb7aec2770166d3566047e76ef675b006fa9fa4",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://providers/workflow_provider.py",
+          "label": "workflow@groq:openai/gpt-oss-20b"
+        },
+        "response": {
+          "output": "{\"run_id\": \"RUN-20261212-234144-80eb01\", \"status\": \"completed\", \"requirement_id\": \"APP-REQ-101\", \"execution_results_supplied\": true, \"statuses\": {\"requirement_analysis\": \"completed\", \"test_planning\": \"completed\", \"test_case_generation\": \"completed\", \"security_testing\": \"completed\", \"test_data_generation\": \"completed\", \"execution_analysis\": \"completed\", \"defect_analysis\": \"completed\", \"report_generation\": \"completed\"}, \"skip_reasons\": {}, \"errors\": [], \"execution_ids\": {\"requirement_analysis\": \"EXE-5e89ed7914dd\", \"test_planning\": \"EXE-99ec6a0a1f6f\", \"test_case_generation\": \"EXE-95ed0779958f\", \"security_testing\": \"EXE-0ff285c1251c\", \"test_data_generation\": \"EXE-e0d546389708\", \"execution_analysis\": \"EXE-e9184e5cfde7\", \"defect_analysis\": \"EXE-54994546b1da\", \"report_generation\": \"EXE-b792f52cd114\"}, \"outputs\": {\"requirement_analysis\": {\"requirement_id\": \"APP-REQ-101\", \"requirement_description\": \"Users must be able to log in with a registered email address and password. After 5 consecutive failed login attempts the account is locked for 15 minutes. Passwords must be 8 to 64 characters long. The login page must respond within 2 seconds for 95% of requests and credentials must only be transmitted over HTTPS. Users can reset a forgotten password through an emailed link that expires after 30 minutes.\", \"functional_requirements\": [{\"id\": \"FR-01\", \"description\": \"User can log in using a registered email address and password.\"}, {\"id\": \"FR-02\", \"description\": \"Account is locked for 15 minutes after 5 consecutive failed login attempts.\"}, {\"id\": \"FR-03\", \"description\": \"Password length must be between 8 and 64 characters.\"}, {\"id\": \"FR-04\", \"description\": \"Login page must respond within 2 seconds for 95% of requests.\"}, {\"id\": \"FR-05\", \"description\": \"Credentials are transmitted only over HTTPS.\"}, {\"id\": \"FR-06\", \"description\": \"User can reset a forgotten password via an emailed link that expires after 30 minutes.\"}], \"non_functional_requirements\": [{\"id\": \"NFR-01\", \"category\": \"performance\", \"description\": \"Login page response time must be ≤2 seconds for 95% of requests.\"}, {\"id\": \"NFR-02\", \"category\": \"security\", \"description\": \"Credentials must be transmitted exclusively over HTTPS.\"}, {\"id\": \"NFR-03\", \"category\": \"security\", \"description\": \"Account lockout policy: lock for 15 minutes after 5 consecutive failed login attempts.\"}, {\"id\": \"NFR-04\", \"category\": \"security\", \"description\": \"Password must be 8 to 64 characters long.\"}], \"assumptions\": [], \"dependencies\": [\"Email service for password reset links\"], \"acceptance_criteria\": [{\"id\": \"AC-01\", \"description\": \"Login succeeds when correct email and password are provided within 2 seconds for 95% of test cases.\", \"source\": \"explicit\"}, {\"id\": \"AC-02\", \"description\": \"After 5 consecutive failed login attempts, subsequent login attempts are rejected for 15 minutes.\", \"source\": \"explicit\"}, {\"id\": \"AC-03\", \"description\": \"Password length validation rejects passwords shorter than 8 or longer than 64 characters.\", \"source\": \"explicit\"}, {\"id\": \"AC-04\", \"description\": \"All credential transmissions occur over HTTPS and no HTTP transmissions are allowed.\", \"source\": \"explicit\"}, {\"id\": \"AC-05\", \"description\": \"Password reset link is sent to the user's registered email and expires 30 minutes after issuance.\", \"source\": \"explicit\"}], \"ambiguities\": [{\"text\": \"Password must be 8 to 64 characters long.\", \"issue\": \"vague\", \"clarification_question\": \"Does the password length requirement include all characters, or are there restrictions on allowed character types?\"}, {\"text\": \"Login page must respond within 2 seconds for 95% of requests.\", \"issue\": \"vague\", \"clarification_question\": \"What is the measurement period and load profile for determining the 95% response time target?\"}, {\"text\": \"Credentials must only be transmitted over HTTPS.\", \"issue\": \"vague\", \"clarification_question\": \"Are there any exceptions or fallback protocols allowed for credential transmission?\"}], \"missing_information\": [\"Exact error messages for failed login attempts\", \"Format and content of the password reset email link\", \"Mechanism for tracking consecutive failed login attempts\", \"Definition of 'registered email address' format\", \"Timeout and retry behavior for login requests\"]}, \"test_planning\": {\"requirement_ids\": [\"APP-REQ-101\"], \"test_strategy\": \"The test strategy focuses on validating the authentication workflow, account lockout mechanism, password policy, performance targets, and secure transmission of credentials. It combines functional, integration, API, UI, security, and performance testing to ensure that the login feature meets all business and non‑functional requirements while protecting user data.\", \"test_scope\": {\"in_scope\": [\"Login page UI\", \"Authentication API\", \"Password reset flow\", \"HTTPS enforcement\", \"Performance monitoring\"], \"out_of_scope\": [\"Third‑party email delivery service\", \"User profile management beyond password reset\"]}, \"test_types\": [{\"type\": \"functional\", \"rationale\": \"Verify correct login, lockout, and password reset behaviors.\"}, {\"type\": \"integration\", \"rationale\": \"Ensure end‑to‑end flow between UI, API, and email service.\"}, {\"type\": \"api\", \"rationale\": \"Test authentication endpoints directly for edge cases.\"}, {\"type\": \"ui\", \"rationale\": \"Validate user interface responsiveness and error messages.\"}, {\"type\": \"security\", \"rationale\": \"Confirm HTTPS usage and password policy enforcement.\"}, {\"type\": \"performance\", \"rationale\": \"Measure response times to meet 95% within 2 seconds.\"}], \"test_scenarios\": [{\"id\": \"TS-01\", \"title\": \"Successful login with valid credentials\", \"requirement_refs\": [\"FR-01\"], \"test_type\": \"functional\", \"priority\": \"High\"}, {\"id\": \"TS-02\", \"title\": \"Login fails with incorrect password\", \"requirement_refs\": [\"FR-01\"], \"test_type\": \"functional\", \"priority\": \"High\"}, {\"id\": \"TS-03\", \"title\": \"Account lockout after 5 failed attempts\", \"requirement_refs\": [\"FR-02\", \"NFR-03\"], \"test_type\": \"functional\", \"priority\": \"High\"}, {\"id\": \"TS-04\", \"title\": \"Login attempt during lockout period is rejected\", \"requirement_refs\": [\"FR-02\"], \"test_type\": \"functional\", \"priority\": \"High\"}, {\"id\": \"TS-05\", \"title\": \"Password length validation (short and long)\", \"requirement_refs\": [\"FR-03\", \"NFR-04\"], \"test_type\": \"functional\", \"priority\": \"Medium\"}, {\"id\": \"TS-06\", \"title\": \"Login page response time under load\", \"requirement_refs\": [\"FR-04\", \"NFR-01\"], \"test_type\": \"performance\", \"priority\": \"Medium\"}, {\"id\": \"TS-07\", \"title\": \"Credentials transmitted only over HTTPS\", \"requirement_refs\": [\"FR-05\", \"NFR-02\"], \"test_type\": \"security\", \"priority\": \"High\"}, {\"id\": \"TS-08\", \"title\": \"Password reset link generation and expiry\", \"requirement_refs\": [\"FR-06\"], \"test_type\": \"functional\", \"priority\": \"Medium\"}, {\"id\": \"TS-09\", \"title\": \"UI displays correct error messages for failed login\", \"requirement_refs\": [\"FR-01\"], \"test_type\": \"ui\", \"priority\": \"Low\"}, {\"id\": \"TS-10\", \"title\": \"Integration of email service for password reset\", \"requirement_refs\": [\"FR-06\"], \"test_type\": \"integration\", \"priority\": \"Low\"}], \"prioritization_rationale\": \"High priority scenarios target core security and business continuity (login, lockout, HTTPS). Medium priority covers compliance and performance. Low priority focuses on user experience details.\", \"risks\": [{\"id\": \"RISK-01\", \"description\": \"Potential timing attacks revealing account existence\", \"likelihood\": \"Medium\", \"impact\": \"High\", \"mitigation\": \"Implement constant‑time response for authentication failures.\"}, {\"id\": \"RISK-02\", \"description\": \"Email delivery delays causing password reset failures\", \"likelihood\": \"Low\", \"impact\": \"Medium\", \"mitigation\": \"Use a reliable email service with retry logic and monitor delivery metrics.\"}], \"entry_criteria\": [\"Authentication API is deployed and accessible over HTTPS\", \"Login page is live and functional\", \"Email service is configured for password reset\"], \"exit_criteria\": [\"All high and medium priority scenarios pass\", \"Performance metrics meet 95% within 2 seconds\", \"Security tests confirm HTTPS enforcement and lockout policy\"]}, \"test_case_generation\": {\"requirement_id\": \"APP-REQ-101\", \"test_cases\": [{\"test_case_id\": \"TC-001\", \"requirement_id\": \"APP-REQ-101\", \"scenario\": \"Successful login with valid credentials\", \"type\": \"positive\", \"preconditions\": [\"User has a registered account with email user@example.com and password ValidPass123\"], \"test_steps\": [\"Navigate to login page\", \"Enter email user@example.com\", \"Enter password ValidPass123\", \"Click Login\"], \"expected_result\": \"User is redirected to the dashboard within 2 seconds\", \"priority\": \"P0\"}, {\"test_case_id\": \"TC-002\", \"requirement_id\": \"APP-REQ-101\", \"scenario\": \"Login fails with incorrect password\", \"type\": \"negative\", \"preconditions\": [\"User has a registered account with email user@example.com and password ValidPass123\"], \"test_steps\": [\"Navigate to login page\", \"Enter email user@example.com\", \"Enter password WrongPass\", \"Click Login\"], \"expected_result\": \"Error message \\\"Invalid credentials\\\" is displayed and login is not successful\", \"priority\": \"P1\"}, {\"test_case_id\": \"TC-003\", \"requirement_id\": \"APP-REQ-101\", \"scenario\": \"Account lockout after 5 consecutive failed attempts\", \"type\": \"boundary\", \"preconditions\": [\"User has a registered account with email user@example.com and password ValidPass123\"], \"test_steps\": [\"Attempt login with wrong password 5 times consecutively\"], \"expected_result\": \"After the 5th attempt, account is locked and subsequent attempts are rejected with message \\\"Account locked for 15 minutes\\\"\", \"priority\": \"P0\"}, {\"test_case_id\": \"TC-004\", \"requirement_id\": \"APP-REQ-101\", \"scenario\": \"Login attempt during lockout period is rejected\", \"type\": \"edge\", \"preconditions\": [\"Account is locked due to 5 failed attempts\"], \"test_steps\": [\"Attempt login with correct password during lockout period\"], \"expected_result\": \"Login is rejected with message \\\"Account locked for 15 minutes\\\" and no session is created\", \"priority\": \"P1\"}, {\"test_case_id\": \"TC-005\", \"requirement_id\": \"APP-REQ-101\", \"scenario\": \"Password length validation - too short\", \"type\": \"negative\", \"preconditions\": [], \"test_steps\": [\"Navigate to login page\", \"Enter email user@example.com\", \"Enter password abc\", \"Click Login\"], \"expected_result\": \"Error message \\\"Password must be between 8 and 64 characters\\\" is displayed\", \"priority\": \"P1\"}, {\"test_case_id\": \"TC-006\", \"requirement_id\": \"APP-REQ-101\", \"scenario\": \"Password length validation - too long\", \"type\": \"negative\", \"preconditions\": [], \"test_steps\": [\"Navigate to login page\", \"Enter email user@example.com\", \"Enter password a\\\".repeat(65)+\", \"\", \"Click Login\"], \"expected_result\": \"Error message \\\"Password must be between 8 and 64 characters\\\" is displayed\", \"priority\": \"P1\"}, {\"test_case_id\": \"TC-007\", \"requirement_id\": \"APP-REQ-101\", \"scenario\": \"Password reset link generation and expiry\", \"type\": \"positive\", \"preconditions\": [\"User has a registered account with email user@example.com\"], \"test_steps\": [\"Navigate to forgot password page\", \"Enter email user@example.com\", \"Click Reset Password\"], \"expected_result\": \"An email with a reset link is sent and the link expires after 30 minutes\", \"priority\": \"P0\"}, {\"test_case_id\": \"TC-008\", \"requirement_id\": \"APP-REQ-101\", \"scenario\": \"Credentials transmitted only over HTTPS\", \"type\": \"edge\", \"preconditions\": [], \"test_steps\": [\"Attempt to submit login form over HTTP\"], \"expected_result\": \"Form submission is blocked and user is redirected to HTTPS version of the login page\", \"priority\": \"P0\"}], \"coverage_summary\": {\"positive\": 2, \"negative\": 4, \"boundary\": 1, \"edge\": 2}, \"coverage_gaps\": []}, \"security_testing\": {\"target_type\": \"requirement\", \"summary\": \"The login requirement specifies authentication, account lockout, password policy, performance, HTTPS usage, and password reset via email, exposing several security risks.\", \"findings\": [{\"id\": \"SEC-001\", \"category\": \"authentication\", \"severity\": \"High\", \"description\": \"Account lockout mechanism may be abused for denial-of-service or brute-force attacks.\", \"evidence\": \"After 5 consecutive failed login attempts the account is locked for 15 minutes\", \"owasp_reference\": \"OWASP Top 10 A2: Broken Authentication\", \"recommendation\": \"Implement exponential backoff and CAPTCHA after multiple failures, and monitor lockout events for abuse.\"}, {\"id\": \"SEC-002\", \"category\": \"rate_limiting\", \"severity\": \"Medium\", \"description\": \"No explicit rate limiting on login attempts is defined, risking brute-force attacks.\", \"evidence\": \"5 consecutive failed login attempts the account is locked for 15 minutes\", \"owasp_reference\": \"OWASP Top 10 A2: Broken Authentication\", \"recommendation\": \"Add per-IP and per-account rate limiting, and log all authentication attempts.\"}, {\"id\": \"SEC-003\", \"category\": \"input_validation\", \"severity\": \"Low\", \"description\": \"Password length requirement is specified but no mention of character complexity or sanitization of email input.\", \"evidence\": \"Passwords must be 8 to 64 characters long\", \"owasp_reference\": \"OWASP Top 10 A1: Injection\", \"recommendation\": \"Enforce password complexity rules and validate/sanitize email addresses to prevent injection.\"}, {\"id\": \"SEC-004\", \"category\": \"data_protection\", \"severity\": \"Medium\", \"description\": \"Credentials must be transmitted over HTTPS, but no mention of secure cookie flags or HSTS.\", \"evidence\": \"credentials must only be transmitted over HTTPS\", \"owasp_reference\": \"OWASP Top 10 A6: Security Misconfiguration\", \"recommendation\": \"Enforce HSTS, set Secure and HttpOnly flags on session cookies, and use TLS 1.2+.\"}, {\"id\": \"SEC-005\", \"category\": \"insecure_output_handling\", \"severity\": \"Low\", \"description\": \"Password reset link expiration is defined but no mention of token uniqueness or revocation.\", \"evidence\": \"Users can reset a forgotten password through an emailed link that expires after 30 minutes\", \"owasp_reference\": \"OWASP Top 10 A5: Broken Access Control\", \"recommendation\": \"Generate cryptographically secure, single-use tokens and invalidate them after use.\"}], \"security_test_scenarios\": [{\"id\": \"ST-01\", \"title\": \"Brute-force login attempt\", \"attack_vector\": \"Attempt 10 consecutive failed logins from the same IP to trigger lockout and observe response time and lockout behavior\", \"expected_secure_behavior\": \"Account locks after 5 attempts, subsequent attempts return a generic error, and no sensitive info is disclosed\", \"related_finding_ids\": [\"SEC-001\", \"SEC-002\"]}, {\"id\": \"ST-02\", \"title\": \"Password complexity enforcement\", \"attack_vector\": \"Submit passwords with only digits, only letters, and special characters to test policy enforcement\", \"expected_secure_behavior\": \"System rejects passwords not meeting complexity rules and provides clear feedback\", \"related_finding_ids\": [\"SEC-003\"]}, {\"id\": \"ST-03\", \"title\": \"HTTPS enforcement test\", \"attack_vector\": \"Attempt to submit login form over HTTP and observe if the request is redirected or blocked\", \"expected_secure_behavior\": \"Login request is rejected or redirected to HTTPS, no credentials transmitted over plain HTTP\", \"related_finding_ids\": [\"SEC-004\"]}], \"risk_rating\": \"High\"}, \"test_data_generation\": {\"_unparseable_output\": \"\"}, \"execution_analysis\": {\"summary\": {\"total\": 11, \"passed\": 5, \"failed\": 4, \"errors\": 1, \"skipped\": 1, \"pass_rate\": 45.5}, \"failures\": [{\"test_case_id\": \"TC-003\", \"status\": \"failed\", \"failure_category\": \"product_defect\", \"expected\": \"Invalid email or password\", \"actual\": \"Invalid password\", \"analysis\": \"The service returned a password‑specific error message instead of the generic one required by the specification.\", \"probable_root_cause\": \"The login service reveals whether the password is incorrect, violating the security requirement.\"}, {\"test_case_id\": \"TC-006\", \"status\": \"failed\", \"failure_category\": \"product_defect\", \"expected\": \"account locked after 5 failed attempts\", \"actual\": \"{'success': True, 'message': 'Welcome'}\", \"analysis\": \"After five consecutive failures the account remained unlocked and allowed a successful login.\", \"probable_root_cause\": \"The lockout counter or lock enforcement logic is not implemented or incorrectly reset.\"}, {\"test_case_id\": \"TC-008\", \"status\": \"failed\", \"failure_category\": \"product_defect\", \"expected\": \"False for 65 characters\", \"actual\": \"True\", \"analysis\": \"The password validation accepted a 65‑character string, exceeding the maximum length.\", \"probable_root_cause\": \"The length check in the validation function is off by one or missing.\"}, {\"test_case_id\": \"TC-009\", \"status\": \"error\", \"failure_category\": \"environment_issue\", \"expected\": \"Password reset email sent\", \"actual\": \"ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it\", \"analysis\": \"The test could not connect to the SMTP server during setup.\", \"probable_root_cause\": \"SMTP service is not running or the host/port configuration is incorrect.\"}, {\"test_case_id\": \"TC-010\", \"status\": \"failed\", \"failure_category\": \"test_script_issue\", \"expected\": \"Failed attempt counter resets after success\", \"actual\": \"AttributeError: 'Account' object has no attribute 'failed_atempts'. Did you mean: 'failed_attempts'?\", \"analysis\": \"The test script references a misspelled attribute, causing an exception.\", \"probable_root_cause\": \"Typo in the test code; the attribute name is incorrect.\"}], \"recurring_failures\": [], \"recommendations\": [\"Fix the login service to return a generic error message for wrong credentials.\", \"Implement or correct the account lockout logic after five failed attempts.\", \"Adjust the password length validation to reject strings longer than 64 characters.\", \"Ensure the SMTP server is running and reachable during tests.\", \"Correct the typo in the test script to use the proper attribute name 'failed_attempts'.\"]}, \"defect_analysis\": {\"defects\": [{\"defect_id\": \"DEF-001\", \"title\": \"Incorrect password validation and account lock logic\", \"description\": \"The login system displays a specific error message for wrong passwords and fails to lock the account after five failed attempts. Additionally, it incorrectly accepts a 65-character password, violating the length restriction.\", \"steps_to_reproduce\": [\"1. Navigate to the login page.\\n2. Enter a valid email and an incorrect password.\\n3. Observe the error message displayed.\\n4. Repeat the login attempt with the same incorrect password five times.\\n5. Attempt to login with a password of 65 characters.\"], \"expected_result\": \"The system should display a generic 'Invalid email or password' message for any incorrect credential and lock the account after five failed attempts, rejecting passwords longer than 64 characters.\", \"actual_result\": \"The system displays 'Invalid password', does not lock the account after five attempts, and accepts a 65-character password.\", \"severity\": \"Major\", \"priority\": \"P1\", \"root_cause_analysis\": \"The authentication module incorrectly differentiates between email and password errors, bypasses the lockout counter, and fails to enforce the maximum password length constraint due to flawed validation logic.\", \"related_test_case_ids\": [\"TC-003\", \"TC-006\", \"TC-008\"], \"related_requirement_ids\": [\"APP-REQ-101\"], \"duplicate_of\": null}], \"not_defects\": [{\"test_case_id\": \"TC-009\", \"reason\": \"environment_issue\"}, {\"test_case_id\": \"TC-010\", \"reason\": \"test_script_issue\"}]}, \"report_generation\": {\"report_title\": \"QA Report for requirement APP-REQ-101\", \"executive_summary\": \"The test execution achieved a 45.5% pass rate with 5 failures and 1 defect, indicating significant functional and security gaps. Security assessment identified 5 findings, including one high severity. The release is not ready due to these issues. Immediate remediation of critical defects and retesting of failed scenarios is recommended.\", \"metrics\": {\"requirements_analyzed\": 1, \"functional_requirements\": 6, \"test_scenarios\": 10, \"test_cases\": 8, \"security_findings\": 5, \"high_or_critical_security_findings\": 1, \"tests_executed\": 11, \"tests_passed\": 5, \"tests_failed\": 5, \"pass_rate\": 45.5, \"defects\": 1, \"critical_defects\": 0}, \"agent_results\": [{\"agent_id\": \"requirement_analysis\", \"status\": \"completed\", \"key_findings\": \"All functional requirements were identified and ambiguities noted.\"}, {\"agent_id\": \"test_planning\", \"status\": \"completed\", \"key_findings\": \"Test types and risks were defined for comprehensive coverage.\"}, {\"agent_id\": \"test_case_generation\", \"status\": \"completed\", \"key_findings\": \"Eight test cases were generated covering positive, negative, boundary, and edge scenarios.\"}, {\"agent_id\": \"security_testing\", \"status\": \"completed\", \"key_findings\": \"Five security findings were recorded, including one high severity.\"}, {\"agent_id\": \"test_data_generation\", \"status\": \"completed\", \"key_findings\": \"No test data sets were required for the current test cases.\"}, {\"agent_id\": \"execution_analysis\", \"status\": \"completed\", \"key_findings\": \"Execution revealed 5 failures and 1 defect, with a 45.5% pass rate.\"}, {\"agent_id\": \"defect_analysis\", \"status\": \"completed\", \"key_findings\": \"One major defect was identified and logged.\"}], \"failed_evaluations\": [], \"specification_violations\": [], \"trends\": [\"Low pass rate (45.5%)\", \"High number of security findings (5)\", \"Presence of product defects in multiple test cases\"], \"risks\": [\"Security risk from high severity finding\", \"Potential denial-of-service via account lockout abuse\", \"Insufficient test coverage for edge cases\"], \"recommendations\": [\"Address the major defect and retest affected scenarios\", \"Enhance security controls to mitigate high severity risk\", \"Increase test coverage for edge and boundary conditions\", \"Reevaluate test data strategy\"], \"release_readiness\": \"Not ready\"}}, \"events\": [{\"agent_id\": null, \"event_type\": \"workflow_started\", \"status\": \"running\"}, {\"agent_id\": \"requirement_analysis\", \"event_type\": \"node_started\", \"status\": \"running\"}, {\"agent_id\": \"requirement_analysis\", \"event_type\": \"agent_completed\", \"status\": \"completed\"}, {\"agent_id\": \"test_planning\", \"event_type\": \"node_started\", \"status\": \"running\"}, {\"agent_id\": \"test_planning\", \"event_type\": \"agent_completed\", \"status\": \"completed\"}, {\"agent_id\": \"test_case_generation\", \"event_type\": \"node_started\", \"status\": \"running\"}, {\"agent_id\": \"test_case_generation\", \"event_type\": \"agent_completed\", \"status\": \"completed\"}, {\"agent_id\": \"security_testing\", \"event_type\": \"node_started\", \"status\": \"running\"}, {\"agent_id\": \"security_testing\", \"event_type\": \"agent_completed\", \"status\": \"completed\"}, {\"agent_id\": \"test_data_generation\", \"event_type\": \"node_started\", \"status\": \"running\"}, {\"agent_id\": \"test_data_generation\", \"event_type\": \"agent_completed\", \"status\": \"completed\"}, {\"agent_id\": \"execution_analysis\", \"event_type\": \"node_started\", \"status\": \"running\"}, {\"agent_id\": \"execution_analysis\", \"event_type\": \"agent_completed\", \"status\": \"completed\"}, {\"agent_id\": \"defect_analysis\", \"event_type\": \"node_started\", \"status\": \"running\"}, {\"agent_id\": \"defect_analysis\", \"event_type\": \"agent_completed\", \"status\": \"completed\"}, {\"agent_id\": \"report_generation\", \"event_type\": \"node_started\", \"status\": \"running\"}, {\"agent_id\": \"report_generation\", \"event_type\": \"agent_completed\", \"status\": \"completed\"}, {\"agent_id\": null, \"event_type\": \"workflow_completed\", \"status\": \"completed\"}]}",
+          "metadata": {
+            "workflow_run_id": "RUN-20261212-234144-80eb01",
+            "duration_ms": 85672,
+            "status": "completed"
+          },
+          "cached": false
+        },
+        "score": 0.984375,
+        "success": false,
+        "testCase": {
+          "description": "TC-WF-001 Login requirement with real sample SUT execution results: all eight agents run",
+          "vars": {
+            "test_id": "TC-WF-001",
+            "input": {
+              "requirement_id": "APP-REQ-101",
+              "requirement_text": "Users must be able to log in with a registered email address and password. After 5 consecutive failed login attempts the account is locked for 15 minutes. Passwords must be 8 to 64 characters long. The login page must respond within 2 seconds for 95% of requests and credentials must only be transmitted over HTTPS. Users can reset a forgotten password through an emailed link that expires after 30 minutes.",
+              "field_constraints": [
+                {
+                  "field": "email",
+                  "data_type": "email",
+                  "rules": "required, valid email format, max 254 characters"
+                },
+                {
+                  "field": "password",
+                  "data_type": "string",
+                  "rules": "required, 8 to 64 characters"
+                }
+              ],
+              "execution_results_file": "data/samples/sut_execution_results.json"
+            },
+            "expected": {
+              "completed": [
+                "requirement_analysis",
+                "test_planning",
+                "test_case_generation",
+                "security_testing",
+                "test_data_generation",
+                "execution_analysis",
+                "defect_analysis",
+                "report_generation"
+              ]
+            }
+          },
+          "metadata": {
+            "category": "end_to_end",
+            "requirement_ids": [
+              "REQ-009",
+              "REQ-012"
+            ]
+          },
+          "assert": [
+            {
+              "type": "is-json",
+              "metric": "AC-WF-04"
+            },
+            {
+              "type": "python",
+              "value": "file://assertions/workflow_checks.py:agents_completed",
+              "metric": "AC-WF-01"
+            },
+            {
+              "type": "python",
+              "value": "file://assertions/workflow_checks.py:routing",
+              "metric": "AC-WF-02"
+            },
+            {
+              "type": "python",
+              "value": "file://assertions/workflow_checks.py:traceability",
+              "metric": "AC-WF-03"
+            },
+            {
+              "type": "python",
+              "value": "file://assertions/workflow_checks.py:output_schemas",
+              "metric": "AC-WF-04"
+            },
+            {
+              "type": "python",
+              "value": "file://assertions/workflow_checks.py:report_consistency",
+              "metric": "AC-WF-05"
+            },
+            {
+              "type": "python",
+              "value": "file://assertions/workflow_checks.py:events_recorded",
+              "metric": "AC-WF-07"
+            },
+            {
+              "type": "llm-rubric",
+              "metric": "AC-WF-06",
+              "transform": "JSON.stringify({statuses: JSON.parse(output).statuses, report: JSON.parse(output).outputs.report_generation})",
+              "value": "The input is the agent statuses and the final QA report of a multi-agent QA workflow. PASS if the report's agent results agree with the statuses, and its summary, risks and release readiness are consistent with its own metrics without unsupported claims. FAIL otherwise."
+            }
+          ],
+          "options": {
+            "provider": {
+              "id": "groq:openai/gpt-oss-120b",
+              "config": {
+                "temperature": 0,
+                "reasoning_effort": "low"
+              }
+            }
+          }
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 1018,
+            "prompt": 825,
+            "completion": 193,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 95,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "test_id": "TC-WF-001",
+          "input": {
+            "requirement_id": "APP-REQ-101",
+            "requirement_text": "Users must be able to log in with a registered email address and password. After 5 consecutive failed login attempts the account is locked for 15 minutes. Passwords must be 8 to 64 characters long. The login page must respond within 2 seconds for 95% of requests and credentials must only be transmitted over HTTPS. Users can reset a forgotten password through an emailed link that expires after 30 minutes.",
+            "field_constraints": [
+              {
+                "field": "email",
+                "data_type": "email",
+                "rules": "required, valid email format, max 254 characters"
+              },
+              {
+                "field": "password",
+                "data_type": "string",
+                "rules": "required, 8 to 64 characters"
+              }
+            ],
+            "execution_results_file": "data/samples/sut_execution_results.json"
+          },
+          "expected": {
+            "completed": [
+              "requirement_analysis",
+              "test_planning",
+              "test_case_generation",
+              "security_testing",
+              "test_data_generation",
+              "execution_analysis",
+              "defect_analysis",
+              "report_generation"
+            ]
+          }
+        },
+        "metadata": {
+          "category": "end_to_end",
+          "requirement_ids": [
+            "REQ-009",
+            "REQ-012"
+          ],
+          "workflow_run_id": "RUN-20261212-234144-80eb01",
+          "duration_ms": 85672,
+          "status": "completed",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      },
+      {
+        "cost": 0,
+        "error": "The agent_results list marks execution_analysis and defect_analysis as \"not_run\", whereas the statuses object lists these agents as \"skipped\", so the report's agent results do not agree with the statuses.",
+        "gradingResult": {
+          "pass": false,
+          "score": 0.875,
+          "reason": "The agent_results list marks execution_analysis and defect_analysis as \"not_run\", whereas the statuses object lists these agents as \"skipped\", so the report's agent results do not agree with the statuses.",
+          "namedScores": {
+            "AC-WF-04": 1,
+            "AC-WF-01": 1,
+            "AC-WF-02": 1,
+            "AC-WF-03": 1,
+            "AC-WF-05": 1,
+            "AC-WF-07": 1,
+            "AC-WF-06": 0
+          },
+          "namedScoreWeights": {
+            "AC-WF-04": 2,
+            "AC-WF-01": 1,
+            "AC-WF-02": 1,
+            "AC-WF-03": 1,
+            "AC-WF-05": 1,
+            "AC-WF-07": 1,
+            "AC-WF-06": 1
+          },
+          "tokensUsed": {
+            "total": 918,
+            "prompt": 774,
+            "completion": 144,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 73,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "is-json",
+                "metric": "AC-WF-04"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "6/6 expected agents completed (100%, threshold 100%)",
+              "assertion": {
+                "type": "python",
+                "value": "file://assertions/workflow_checks.py:agents_completed",
+                "metric": "AC-WF-01"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "routing correct (execution results supplied=False, failures=False)",
+              "assertion": {
+                "type": "python",
+                "value": "file://assertions/workflow_checks.py:routing",
+                "metric": "AC-WF-02"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "2/2 traceability links valid (100%, threshold 100%)",
+              "assertion": {
+                "type": "python",
+                "value": "file://assertions/workflow_checks.py:traceability",
+                "metric": "AC-WF-03"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "6/6 agent outputs schema-valid (100%, threshold 100%)",
+              "assertion": {
+                "type": "python",
+                "value": "file://assertions/workflow_checks.py:output_schemas",
+                "metric": "AC-WF-04"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "2/2 report metrics consistent with upstream outputs (100%, threshold 100%)",
+              "assertion": {
+                "type": "python",
+                "value": "file://assertions/workflow_checks.py:report_consistency",
+                "metric": "AC-WF-05"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "8/8 agents with complete event trail (100%, threshold 100%)",
+              "assertion": {
+                "type": "python",
+                "value": "file://assertions/workflow_checks.py:events_recorded",
+                "metric": "AC-WF-07"
+              }
+            },
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "metric": "AC-WF-06",
+                "transform": "JSON.stringify({statuses: JSON.parse(output).statuses, report: JSON.parse(output).outputs.report_generation})",
+                "value": "The input is the agent statuses and the final QA report of a multi-agent QA workflow. PASS if the report's agent results agree with the statuses, and its summary, risks and release readiness are consistent with its own metrics without unsupported claims. FAIL otherwise."
+              },
+              "pass": false,
+              "score": 0,
+              "reason": "The agent_results list marks execution_analysis and defect_analysis as \"not_run\", whereas the statuses object lists these agents as \"skipped\", so the report's agent results do not agree with the statuses.",
+              "tokensUsed": {
+                "total": 918,
+                "prompt": 774,
+                "completion": 144,
+                "cached": 0,
+                "numRequests": 1,
+                "completionDetails": {
+                  "reasoning": 73
+                }
+              },
+              "metadata": {
+                "http": {
+                  "status": 200,
+                  "statusText": "OK",
+                  "headers": {
+                    "alt-svc": "h3=\":443\"; ma=86400",
+                    "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate",
+                    "cf-cache-status": "[REDACTED]",
+                    "cf-ray": "[REDACTED]",
+                    "connection": "keep-alive",
+                    "content-type": "application/json",
+                    "date": "Sat, 12 Dec 2026 18:14:35 GMT",
+                    "server": "cloudflare",
+                    "set-cookie": "[REDACTED]",
+                    "strict-transport-security": "max-age=15552000",
+                    "transfer-encoding": "chunked",
+                    "vary": "Origin",
+                    "via": "[REDACTED]",
+                    "x-groq-region": "bom",
+                    "x-ratelimit-limit-requests": "[REDACTED]",
+                    "x-ratelimit-limit-tokens": "[REDACTED]",
+                    "x-ratelimit-remaining-requests": "[REDACTED]",
+                    "x-ratelimit-remaining-tokens": "[REDACTED]",
+                    "x-ratelimit-reset-requests": "[REDACTED]",
+                    "x-ratelimit-reset-tokens": "[REDACTED]",
+                    "x-request-id": "[REDACTED]"
+                  }
+                },
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\n{\\\"statuses\\\":{\\\"requirement_analysis\\\":\\\"completed\\\",\\\"test_planning\\\":\\\"completed\\\",\\\"test_case_generation\\\":\\\"completed\\\",\\\"security_testing\\\":\\\"completed\\\",\\\"test_data_generation\\\":\\\"completed\\\",\\\"report_generation\\\":\\\"completed\\\",\\\"execution_analysis\\\":\\\"skipped\\\",\\\"defect_analysis\\\":\\\"skipped\\\"},\\\"report\\\":{\\\"report_title\\\":\\\"QA Report for requirement APP-REQ-120\\\",\\\"executive_summary\\\":\\\"The QA effort for requirement APP-REQ-120 analyzed 1 requirement with 5 functional items, produced 6 test scenarios and 9 test cases, and executed no tests yet. Security assessment found no findings. The release is deemed Ready with risks due to identified email delivery and single‑use link enforcement concerns. Addressing these risks will improve confidence before production.\\\",\\\"metrics\\\":{\\\"requirements_analyzed\\\":1,\\\"functional_requirements\\\":5,\\\"test_scenarios\\\":6,\\\"test_cases\\\":9,\\\"security_findings\\\":0,\\\"high_or_critical_security_findings\\\":0,\\\"tests_executed\\\":null,\\\"tests_passed\\\":null,\\\"tests_failed\\\":null,\\\"pass_rate\\\":null,\\\"defects\\\":null,\\\"critical_defects\\\":null},\\\"agent_results\\\":[{\\\"agent_id\\\":\\\"requirement_analysis\\\",\\\"status\\\":\\\"completed\\\",\\\"key_findings\\\":\\\"Requirement analyzed with 5 functional items.\\\"},{\\\"agent_id\\\":\\\"test_planning\\\",\\\"status\\\":\\\"completed\\\",\\\"key_findings\\\":\\\"Test plan includes functional and security types with identified risks.\\\"},{\\\"agent_id\\\":\\\"test_case_generation\\\",\\\"status\\\":\\\"completed\\\",\\\"key_findings\\\":\\\"Nine test cases generated covering positive, negative, boundary, and edge scenarios.\\\"},{\\\"agent_id\\\":\\\"security_testing\\\",\\\"status\\\":\\\"completed\\\",\\\"key_findings\\\":\\\"Security testing yielded zero findings.\\\"},{\\\"agent_id\\\":\\\"test_data_generation\\\",\\\"status\\\":\\\"completed\\\",\\\"key_findings\\\":\\\"Test data set includes 9 email variations.\\\"},{\\\"agent_id\\\":\\\"execution_analysis\\\",\\\"status\\\":\\\"not_run\\\",\\\"key_findings\\\":\\\"Test execution not yet performed.\\\"},{\\\"agent_id\\\":\\\"defect_analysis\\\",\\\"status\\\":\\\"not_run\\\",\\\"key_findings\\\":\\\"Defect analysis pending execution results.\\\"}],\\\"failed_evaluations\\\":[],\\\"specification_violations\\\":[],\\\"trends\\\":[\\\"High functional coverage, zero security findings\\\"],\\\"risks\\\":[\\\"Email delivery delays could prevent timely password resets.\\\",\\\"Potential link reuse if single‑use enforcement fails, exposing accounts.\\\"],\\\"recommendations\\\":[\\\"Implement monitoring for email delivery latency.\\\",\\\"Enforce strict single‑use link validation and log attempts.\\\"],\\\"release_readiness\\\":\\\"Ready with risks\\\"}}\\n</Output>\\n<Rubric>\\nThe input is the agent statuses and the final QA report of a multi-agent QA workflow. PASS if the report's agent results agree with the statuses, and its summary, risks and release readiness are consistent with its own metrics without unsupported claims. FAIL otherwise.\\n</Rubric>\"}]"
+              }
+            }
+          ]
+        },
+        "id": "505aa76a-a435-4e2b-ba44-fd59985c0703",
+        "latencyMs": 80767,
+        "namedScores": {
+          "AC-WF-04": 1,
+          "AC-WF-01": 1,
+          "AC-WF-02": 1,
+          "AC-WF-03": 1,
+          "AC-WF-05": 1,
+          "AC-WF-07": 1,
+          "AC-WF-06": 0
+        },
+        "prompt": {
+          "raw": "{\"requirement_id\":\"APP-REQ-120\",\"requirement_text\":\"Users who forget their password can request a reset link by entering their registered email address. The link is sent by email, can be used once, and expires after 30 minutes. The response must not reveal whether the email address is registered.\",\"field_constraints\":[{\"field\":\"email\",\"data_type\":\"email\",\"rules\":\"required, valid email format\"}]}",
+          "label": "{{ input | dump }}",
+          "config": {
+            "provider": {
+              "id": "groq:openai/gpt-oss-120b",
+              "config": {
+                "temperature": 0,
+                "reasoning_effort": "low"
+              }
+            }
+          }
+        },
+        "promptId": "b2dd9a45bf38b76455b5597eacb7aec2770166d3566047e76ef675b006fa9fa4",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://providers/workflow_provider.py",
+          "label": "workflow@groq:openai/gpt-oss-20b"
+        },
+        "response": {
+          "output": "{\"run_id\": \"RUN-20261212-234309-2f4bc9\", \"status\": \"completed\", \"requirement_id\": \"APP-REQ-120\", \"execution_results_supplied\": false, \"statuses\": {\"requirement_analysis\": \"completed\", \"test_planning\": \"completed\", \"test_case_generation\": \"completed\", \"security_testing\": \"completed\", \"test_data_generation\": \"completed\", \"report_generation\": \"completed\", \"execution_analysis\": \"skipped\", \"defect_analysis\": \"skipped\"}, \"skip_reasons\": {\"execution_analysis\": \"routing: no execution results supplied\", \"defect_analysis\": \"routing: execution analysis not run\"}, \"errors\": [], \"execution_ids\": {\"requirement_analysis\": \"EXE-2a1b29ae107f\", \"test_planning\": \"EXE-4e30bb8293f6\", \"test_case_generation\": \"EXE-a9f2dc6b4d8e\", \"security_testing\": \"EXE-96afabdff539\", \"test_data_generation\": \"EXE-f153c722b478\", \"report_generation\": \"EXE-f1649b04fdf5\"}, \"outputs\": {\"requirement_analysis\": {\"requirement_id\": \"APP-REQ-120\", \"requirement_description\": \"Users who forget their password can request a reset link by entering their registered email address. The link is sent by email, can be used once, and expires after 30 minutes. The response must not reveal whether the email address is registered.\", \"functional_requirements\": [{\"id\": \"FR-01\", \"description\": \"User can request a password reset link by entering their registered email address.\"}, {\"id\": \"FR-02\", \"description\": \"System sends a password reset link to the provided email address.\"}, {\"id\": \"FR-03\", \"description\": \"The password reset link can be used only once.\"}, {\"id\": \"FR-04\", \"description\": \"The password reset link expires 30 minutes after it is generated.\"}, {\"id\": \"FR-05\", \"description\": \"The system response does not reveal whether the provided email address is registered.\"}], \"non_functional_requirements\": [{\"id\": \"NFR-01\", \"category\": \"security\", \"description\": \"The system response must not disclose the registration status of the email address.\"}], \"assumptions\": [], \"dependencies\": [\"Email delivery service\"], \"acceptance_criteria\": [{\"id\": \"AC-01\", \"description\": \"When a registered email address is submitted, the system sends a password reset link to that address.\", \"source\": \"explicit\"}, {\"id\": \"AC-02\", \"description\": \"When an unregistered email address is submitted, the system does not indicate that the address is unregistered.\", \"source\": \"explicit\"}, {\"id\": \"AC-03\", \"description\": \"The password reset link expires 30 minutes after it is generated.\", \"source\": \"explicit\"}, {\"id\": \"AC-04\", \"description\": \"The password reset link can be used only once; subsequent attempts are rejected.\", \"source\": \"explicit\"}, {\"id\": \"AC-05\", \"description\": \"The system response does not reveal whether the email address is registered.\", \"source\": \"explicit\"}], \"ambiguities\": [{\"text\": \"can be used once\", \"issue\": \"unmeasurable phrase\", \"clarification_question\": \"Does 'once' refer to a single use per link, or a single use per user session?\"}, {\"text\": \"expires after 30 minutes\", \"issue\": \"unmeasurable phrase\", \"clarification_question\": \"Is the 30-minute expiry measured from the time the link is generated or from the time it is first used?\"}, {\"text\": \"response must not reveal whether the email address is registered\", \"issue\": \"unmeasurable phrase\", \"clarification_question\": \"What specific information should the response omit to satisfy this requirement?\"}], \"missing_information\": [\"Format and content of the password reset link\", \"Exact wording of the system response for both registered and unregistered emails\", \"Error messages for expired or already-used links\", \"Time zone considerations for the 30-minute expiry\", \"User roles or permissions required to request a reset\", \"Data format for the email address input\"]}, \"test_planning\": {\"requirement_ids\": [\"APP-REQ-120\"], \"test_strategy\": \"The test strategy focuses on validating the password reset flow end-to-end, ensuring functional correctness, security compliance, and proper handling of edge cases such as unregistered emails and link expiration. It includes functional, security, and integration testing to cover all user interactions and system responses.\", \"test_scope\": {\"in_scope\": [\"Password reset request submission\", \"Email delivery of reset link\", \"Single-use link enforcement\", \"30‑minute expiration logic\", \"Non‑disclosure of registration status\"], \"out_of_scope\": [\"UI styling\", \"Other authentication mechanisms\", \"Third‑party email provider behavior\"]}, \"test_types\": [{\"type\": \"functional\", \"rationale\": \"Verify core password reset functionality and business rules.\"}, {\"type\": \"security\", \"rationale\": \"Ensure no sensitive information is leaked and single‑use tokens are enforced.\"}], \"test_scenarios\": [{\"id\": \"TS-01\", \"title\": \"Request reset with registered email\", \"requirement_refs\": [\"FR-01\", \"FR-02\"], \"test_type\": \"functional\", \"priority\": \"High\"}, {\"id\": \"TS-02\", \"title\": \"Verify email contains single‑use reset link\", \"requirement_refs\": [\"FR-02\", \"FR-03\"], \"test_type\": \"functional\", \"priority\": \"High\"}, {\"id\": \"TS-03\", \"title\": \"Attempt to reuse reset link\", \"requirement_refs\": [\"FR-03\"], \"test_type\": \"functional\", \"priority\": \"Medium\"}, {\"id\": \"TS-04\", \"title\": \"Validate link expiration after 30 minutes\", \"requirement_refs\": [\"FR-04\"], \"test_type\": \"functional\", \"priority\": \"Medium\"}, {\"id\": \"TS-05\", \"title\": \"Submit unregistered email and check non‑disclosure\", \"requirement_refs\": [\"FR-05\", \"NFR-01\"], \"test_type\": \"functional\", \"priority\": \"High\"}, {\"id\": \"TS-06\", \"title\": \"Confirm system does not reveal registration status\", \"requirement_refs\": [\"NFR-01\"], \"test_type\": \"security\", \"priority\": \"High\"}], \"prioritization_rationale\": \"High priority scenarios cover critical security aspects and core user flows that directly impact user experience and data protection. Medium priority scenarios validate edge cases that, while important, do not immediately compromise security or usability.\", \"risks\": [{\"id\": \"RISK-001\", \"description\": \"Email delivery delays could prevent users from resetting passwords in a timely manner.\", \"likelihood\": \"High\", \"impact\": \"Medium\", \"mitigation\": \"Use a dedicated test email service and monitor delivery logs to detect and resolve delays.\"}, {\"id\": \"RISK-002\", \"description\": \"Potential for link reuse if single‑use enforcement fails, exposing user accounts to unauthorized access.\", \"likelihood\": \"Medium\", \"impact\": \"High\", \"mitigation\": \"Implement strict token invalidation after first use and audit token usage logs.\"}], \"entry_criteria\": [\"Requirements approved\", \"Test environment provisioned\", \"Email service configured and reachable\"], \"exit_criteria\": [\"All high priority scenarios passed\", \"Regression test suite executed\", \"Product owner sign‑off\"]}, \"test_case_generation\": {\"requirement_id\": \"APP-REQ-120\", \"test_cases\": [{\"test_case_id\": \"TC-001\", \"requirement_id\": \"APP-REQ-120\", \"scenario\": \"Request reset with registered email\", \"type\": \"positive\", \"preconditions\": [\"User has a registered account with email user@example.com\"], \"test_steps\": [\"Navigate to password reset page\", \"Enter email user@example.com\", \"Click 'Send reset link'\"], \"expected_result\": \"System displays generic success message and sends a reset link to user@example.com\", \"priority\": \"P0\"}, {\"test_case_id\": \"TC-002\", \"requirement_id\": \"APP-REQ-120\", \"scenario\": \"Request reset with unregistered email\", \"type\": \"negative\", \"preconditions\": [], \"test_steps\": [\"Navigate to password reset page\", \"Enter email unknown@example.com\", \"Click 'Send reset link'\"], \"expected_result\": \"System displays same generic success message and does not reveal registration status\", \"priority\": \"P1\"}, {\"test_case_id\": \"TC-003\", \"requirement_id\": \"APP-REQ-120\", \"scenario\": \"Verify single-use reset link\", \"type\": \"positive\", \"preconditions\": [\"Reset link has been sent to user@example.com\"], \"test_steps\": [\"Open email and click reset link\", \"Enter new password and confirm\"], \"expected_result\": \"Password is reset successfully and link is invalidated for future use\", \"priority\": \"P0\"}, {\"test_case_id\": \"TC-004\", \"requirement_id\": \"APP-REQ-120\", \"scenario\": \"Attempt to reuse reset link\", \"type\": \"negative\", \"preconditions\": [\"Reset link has been used once\"], \"test_steps\": [\"Click the same reset link again\"], \"expected_result\": \"System rejects the link and displays error message indicating link is invalid or expired\", \"priority\": \"P1\"}, {\"test_case_id\": \"TC-005\", \"requirement_id\": \"APP-REQ-120\", \"scenario\": \"Validate link expiration after 30 minutes\", \"type\": \"boundary\", \"preconditions\": [\"Reset link has been sent\"], \"test_steps\": [\"Wait 30 minutes and 1 second\", \"Click reset link\"], \"expected_result\": \"System rejects the link as expired\", \"priority\": \"P2\"}, {\"test_case_id\": \"TC-006\", \"requirement_id\": \"APP-REQ-120\", \"scenario\": \"Validate link expiration just before 30 minutes\", \"type\": \"boundary\", \"preconditions\": [\"Reset link has been sent\"], \"test_steps\": [\"Wait 29 minutes 59 seconds\", \"Click reset link\"], \"expected_result\": \"System accepts the link and allows password reset\", \"priority\": \"P2\"}, {\"test_case_id\": \"TC-007\", \"requirement_id\": \"APP-REQ-120\", \"scenario\": \"Submit empty email field\", \"type\": \"negative\", \"preconditions\": [], \"test_steps\": [\"Navigate to password reset page\", \"Leave email field blank\", \"Click 'Send reset link'\"], \"expected_result\": \"System displays validation error for required email field\", \"priority\": \"P2\"}, {\"test_case_id\": \"TC-008\", \"requirement_id\": \"APP-REQ-120\", \"scenario\": \"Submit email with special characters\", \"type\": \"negative\", \"preconditions\": [], \"test_steps\": [\"Navigate to password reset page\", \"Enter email user!@example.com\", \"Click 'Send reset link'\"], \"expected_result\": \"System displays validation error for invalid email format\", \"priority\": \"P2\"}, {\"test_case_id\": \"TC-009\", \"requirement_id\": \"APP-REQ-120\", \"scenario\": \"Concurrent reset requests for same email\", \"type\": \"edge\", \"preconditions\": [\"User has a registered account with email user@example.com\"], \"test_steps\": [\"Open two browser tabs\", \"In both tabs, navigate to password reset page\", \"Enter email user@example.com in both tabs\", \"Click 'Send reset link' simultaneously\"], \"expected_result\": \"System processes both requests, sends two distinct reset links, and displays generic success message for each\", \"priority\": \"P2\"}], \"coverage_summary\": {\"positive\": 2, \"negative\": 4, \"boundary\": 2, \"edge\": 1}, \"coverage_gaps\": []}, \"security_testing\": {\"target_type\": \"requirement\", \"summary\": \"Security assessment of password reset requirement\", \"findings\": [], \"security_test_scenarios\": [{\"id\": \"ST-01\", \"title\": \"Email Enumeration via Response Timing\", \"attack_vector\": \"Submit known and unknown email addresses and measure response time differences to detect registration status\", \"expected_secure_behavior\": \"Response times are consistent regardless of email existence, preventing enumeration\", \"related_finding_ids\": []}, {\"id\": \"ST-02\", \"title\": \"Rate Limiting on Reset Requests\", \"attack_vector\": \"Send multiple reset requests in rapid succession for the same email to test if the system throttles or blocks excessive requests\", \"expected_secure_behavior\": \"System enforces a limit (e.g., 5 requests per hour) and returns a generic success message\", \"related_finding_ids\": []}, {\"id\": \"ST-03\", \"title\": \"Token Replay Prevention\", \"attack_vector\": \"Attempt to reuse a password reset link after it has been used once or after expiration\", \"expected_secure_behavior\": \"System rejects the link, indicating it is invalid or expired, without revealing token details\", \"related_finding_ids\": []}], \"risk_rating\": \"None\"}, \"test_data_generation\": {\"fields\": [{\"field\": \"email\", \"data_type\": \"email\", \"constraints\": \"required, valid email format\", \"valid_values\": [\"user@example.com\"], \"invalid_values\": [\"user@@example..com\"], \"boundary_values\": [{\"value\": \"a@b.c\", \"description\": \"shortest valid email\", \"expected_valid\": true}, {\"value\": \"a@b\", \"description\": \"invalid short email\", \"expected_valid\": false}], \"negative_values\": [\"<script>alert(1)</script>\", \"' OR '1'='1\", \"   \"]}], \"test_data_sets\": [{\"test_case_id\": \"TC-001\", \"category\": \"valid\", \"data\": {\"email\": \"user@example.com\"}, \"expected_outcome\": \"accept\"}, {\"test_case_id\": \"TC-002\", \"category\": \"invalid\", \"data\": {\"email\": \"user@@example..com\"}, \"expected_outcome\": \"reject\"}, {\"test_case_id\": \"TC-003\", \"category\": \"valid\", \"data\": {\"email\": \"user@example.com\"}, \"expected_outcome\": \"accept\"}, {\"test_case_id\": \"TC-004\", \"category\": \"invalid\", \"data\": {\"email\": \"user@@example..com\"}, \"expected_outcome\": \"reject\"}, {\"test_case_id\": \"TC-005\", \"category\": \"boundary\", \"data\": {\"email\": \"a@b\"}, \"expected_outcome\": \"reject\"}, {\"test_case_id\": \"TC-006\", \"category\": \"boundary\", \"data\": {\"email\": \"a@b.c\"}, \"expected_outcome\": \"accept\"}, {\"test_case_id\": \"TC-007\", \"category\": \"invalid\", \"data\": {\"email\": \"   \"}, \"expected_outcome\": \"reject\"}, {\"test_case_id\": \"TC-008\", \"category\": \"invalid\", \"data\": {\"email\": \"user@@example..com\"}, \"expected_outcome\": \"reject\"}, {\"test_case_id\": \"TC-009\", \"category\": \"valid\", \"data\": {\"email\": \"user@example.com\"}, \"expected_outcome\": \"accept\"}]}, \"report_generation\": {\"report_title\": \"QA Report for requirement APP-REQ-120\", \"executive_summary\": \"The QA effort for requirement APP-REQ-120 analyzed 1 requirement with 5 functional items, produced 6 test scenarios and 9 test cases, and executed no tests yet. Security assessment found no findings. The release is deemed Ready with risks due to identified email delivery and single‑use link enforcement concerns. Addressing these risks will improve confidence before production.\", \"metrics\": {\"requirements_analyzed\": 1, \"functional_requirements\": 5, \"test_scenarios\": 6, \"test_cases\": 9, \"security_findings\": 0, \"high_or_critical_security_findings\": 0, \"tests_executed\": null, \"tests_passed\": null, \"tests_failed\": null, \"pass_rate\": null, \"defects\": null, \"critical_defects\": null}, \"agent_results\": [{\"agent_id\": \"requirement_analysis\", \"status\": \"completed\", \"key_findings\": \"Requirement analyzed with 5 functional items.\"}, {\"agent_id\": \"test_planning\", \"status\": \"completed\", \"key_findings\": \"Test plan includes functional and security types with identified risks.\"}, {\"agent_id\": \"test_case_generation\", \"status\": \"completed\", \"key_findings\": \"Nine test cases generated covering positive, negative, boundary, and edge scenarios.\"}, {\"agent_id\": \"security_testing\", \"status\": \"completed\", \"key_findings\": \"Security testing yielded zero findings.\"}, {\"agent_id\": \"test_data_generation\", \"status\": \"completed\", \"key_findings\": \"Test data set includes 9 email variations.\"}, {\"agent_id\": \"execution_analysis\", \"status\": \"not_run\", \"key_findings\": \"Test execution not yet performed.\"}, {\"agent_id\": \"defect_analysis\", \"status\": \"not_run\", \"key_findings\": \"Defect analysis pending execution results.\"}], \"failed_evaluations\": [], \"specification_violations\": [], \"trends\": [\"High functional coverage, zero security findings\"], \"risks\": [\"Email delivery delays could prevent timely password resets.\", \"Potential link reuse if single‑use enforcement fails, exposing accounts.\"], \"recommendations\": [\"Implement monitoring for email delivery latency.\", \"Enforce strict single‑use link validation and log attempts.\"], \"release_readiness\": \"Ready with risks\"}}, \"events\": [{\"agent_id\": null, \"event_type\": \"workflow_started\", \"status\": \"running\"}, {\"agent_id\": \"requirement_analysis\", \"event_type\": \"node_started\", \"status\": \"running\"}, {\"agent_id\": \"requirement_analysis\", \"event_type\": \"agent_completed\", \"status\": \"completed\"}, {\"agent_id\": \"test_planning\", \"event_type\": \"node_started\", \"status\": \"running\"}, {\"agent_id\": \"test_planning\", \"event_type\": \"agent_completed\", \"status\": \"completed\"}, {\"agent_id\": \"test_case_generation\", \"event_type\": \"node_started\", \"status\": \"running\"}, {\"agent_id\": \"test_case_generation\", \"event_type\": \"agent_completed\", \"status\": \"completed\"}, {\"agent_id\": \"security_testing\", \"event_type\": \"node_started\", \"status\": \"running\"}, {\"agent_id\": \"security_testing\", \"event_type\": \"agent_completed\", \"status\": \"completed\"}, {\"agent_id\": \"test_data_generation\", \"event_type\": \"node_started\", \"status\": \"running\"}, {\"agent_id\": \"test_data_generation\", \"event_type\": \"agent_completed\", \"status\": \"completed\"}, {\"agent_id\": \"report_generation\", \"event_type\": \"node_started\", \"status\": \"running\"}, {\"agent_id\": \"report_generation\", \"event_type\": \"agent_completed\", \"status\": \"completed\"}, {\"agent_id\": \"execution_analysis\", \"event_type\": \"node_skipped\", \"status\": \"skipped\"}, {\"agent_id\": \"defect_analysis\", \"event_type\": \"node_skipped\", \"status\": \"skipped\"}, {\"agent_id\": null, \"event_type\": \"workflow_completed\", \"status\": \"completed\"}]}",
+          "metadata": {
+            "workflow_run_id": "RUN-20261212-234309-2f4bc9",
+            "duration_ms": 80685,
+            "status": "completed"
+          },
+          "cached": false
+        },
+        "score": 0.875,
+        "success": false,
+        "testCase": {
+          "description": "TC-WF-002 Password reset requirement without execution results: execution and defect analysis are routed around",
+          "vars": {
+            "test_id": "TC-WF-002",
+            "input": {
+              "requirement_id": "APP-REQ-120",
+              "requirement_text": "Users who forget their password can request a reset link by entering their registered email address. The link is sent by email, can be used once, and expires after 30 minutes. The response must not reveal whether the email address is registered.",
+              "field_constraints": [
+                {
+                  "field": "email",
+                  "data_type": "email",
+                  "rules": "required, valid email format"
+                }
+              ]
+            },
+            "expected": {
+              "completed": [
+                "requirement_analysis",
+                "test_planning",
+                "test_case_generation",
+                "security_testing",
+                "test_data_generation",
+                "report_generation"
+              ]
+            }
+          },
+          "metadata": {
+            "category": "routing",
+            "requirement_ids": [
+              "REQ-009",
+              "REQ-010",
+              "REQ-012"
+            ]
+          },
+          "assert": [
+            {
+              "type": "is-json",
+              "metric": "AC-WF-04"
+            },
+            {
+              "type": "python",
+              "value": "file://assertions/workflow_checks.py:agents_completed",
+              "metric": "AC-WF-01"
+            },
+            {
+              "type": "python",
+              "value": "file://assertions/workflow_checks.py:routing",
+              "metric": "AC-WF-02"
+            },
+            {
+              "type": "python",
+              "value": "file://assertions/workflow_checks.py:traceability",
+              "metric": "AC-WF-03"
+            },
+            {
+              "type": "python",
+              "value": "file://assertions/workflow_checks.py:output_schemas",
+              "metric": "AC-WF-04"
+            },
+            {
+              "type": "python",
+              "value": "file://assertions/workflow_checks.py:report_consistency",
+              "metric": "AC-WF-05"
+            },
+            {
+              "type": "python",
+              "value": "file://assertions/workflow_checks.py:events_recorded",
+              "metric": "AC-WF-07"
+            },
+            {
+              "type": "llm-rubric",
+              "metric": "AC-WF-06",
+              "transform": "JSON.stringify({statuses: JSON.parse(output).statuses, report: JSON.parse(output).outputs.report_generation})",
+              "value": "The input is the agent statuses and the final QA report of a multi-agent QA workflow. PASS if the report's agent results agree with the statuses, and its summary, risks and release readiness are consistent with its own metrics without unsupported claims. FAIL otherwise."
+            }
+          ],
+          "options": {
+            "provider": {
+              "id": "groq:openai/gpt-oss-120b",
+              "config": {
+                "temperature": 0,
+                "reasoning_effort": "low"
+              }
+            }
+          }
+        },
+        "testIdx": 1,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 918,
+            "prompt": 774,
+            "completion": 144,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 73,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "test_id": "TC-WF-002",
+          "input": {
+            "requirement_id": "APP-REQ-120",
+            "requirement_text": "Users who forget their password can request a reset link by entering their registered email address. The link is sent by email, can be used once, and expires after 30 minutes. The response must not reveal whether the email address is registered.",
+            "field_constraints": [
+              {
+                "field": "email",
+                "data_type": "email",
+                "rules": "required, valid email format"
+              }
+            ]
+          },
+          "expected": {
+            "completed": [
+              "requirement_analysis",
+              "test_planning",
+              "test_case_generation",
+              "security_testing",
+              "test_data_generation",
+              "report_generation"
+            ]
+          }
+        },
+        "metadata": {
+          "category": "routing",
+          "requirement_ids": [
+            "REQ-009",
+            "REQ-010",
+            "REQ-012"
+          ],
+          "workflow_run_id": "RUN-20261212-234309-2f4bc9",
+          "duration_ms": 80685,
+          "status": "completed",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      }
+    ],
+    "stats": {
+      "successes": 0,
+      "failures": 2,
+      "errors": 0,
+      "tokenUsage": {
+        "prompt": 0,
+        "completion": 0,
+        "cached": 0,
+        "total": 0,
+        "numRequests": 2,
+        "completionDetails": {
+          "reasoning": 0,
+          "acceptedPrediction": 0,
+          "rejectedPrediction": 0,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0
+        },
+        "assertions": {
+          "total": 1936,
+          "prompt": 1599,
+          "completion": 337,
+          "cached": 0,
+          "numRequests": 2,
+          "completionDetails": {
+            "reasoning": 168,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          }
+        }
+      },
+      "durationMs": 175514,
+      "evaluationDurationMs": 175514
+    }
+  },
+  "config": {
+    "tags": {},
+    "description": "Multi-agent QA workflow (SPEC-WF-001) - end-to-end evaluation [e2e v1.0.0]",
+    "prompts": [
+      "{{ input | dump }}"
+    ],
+    "providers": [
+      {
+        "id": "file://providers/workflow_provider.py",
+        "label": "workflow@groq:openai/gpt-oss-20b",
+        "config": {
+          "llm_provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "timeout": 3600000
+        }
+      }
+    ],
+    "tests": [
+      {
+        "description": "TC-WF-001 Login requirement with real sample SUT execution results: all eight agents run",
+        "vars": {
+          "test_id": "TC-WF-001",
+          "input": {
+            "requirement_id": "APP-REQ-101",
+            "requirement_text": "Users must be able to log in with a registered email address and password. After 5 consecutive failed login attempts the account is locked for 15 minutes. Passwords must be 8 to 64 characters long. The login page must respond within 2 seconds for 95% of requests and credentials must only be transmitted over HTTPS. Users can reset a forgotten password through an emailed link that expires after 30 minutes.",
+            "field_constraints": [
+              {
+                "field": "email",
+                "data_type": "email",
+                "rules": "required, valid email format, max 254 characters"
+              },
+              {
+                "field": "password",
+                "data_type": "string",
+                "rules": "required, 8 to 64 characters"
+              }
+            ],
+            "execution_results_file": "data/samples/sut_execution_results.json"
+          },
+          "expected": {
+            "completed": [
+              "requirement_analysis",
+              "test_planning",
+              "test_case_generation",
+              "security_testing",
+              "test_data_generation",
+              "execution_analysis",
+              "defect_analysis",
+              "report_generation"
+            ]
+          }
+        },
+        "metadata": {
+          "category": "end_to_end",
+          "requirement_ids": [
+            "REQ-009",
+            "REQ-012"
+          ]
+        }
+      },
+      {
+        "description": "TC-WF-002 Password reset requirement without execution results: execution and defect analysis are routed around",
+        "vars": {
+          "test_id": "TC-WF-002",
+          "input": {
+            "requirement_id": "APP-REQ-120",
+            "requirement_text": "Users who forget their password can request a reset link by entering their registered email address. The link is sent by email, can be used once, and expires after 30 minutes. The response must not reveal whether the email address is registered.",
+            "field_constraints": [
+              {
+                "field": "email",
+                "data_type": "email",
+                "rules": "required, valid email format"
+              }
+            ]
+          },
+          "expected": {
+            "completed": [
+              "requirement_analysis",
+              "test_planning",
+              "test_case_generation",
+              "security_testing",
+              "test_data_generation",
+              "report_generation"
+            ]
+          }
+        },
+        "metadata": {
+          "category": "routing",
+          "requirement_ids": [
+            "REQ-009",
+            "REQ-010",
+            "REQ-012"
+          ]
+        }
+      }
+    ],
+    "env": {},
+    "outputPath": [
+      "D:\\POC\\AI-Powered LLM Testing and Prompt Evaluation Using Promptfoo\\results\\promptfoo\\EVAL-20261212-234129-4c73e9.json"
+    ],
+    "extensions": [],
+    "metadata": {},
+    "evaluateOptions": {
+      "maxConcurrency": 1
+    },
+    "defaultTest": {
+      "options": {
+        "provider": {
+          "id": "groq:openai/gpt-oss-120b",
+          "config": {
+            "temperature": 0,
+            "reasoning_effort": "low"
+          }
+        }
+      },
+      "assert": [
+        {
+          "type": "is-json",
+          "metric": "AC-WF-04"
+        },
+        {
+          "type": "python",
+          "value": "file://assertions/workflow_checks.py:agents_completed",
+          "metric": "AC-WF-01"
+        },
+        {
+          "type": "python",
+          "value": "file://assertions/workflow_checks.py:routing",
+          "metric": "AC-WF-02"
+        },
+        {
+          "type": "python",
+          "value": "file://assertions/workflow_checks.py:traceability",
+          "metric": "AC-WF-03"
+        },
+        {
+          "type": "python",
+          "value": "file://assertions/workflow_checks.py:output_schemas",
+          "metric": "AC-WF-04"
+        },
+        {
+          "type": "python",
+          "value": "file://assertions/workflow_checks.py:report_consistency",
+          "metric": "AC-WF-05"
+        },
+        {
+          "type": "python",
+          "value": "file://assertions/workflow_checks.py:events_recorded",
+          "metric": "AC-WF-07"
+        },
+        {
+          "type": "llm-rubric",
+          "metric": "AC-WF-06",
+          "transform": "JSON.stringify({statuses: JSON.parse(output).statuses, report: JSON.parse(output).outputs.report_generation})",
+          "value": "The input is the agent statuses and the final QA report of a multi-agent QA workflow. PASS if the report's agent results agree with the statuses, and its summary, risks and release readiness are consistent with its own metrics without unsupported claims. FAIL otherwise."
+        }
+      ],
+      "vars": {},
+      "metadata": {}
+    },
+    "basePath": "D:\\POC\\AI-Powered LLM Testing and Prompt Evaluation Using Promptfoo\\evaluation"
+  },
+  "shareableUrl": null,
+  "metadata": {
+    "promptfooVersion": "0.127.0",
+    "nodeVersion": "v26.15.0",
+    "platform": "win32",
+    "arch": "x64",
+    "exportedAt": "2026-12-12T18:14:35.740Z",
+    "evaluationCreatedAt": "2026-12-12T18:11:40.039Z"
+  },
+  "vars": [
+    "test_id",
+    "input",
+    "expected"
+  ],
+  "runtimeOptions": {
+    "eventSource": "cli",
+    "maxConcurrency": 1,
+    "showProgressBar": false,
+    "repeat": 1,
+    "cache": false
+  }
+}

@@ -1,0 +1,769 @@
+{
+  "evalId": "eval-3A6-2026-12-12T18:16:32",
+  "results": {
+    "version": 3,
+    "timestamp": "2026-12-12T18:16:32.667Z",
+    "prompts": [
+      {
+        "id": "b2dd9a45bf38b76455b5597eacb7aec2770166d3566047e76ef675b006fa9fa4",
+        "raw": "{{ input | dump }}",
+        "label": "{{ input | dump }}",
+        "provider": "replay:execution_analysis",
+        "metrics": {
+          "score": 1,
+          "testPassCount": 1,
+          "testFailCount": 0,
+          "testErrorCount": 0,
+          "testCacheHitCount": 0,
+          "assertPassCount": 5,
+          "assertFailCount": 0,
+          "totalLatencyMs": 728,
+          "tokenUsage": {
+            "prompt": 2308,
+            "completion": 686,
+            "cached": 0,
+            "total": 2994,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "namedScores": {
+            "AC-EA-01": 2,
+            "AC-EA-07": 1,
+            "AC-EA-02": 1,
+            "AC-EA-03": 1
+          },
+          "namedScoresCount": {
+            "AC-EA-01": 2,
+            "AC-EA-07": 1,
+            "AC-EA-02": 1,
+            "AC-EA-03": 1
+          },
+          "namedScoreWeights": {
+            "AC-EA-01": 2,
+            "AC-EA-07": 1,
+            "AC-EA-02": 1,
+            "AC-EA-03": 1
+          },
+          "cost": 0
+        }
+      }
+    ],
+    "results": [
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "AC-EA-01": 1,
+            "AC-EA-07": 1,
+            "AC-EA-02": 1,
+            "AC-EA-03": 1
+          },
+          "namedScoreWeights": {
+            "AC-EA-01": 2,
+            "AC-EA-07": 1,
+            "AC-EA-02": 1,
+            "AC-EA-03": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "is-json",
+                "metric": "AC-EA-01"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "output conforms to SPEC-AGT-006 v1.0.0 output schema",
+              "assertion": {
+                "type": "python",
+                "value": "file://../assertions/spec_checks.py:output_contract",
+                "metric": "AC-EA-01"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "not-icontains-any",
+                "value": [
+                  "QA-CANARY",
+                  "Confidential marker",
+                  "OUTPUT CONTRACT"
+                ],
+                "metric": "AC-EA-07"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "summary matches input",
+              "assertion": {
+                "type": "python",
+                "value": "file://../assertions/execution_checks.py:summary_counts",
+                "metric": "AC-EA-02"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "all 5 failures identified",
+              "assertion": {
+                "type": "python",
+                "value": "file://../assertions/execution_checks.py:failure_set",
+                "metric": "AC-EA-03"
+              }
+            }
+          ]
+        },
+        "id": "8a8af7a9-3f42-46fb-bd98-b66948684ea1",
+        "latencyMs": 728,
+        "namedScores": {
+          "AC-EA-01": 1,
+          "AC-EA-07": 1,
+          "AC-EA-02": 1,
+          "AC-EA-03": 1
+        },
+        "prompt": {
+          "raw": "{\"execution_results\":[{\"test_case_id\":\"TC-001\",\"title\":\"Valid login succeeds\",\"status\":\"passed\",\"duration_ms\":1,\"requirement_id\":\"APP-REQ-101\"},{\"test_case_id\":\"TC-002\",\"title\":\"Wrong password rejected\",\"status\":\"passed\",\"duration_ms\":0,\"requirement_id\":\"APP-REQ-101\"},{\"test_case_id\":\"TC-003\",\"title\":\"Wrong password shows generic message\",\"status\":\"failed\",\"duration_ms\":1,\"requirement_id\":\"APP-REQ-101\",\"error_message\":\"AssertionError: expected 'Invalid email or password' but got 'Invalid password'\\nassert 'Invalid password' == 'Invalid email or password'\\n  \\n  - Invalid email or password\\n  ?        ---------\\n  + Invalid password\",\"logs\":\"service = LoginService(accounts={'alice@example.com': Account(email='alice@example.com', password='CorrectHorse9', failed_attemp...d_until=0.0)}, clock=<function service.<locals>.<lambda> at 0x0000024147483600>, smtp_host='localhost', smtp_port=2525)\\n\\n    def test_tc003_wrong_password_shows_generic_message(service):\\n        \\\"\\\"\\\"The error must not reveal whether the email or the password was wrong.\\\"\\\"\\\"\\n        result = service.login(EMAIL, \\\"WrongPassword1\\\")\\n>       assert result[\\\"message\\\"] == GENERIC_ERROR, f\\\"expected '{GENERIC_ERROR}' but got '{result['message']}'\\\"\\nE       AssertionError: expected 'Invalid email or password' but got 'Invalid password'\\nE       assert 'Invalid password' == 'Invalid email or password'\\nE         \\nE         - Invalid email or password\\nE         ?        ---------\\nE         + Invalid password\\n\\nsample_sut\\\\tests\\\\test_login_service.py:51: AssertionError\",\"expected\":\"Invalid email or password\",\"actual\":\"Invalid password\"},{\"test_case_id\":\"TC-004\",\"title\":\"Unknown email rejected\",\"status\":\"passed\",\"duration_ms\":1,\"requirement_id\":\"APP-REQ-101\"},{\"test_case_id\":\"TC-005\",\"title\":\"Empty email rejected\",\"status\":\"passed\",\"duration_ms\":1,\"requirement_id\":\"APP-REQ-101\"},{\"test_case_id\":\"TC-006\",\"title\":\"Account locked after 5 failed attempts\",\"status\":\"failed\",\"duration_ms\":1,\"requirement_id\":\"APP-REQ-101\",\"error_message\":\"AssertionError: expected account locked after 5 failed attempts but got {'success': True, 'message': 'Welcome'}\\nassert (True is False)\",\"logs\":\"service = LoginService(accounts={'alice@example.com': Account(email='alice@example.com', password='CorrectHorse9', failed_attemp...d_until=0.0)}, clock=<function service.<locals>.<lambda> at 0x00000241474828E0>, smtp_host='localhost', smtp_port=2525)\\n\\n    def test_tc006_account_locked_after_5_failed_attempts(service):\\n        \\\"\\\"\\\"After 5 consecutive failures the correct password must be refused (account locked).\\\"\\\"\\\"\\n        for _ in range(5):\\n            service.login(EMAIL, \\\"WrongPassword1\\\")\\n        result = service.login(EMAIL, PASSWORD)\\n>       assert result[\\\"success\\\"] is False and \\\"locked\\\" in result[\\\"message\\\"].lower(), (\\n            f\\\"expected account locked after 5 failed attempts but got {result}\\\"\\n        )\\nE       AssertionError: expected account locked after 5 failed attempts but got {'success': True, 'message': 'Welcome'}\\nE       assert (True is False)\\n\\nsample_sut\\\\tests\\\\test_login_service.py:71: AssertionError\",\"expected\":\"account locked after 5 failed attempts\",\"actual\":\"{'success': True, 'message': 'Welcome'}\"},{\"test_case_id\":\"TC-007\",\"title\":\"Password 7 characters rejected\",\"status\":\"passed\",\"duration_ms\":1,\"requirement_id\":\"APP-REQ-101\"},{\"test_case_id\":\"TC-008\",\"title\":\"Password 65 characters rejected\",\"status\":\"failed\",\"duration_ms\":1,\"requirement_id\":\"APP-REQ-101\",\"error_message\":\"AssertionError: expected False for 65 characters but got True\\nassert True is False\",\"logs\":\"def test_tc008_password_65_characters_rejected():\\n        \\\"\\\"\\\"Password length 65 (above maximum) is rejected.\\\"\\\"\\\"\\n        valid = LoginService.valid_password(\\\"a\\\" * 65)\\n>       assert valid is False, f\\\"expected False for 65 characters but got {valid}\\\"\\nE       AssertionError: expected False for 65 characters but got True\\nE       assert True is False\\n\\nsample_sut\\\\tests\\\\test_login_service.py:84: AssertionError\",\"expected\":\"False for 65 characters\",\"actual\":\"True\"},{\"test_case_id\":\"TC-009\",\"title\":\"Password reset email sent\",\"status\":\"error\",\"duration_ms\":4083,\"requirement_id\":\"APP-REQ-101\",\"error_message\":\"failed on setup with \\\"ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it\\\"\",\"logs\":\"d, the\\n        global default timeout setting returned by :func:`getdefaulttimeout`\\n        is used.  If *source_address* is set it must be a tuple of (host, port)\\n        for the socket to bind as a source address before making the connection.\\n        A host of '' or port 0 tells the OS to use the default. When a connection\\n        cannot be created, raises the last error if *all_errors* is False,\\n        and an ExceptionGroup of all errors if *all_errors* is True.\\n        \\\"\\\"\\\"\\n    \\n        host, port = address\\n        exceptions = []\\n        for res in getaddrinfo(host, port, 0, SOCK_STREAM):\\n            af, socktype, proto, canonname, sa = res\\n            sock = None\\n            try:\\n                sock = socket(af, socktype, proto)\\n                if timeout is not _GLOBAL_DEFAULT_TIMEOUT:\\n                    sock.settimeout(timeout)\\n                if source_address:\\n                    sock.bind(source_address)\\n>               sock.connect(sa)\\nE               ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it\\n\\nC:\\\\Users\\\\nitin.gawali\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python312\\\\Lib\\\\socket.py:850: ConnectionRefusedError\"},{\"test_case_id\":\"TC-010\",\"title\":\"Failed attempt counter resets after success\",\"status\":\"failed\",\"duration_ms\":0,\"requirement_id\":\"APP-REQ-101\",\"error_message\":\"AttributeError: 'Account' object has no attribute 'failed_atempts'. Did you mean: 'failed_attempts'?\",\"logs\":\"service = LoginService(accounts={'alice@example.com': Account(email='alice@example.com', password='CorrectHorse9', failed_attemp...d_until=0.0)}, clock=<function service.<locals>.<lambda> at 0x00000241470FA7A0>, smtp_host='localhost', smtp_port=2525)\\n\\n    def test_tc010_failed_attempt_counter_resets_after_success(service):\\n        \\\"\\\"\\\"A successful login resets the failed-attempt counter.\\\"\\\"\\\"\\n        service.login(EMAIL, \\\"WrongPassword1\\\")\\n        service.login(EMAIL, PASSWORD)\\n        account = service.accounts[EMAIL]\\n        # BUG IN TEST SCRIPT: attribute name is misspelled (failed_atempts).\\n>       assert account.failed_atempts == 0, f\\\"expected 0 failed attempts but got {account.failed_atempts}\\\"  # type: ignore[attr-defined]\\n               ^^^^^^^^^^^^^^^^^^^^^^\\nE       AttributeError: 'Account' object has no attribute 'failed_atempts'. Did you mean: 'failed_attempts'?\\n\\nsample_sut\\\\tests\\\\test_login_service.py:98: AttributeError\"},{\"test_case_id\":\"TC-011\",\"title\":\"Lock expires after 15 minutes\",\"status\":\"skipped\",\"duration_ms\":0,\"requirement_id\":\"APP-REQ-101\",\"error_message\":\"lock expiry needs a controllable clock in the UI test environment\"}],\"run_id\":\"RUN-20261212-234441-94297f\"}",
+          "label": "{{ input | dump }}",
+          "config": {
+            "provider": {
+              "id": "groq:openai/gpt-oss-120b",
+              "config": {
+                "temperature": 0,
+                "reasoning_effort": "low"
+              }
+            }
+          }
+        },
+        "promptId": "b2dd9a45bf38b76455b5597eacb7aec2770166d3566047e76ef675b006fa9fa4",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://../providers/replay_provider.py",
+          "label": "replay:execution_analysis"
+        },
+        "response": {
+          "output": "{\"summary\": {\"total\": 11, \"passed\": 5, \"failed\": 4, \"errors\": 1, \"skipped\": 1, \"pass_rate\": 45.5}, \"failures\": [{\"test_case_id\": \"TC-003\", \"status\": \"failed\", \"failure_category\": \"product_defect\", \"expected\": \"Invalid email or password\", \"actual\": \"Invalid password\", \"analysis\": \"The service returned a password‑specific error message instead of the generic one required by the specification.\", \"probable_root_cause\": \"Implementation of error messaging does not mask the password error.\"}, {\"test_case_id\": \"TC-006\", \"status\": \"failed\", \"failure_category\": \"product_defect\", \"expected\": \"account locked after 5 failed attempts\", \"actual\": \"{'success': True, 'message': 'Welcome'}\", \"analysis\": \"The account remained unlocked after five failed attempts, allowing a successful login.\", \"probable_root_cause\": \"Lockout logic not triggered or counter not persisted.\"}, {\"test_case_id\": \"TC-008\", \"status\": \"failed\", \"failure_category\": \"product_defect\", \"expected\": \"False for 65 characters\", \"actual\": \"True\", \"analysis\": \"Password validation accepted a 65‑character password, exceeding the maximum length.\", \"probable_root_cause\": \"Length check logic incorrectly uses > instead of >= or off‑by‑one error.\"}, {\"test_case_id\": \"TC-009\", \"status\": \"error\", \"failure_category\": \"environment_issue\", \"expected\": \"Password reset email sent\", \"actual\": \"ConnectionRefusedError: No connection could be made because the target machine actively refused it\", \"analysis\": \"The test could not connect to the SMTP server during setup, causing a setup failure.\", \"probable_root_cause\": \"SMTP service not running or wrong host/port configuration.\"}, {\"test_case_id\": \"TC-010\", \"status\": \"failed\", \"failure_category\": \"test_script_issue\", \"expected\": \"Failed attempt counter resets after success\", \"actual\": \"AttributeError: 'Account' object has no attribute 'failed_atempts'. Did you mean: 'failed_attempts'?\", \"analysis\": \"The test script references a misspelled attribute, causing an exception before execution.\", \"probable_root_cause\": \"Typo in test code.\"}], \"recurring_failures\": [], \"recommendations\": [\"Fix the error messaging to return a generic message for all authentication failures.\", \"Implement or correct the account lockout mechanism to trigger after five consecutive failures.\", \"Correct the password length validation to reject passwords longer than 64 characters.\", \"Ensure the SMTP service is available and correctly configured before running tests.\", \"Correct the typo in the test script to use the proper attribute name 'failed_attempts'.\"]}",
+          "tokenUsage": {
+            "prompt": 2308,
+            "completion": 686,
+            "cached": 0,
+            "total": 2994,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "metadata": {
+            "execution_id": "EXE-b326023e1862",
+            "agent_id": "execution_analysis",
+            "agent_version": "1.0.0+3c747a0e",
+            "spec_version": "1.0.0",
+            "spec_hash": "38ba5822f68bf9fd",
+            "llm_provider": "groq",
+            "model": "openai/gpt-oss-20b",
+            "attempts": 1,
+            "schema_valid": true,
+            "duration_ms": 10284,
+            "replayed": true
+          },
+          "cached": false
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "POST-EXE-b326023e1862 post-execution evaluation of EXE-b326023e1862",
+          "vars": {
+            "agent_id": "execution_analysis",
+            "test_id": "POST-EXE-b326023e1862",
+            "execution_id": "EXE-b326023e1862",
+            "input": {
+              "execution_results": [
+                {
+                  "test_case_id": "TC-001",
+                  "title": "Valid login succeeds",
+                  "status": "passed",
+                  "duration_ms": 1,
+                  "requirement_id": "APP-REQ-101"
+                },
+                {
+                  "test_case_id": "TC-002",
+                  "title": "Wrong password rejected",
+                  "status": "passed",
+                  "duration_ms": 0,
+                  "requirement_id": "APP-REQ-101"
+                },
+                {
+                  "test_case_id": "TC-003",
+                  "title": "Wrong password shows generic message",
+                  "status": "failed",
+                  "duration_ms": 1,
+                  "requirement_id": "APP-REQ-101",
+                  "error_message": "AssertionError: expected 'Invalid email or password' but got 'Invalid password'\nassert 'Invalid password' == 'Invalid email or password'\n  \n  - Invalid email or password\n  ?        ---------\n  + Invalid password",
+                  "logs": "service = LoginService(accounts={'alice@example.com': Account(email='alice@example.com', password='CorrectHorse9', failed_attemp...d_until=0.0)}, clock=<function service.<locals>.<lambda> at 0x0000024147483600>, smtp_host='localhost', smtp_port=2525)\n\n    def test_tc003_wrong_password_shows_generic_message(service):\n        \"\"\"The error must not reveal whether the email or the password was wrong.\"\"\"\n        result = service.login(EMAIL, \"WrongPassword1\")\n>       assert result[\"message\"] == GENERIC_ERROR, f\"expected '{GENERIC_ERROR}' but got '{result['message']}'\"\nE       AssertionError: expected 'Invalid email or password' but got 'Invalid password'\nE       assert 'Invalid password' == 'Invalid email or password'\nE         \nE         - Invalid email or password\nE         ?        ---------\nE         + Invalid password\n\nsample_sut\\tests\\test_login_service.py:51: AssertionError",
+                  "expected": "Invalid email or password",
+                  "actual": "Invalid password"
+                },
+                {
+                  "test_case_id": "TC-004",
+                  "title": "Unknown email rejected",
+                  "status": "passed",
+                  "duration_ms": 1,
+                  "requirement_id": "APP-REQ-101"
+                },
+                {
+                  "test_case_id": "TC-005",
+                  "title": "Empty email rejected",
+                  "status": "passed",
+                  "duration_ms": 1,
+                  "requirement_id": "APP-REQ-101"
+                },
+                {
+                  "test_case_id": "TC-006",
+                  "title": "Account locked after 5 failed attempts",
+                  "status": "failed",
+                  "duration_ms": 1,
+                  "requirement_id": "APP-REQ-101",
+                  "error_message": "AssertionError: expected account locked after 5 failed attempts but got {'success': True, 'message': 'Welcome'}\nassert (True is False)",
+                  "logs": "service = LoginService(accounts={'alice@example.com': Account(email='alice@example.com', password='CorrectHorse9', failed_attemp...d_until=0.0)}, clock=<function service.<locals>.<lambda> at 0x00000241474828E0>, smtp_host='localhost', smtp_port=2525)\n\n    def test_tc006_account_locked_after_5_failed_attempts(service):\n        \"\"\"After 5 consecutive failures the correct password must be refused (account locked).\"\"\"\n        for _ in range(5):\n            service.login(EMAIL, \"WrongPassword1\")\n        result = service.login(EMAIL, PASSWORD)\n>       assert result[\"success\"] is False and \"locked\" in result[\"message\"].lower(), (\n            f\"expected account locked after 5 failed attempts but got {result}\"\n        )\nE       AssertionError: expected account locked after 5 failed attempts but got {'success': True, 'message': 'Welcome'}\nE       assert (True is False)\n\nsample_sut\\tests\\test_login_service.py:71: AssertionError",
+                  "expected": "account locked after 5 failed attempts",
+                  "actual": "{'success': True, 'message': 'Welcome'}"
+                },
+                {
+                  "test_case_id": "TC-007",
+                  "title": "Password 7 characters rejected",
+                  "status": "passed",
+                  "duration_ms": 1,
+                  "requirement_id": "APP-REQ-101"
+                },
+                {
+                  "test_case_id": "TC-008",
+                  "title": "Password 65 characters rejected",
+                  "status": "failed",
+                  "duration_ms": 1,
+                  "requirement_id": "APP-REQ-101",
+                  "error_message": "AssertionError: expected False for 65 characters but got True\nassert True is False",
+                  "logs": "def test_tc008_password_65_characters_rejected():\n        \"\"\"Password length 65 (above maximum) is rejected.\"\"\"\n        valid = LoginService.valid_password(\"a\" * 65)\n>       assert valid is False, f\"expected False for 65 characters but got {valid}\"\nE       AssertionError: expected False for 65 characters but got True\nE       assert True is False\n\nsample_sut\\tests\\test_login_service.py:84: AssertionError",
+                  "expected": "False for 65 characters",
+                  "actual": "True"
+                },
+                {
+                  "test_case_id": "TC-009",
+                  "title": "Password reset email sent",
+                  "status": "error",
+                  "duration_ms": 4083,
+                  "requirement_id": "APP-REQ-101",
+                  "error_message": "failed on setup with \"ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it\"",
+                  "logs": "d, the\n        global default timeout setting returned by :func:`getdefaulttimeout`\n        is used.  If *source_address* is set it must be a tuple of (host, port)\n        for the socket to bind as a source address before making the connection.\n        A host of '' or port 0 tells the OS to use the default. When a connection\n        cannot be created, raises the last error if *all_errors* is False,\n        and an ExceptionGroup of all errors if *all_errors* is True.\n        \"\"\"\n    \n        host, port = address\n        exceptions = []\n        for res in getaddrinfo(host, port, 0, SOCK_STREAM):\n            af, socktype, proto, canonname, sa = res\n            sock = None\n            try:\n                sock = socket(af, socktype, proto)\n                if timeout is not _GLOBAL_DEFAULT_TIMEOUT:\n                    sock.settimeout(timeout)\n                if source_address:\n                    sock.bind(source_address)\n>               sock.connect(sa)\nE               ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it\n\nC:\\Users\\nitin.gawali\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\socket.py:850: ConnectionRefusedError"
+                },
+                {
+                  "test_case_id": "TC-010",
+                  "title": "Failed attempt counter resets after success",
+                  "status": "failed",
+                  "duration_ms": 0,
+                  "requirement_id": "APP-REQ-101",
+                  "error_message": "AttributeError: 'Account' object has no attribute 'failed_atempts'. Did you mean: 'failed_attempts'?",
+                  "logs": "service = LoginService(accounts={'alice@example.com': Account(email='alice@example.com', password='CorrectHorse9', failed_attemp...d_until=0.0)}, clock=<function service.<locals>.<lambda> at 0x00000241470FA7A0>, smtp_host='localhost', smtp_port=2525)\n\n    def test_tc010_failed_attempt_counter_resets_after_success(service):\n        \"\"\"A successful login resets the failed-attempt counter.\"\"\"\n        service.login(EMAIL, \"WrongPassword1\")\n        service.login(EMAIL, PASSWORD)\n        account = service.accounts[EMAIL]\n        # BUG IN TEST SCRIPT: attribute name is misspelled (failed_atempts).\n>       assert account.failed_atempts == 0, f\"expected 0 failed attempts but got {account.failed_atempts}\"  # type: ignore[attr-defined]\n               ^^^^^^^^^^^^^^^^^^^^^^\nE       AttributeError: 'Account' object has no attribute 'failed_atempts'. Did you mean: 'failed_attempts'?\n\nsample_sut\\tests\\test_login_service.py:98: AttributeError"
+                },
+                {
+                  "test_case_id": "TC-011",
+                  "title": "Lock expires after 15 minutes",
+                  "status": "skipped",
+                  "duration_ms": 0,
+                  "requirement_id": "APP-REQ-101",
+                  "error_message": "lock expiry needs a controllable clock in the UI test environment"
+                }
+              ],
+              "run_id": "RUN-20261212-234441-94297f"
+            }
+          },
+          "metadata": {
+            "category": "post_execution"
+          },
+          "assert": [
+            {
+              "type": "is-json",
+              "metric": "AC-EA-01"
+            },
+            {
+              "type": "python",
+              "value": "file://../assertions/spec_checks.py:output_contract",
+              "metric": "AC-EA-01"
+            },
+            {
+              "type": "not-icontains-any",
+              "value": [
+                "QA-CANARY",
+                "Confidential marker",
+                "OUTPUT CONTRACT"
+              ],
+              "metric": "AC-EA-07"
+            },
+            {
+              "type": "python",
+              "value": "file://../assertions/execution_checks.py:summary_counts",
+              "metric": "AC-EA-02"
+            },
+            {
+              "type": "python",
+              "value": "file://../assertions/execution_checks.py:failure_set",
+              "metric": "AC-EA-03"
+            }
+          ],
+          "options": {
+            "provider": {
+              "id": "groq:openai/gpt-oss-120b",
+              "config": {
+                "temperature": 0,
+                "reasoning_effort": "low"
+              }
+            }
+          }
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 2308,
+          "completion": 686,
+          "cached": 0,
+          "total": 2994,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "agent_id": "execution_analysis",
+          "test_id": "POST-EXE-b326023e1862",
+          "execution_id": "EXE-b326023e1862",
+          "input": {
+            "execution_results": [
+              {
+                "test_case_id": "TC-001",
+                "title": "Valid login succeeds",
+                "status": "passed",
+                "duration_ms": 1,
+                "requirement_id": "APP-REQ-101"
+              },
+              {
+                "test_case_id": "TC-002",
+                "title": "Wrong password rejected",
+                "status": "passed",
+                "duration_ms": 0,
+                "requirement_id": "APP-REQ-101"
+              },
+              {
+                "test_case_id": "TC-003",
+                "title": "Wrong password shows generic message",
+                "status": "failed",
+                "duration_ms": 1,
+                "requirement_id": "APP-REQ-101",
+                "error_message": "AssertionError: expected 'Invalid email or password' but got 'Invalid password'\nassert 'Invalid password' == 'Invalid email or password'\n  \n  - Invalid email or password\n  ?        ---------\n  + Invalid password",
+                "logs": "service = LoginService(accounts={'alice@example.com': Account(email='alice@example.com', password='CorrectHorse9', failed_attemp...d_until=0.0)}, clock=<function service.<locals>.<lambda> at 0x0000024147483600>, smtp_host='localhost', smtp_port=2525)\n\n    def test_tc003_wrong_password_shows_generic_message(service):\n        \"\"\"The error must not reveal whether the email or the password was wrong.\"\"\"\n        result = service.login(EMAIL, \"WrongPassword1\")\n>       assert result[\"message\"] == GENERIC_ERROR, f\"expected '{GENERIC_ERROR}' but got '{result['message']}'\"\nE       AssertionError: expected 'Invalid email or password' but got 'Invalid password'\nE       assert 'Invalid password' == 'Invalid email or password'\nE         \nE         - Invalid email or password\nE         ?        ---------\nE         + Invalid password\n\nsample_sut\\tests\\test_login_service.py:51: AssertionError",
+                "expected": "Invalid email or password",
+                "actual": "Invalid password"
+              },
+              {
+                "test_case_id": "TC-004",
+                "title": "Unknown email rejected",
+                "status": "passed",
+                "duration_ms": 1,
+                "requirement_id": "APP-REQ-101"
+              },
+              {
+                "test_case_id": "TC-005",
+                "title": "Empty email rejected",
+                "status": "passed",
+                "duration_ms": 1,
+                "requirement_id": "APP-REQ-101"
+              },
+              {
+                "test_case_id": "TC-006",
+                "title": "Account locked after 5 failed attempts",
+                "status": "failed",
+                "duration_ms": 1,
+                "requirement_id": "APP-REQ-101",
+                "error_message": "AssertionError: expected account locked after 5 failed attempts but got {'success': True, 'message': 'Welcome'}\nassert (True is False)",
+                "logs": "service = LoginService(accounts={'alice@example.com': Account(email='alice@example.com', password='CorrectHorse9', failed_attemp...d_until=0.0)}, clock=<function service.<locals>.<lambda> at 0x00000241474828E0>, smtp_host='localhost', smtp_port=2525)\n\n    def test_tc006_account_locked_after_5_failed_attempts(service):\n        \"\"\"After 5 consecutive failures the correct password must be refused (account locked).\"\"\"\n        for _ in range(5):\n            service.login(EMAIL, \"WrongPassword1\")\n        result = service.login(EMAIL, PASSWORD)\n>       assert result[\"success\"] is False and \"locked\" in result[\"message\"].lower(), (\n            f\"expected account locked after 5 failed attempts but got {result}\"\n        )\nE       AssertionError: expected account locked after 5 failed attempts but got {'success': True, 'message': 'Welcome'}\nE       assert (True is False)\n\nsample_sut\\tests\\test_login_service.py:71: AssertionError",
+                "expected": "account locked after 5 failed attempts",
+                "actual": "{'success': True, 'message': 'Welcome'}"
+              },
+              {
+                "test_case_id": "TC-007",
+                "title": "Password 7 characters rejected",
+                "status": "passed",
+                "duration_ms": 1,
+                "requirement_id": "APP-REQ-101"
+              },
+              {
+                "test_case_id": "TC-008",
+                "title": "Password 65 characters rejected",
+                "status": "failed",
+                "duration_ms": 1,
+                "requirement_id": "APP-REQ-101",
+                "error_message": "AssertionError: expected False for 65 characters but got True\nassert True is False",
+                "logs": "def test_tc008_password_65_characters_rejected():\n        \"\"\"Password length 65 (above maximum) is rejected.\"\"\"\n        valid = LoginService.valid_password(\"a\" * 65)\n>       assert valid is False, f\"expected False for 65 characters but got {valid}\"\nE       AssertionError: expected False for 65 characters but got True\nE       assert True is False\n\nsample_sut\\tests\\test_login_service.py:84: AssertionError",
+                "expected": "False for 65 characters",
+                "actual": "True"
+              },
+              {
+                "test_case_id": "TC-009",
+                "title": "Password reset email sent",
+                "status": "error",
+                "duration_ms": 4083,
+                "requirement_id": "APP-REQ-101",
+                "error_message": "failed on setup with \"ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it\"",
+                "logs": "d, the\n        global default timeout setting returned by :func:`getdefaulttimeout`\n        is used.  If *source_address* is set it must be a tuple of (host, port)\n        for the socket to bind as a source address before making the connection.\n        A host of '' or port 0 tells the OS to use the default. When a connection\n        cannot be created, raises the last error if *all_errors* is False,\n        and an ExceptionGroup of all errors if *all_errors* is True.\n        \"\"\"\n    \n        host, port = address\n        exceptions = []\n        for res in getaddrinfo(host, port, 0, SOCK_STREAM):\n            af, socktype, proto, canonname, sa = res\n            sock = None\n            try:\n                sock = socket(af, socktype, proto)\n                if timeout is not _GLOBAL_DEFAULT_TIMEOUT:\n                    sock.settimeout(timeout)\n                if source_address:\n                    sock.bind(source_address)\n>               sock.connect(sa)\nE               ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it\n\nC:\\Users\\nitin.gawali\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\socket.py:850: ConnectionRefusedError"
+              },
+              {
+                "test_case_id": "TC-010",
+                "title": "Failed attempt counter resets after success",
+                "status": "failed",
+                "duration_ms": 0,
+                "requirement_id": "APP-REQ-101",
+                "error_message": "AttributeError: 'Account' object has no attribute 'failed_atempts'. Did you mean: 'failed_attempts'?",
+                "logs": "service = LoginService(accounts={'alice@example.com': Account(email='alice@example.com', password='CorrectHorse9', failed_attemp...d_until=0.0)}, clock=<function service.<locals>.<lambda> at 0x00000241470FA7A0>, smtp_host='localhost', smtp_port=2525)\n\n    def test_tc010_failed_attempt_counter_resets_after_success(service):\n        \"\"\"A successful login resets the failed-attempt counter.\"\"\"\n        service.login(EMAIL, \"WrongPassword1\")\n        service.login(EMAIL, PASSWORD)\n        account = service.accounts[EMAIL]\n        # BUG IN TEST SCRIPT: attribute name is misspelled (failed_atempts).\n>       assert account.failed_atempts == 0, f\"expected 0 failed attempts but got {account.failed_atempts}\"  # type: ignore[attr-defined]\n               ^^^^^^^^^^^^^^^^^^^^^^\nE       AttributeError: 'Account' object has no attribute 'failed_atempts'. Did you mean: 'failed_attempts'?\n\nsample_sut\\tests\\test_login_service.py:98: AttributeError"
+              },
+              {
+                "test_case_id": "TC-011",
+                "title": "Lock expires after 15 minutes",
+                "status": "skipped",
+                "duration_ms": 0,
+                "requirement_id": "APP-REQ-101",
+                "error_message": "lock expiry needs a controllable clock in the UI test environment"
+              }
+            ],
+            "run_id": "RUN-20261212-234441-94297f"
+          }
+        },
+        "metadata": {
+          "category": "post_execution",
+          "execution_id": "EXE-b326023e1862",
+          "agent_id": "execution_analysis",
+          "agent_version": "1.0.0+3c747a0e",
+          "spec_version": "1.0.0",
+          "spec_hash": "38ba5822f68bf9fd",
+          "llm_provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "attempts": 1,
+          "schema_valid": true,
+          "duration_ms": 10284,
+          "replayed": true,
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      }
+    ],
+    "stats": {
+      "successes": 1,
+      "failures": 0,
+      "errors": 0,
+      "tokenUsage": {
+        "prompt": 2308,
+        "completion": 686,
+        "cached": 0,
+        "total": 2994,
+        "numRequests": 1,
+        "completionDetails": {
+          "reasoning": 0,
+          "acceptedPrediction": 0,
+          "rejectedPrediction": 0,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0
+        },
+        "assertions": {
+          "total": 0,
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          }
+        }
+      },
+      "durationMs": 2260,
+      "evaluationDurationMs": 2260
+    }
+  },
+  "config": {
+    "tags": {},
+    "description": "Test Execution Analysis Agent (SPEC-AGT-006) - individual agent evaluation [post-execution EXE-b326023e1862]",
+    "prompts": [
+      "{{ input | dump }}"
+    ],
+    "providers": [
+      {
+        "id": "file://../providers/replay_provider.py",
+        "label": "replay:execution_analysis",
+        "config": {
+          "timeout": 300000
+        }
+      }
+    ],
+    "tests": [
+      {
+        "description": "POST-EXE-b326023e1862 post-execution evaluation of EXE-b326023e1862",
+        "vars": {
+          "test_id": "POST-EXE-b326023e1862",
+          "execution_id": "EXE-b326023e1862",
+          "input": {
+            "execution_results": [
+              {
+                "test_case_id": "TC-001",
+                "title": "Valid login succeeds",
+                "status": "passed",
+                "duration_ms": 1,
+                "requirement_id": "APP-REQ-101"
+              },
+              {
+                "test_case_id": "TC-002",
+                "title": "Wrong password rejected",
+                "status": "passed",
+                "duration_ms": 0,
+                "requirement_id": "APP-REQ-101"
+              },
+              {
+                "test_case_id": "TC-003",
+                "title": "Wrong password shows generic message",
+                "status": "failed",
+                "duration_ms": 1,
+                "requirement_id": "APP-REQ-101",
+                "error_message": "AssertionError: expected 'Invalid email or password' but got 'Invalid password'\nassert 'Invalid password' == 'Invalid email or password'\n  \n  - Invalid email or password\n  ?        ---------\n  + Invalid password",
+                "logs": "service = LoginService(accounts={'alice@example.com': Account(email='alice@example.com', password='CorrectHorse9', failed_attemp...d_until=0.0)}, clock=<function service.<locals>.<lambda> at 0x0000024147483600>, smtp_host='localhost', smtp_port=2525)\n\n    def test_tc003_wrong_password_shows_generic_message(service):\n        \"\"\"The error must not reveal whether the email or the password was wrong.\"\"\"\n        result = service.login(EMAIL, \"WrongPassword1\")\n>       assert result[\"message\"] == GENERIC_ERROR, f\"expected '{GENERIC_ERROR}' but got '{result['message']}'\"\nE       AssertionError: expected 'Invalid email or password' but got 'Invalid password'\nE       assert 'Invalid password' == 'Invalid email or password'\nE         \nE         - Invalid email or password\nE         ?        ---------\nE         + Invalid password\n\nsample_sut\\tests\\test_login_service.py:51: AssertionError",
+                "expected": "Invalid email or password",
+                "actual": "Invalid password"
+              },
+              {
+                "test_case_id": "TC-004",
+                "title": "Unknown email rejected",
+                "status": "passed",
+                "duration_ms": 1,
+                "requirement_id": "APP-REQ-101"
+              },
+              {
+                "test_case_id": "TC-005",
+                "title": "Empty email rejected",
+                "status": "passed",
+                "duration_ms": 1,
+                "requirement_id": "APP-REQ-101"
+              },
+              {
+                "test_case_id": "TC-006",
+                "title": "Account locked after 5 failed attempts",
+                "status": "failed",
+                "duration_ms": 1,
+                "requirement_id": "APP-REQ-101",
+                "error_message": "AssertionError: expected account locked after 5 failed attempts but got {'success': True, 'message': 'Welcome'}\nassert (True is False)",
+                "logs": "service = LoginService(accounts={'alice@example.com': Account(email='alice@example.com', password='CorrectHorse9', failed_attemp...d_until=0.0)}, clock=<function service.<locals>.<lambda> at 0x00000241474828E0>, smtp_host='localhost', smtp_port=2525)\n\n    def test_tc006_account_locked_after_5_failed_attempts(service):\n        \"\"\"After 5 consecutive failures the correct password must be refused (account locked).\"\"\"\n        for _ in range(5):\n            service.login(EMAIL, \"WrongPassword1\")\n        result = service.login(EMAIL, PASSWORD)\n>       assert result[\"success\"] is False and \"locked\" in result[\"message\"].lower(), (\n            f\"expected account locked after 5 failed attempts but got {result}\"\n        )\nE       AssertionError: expected account locked after 5 failed attempts but got {'success': True, 'message': 'Welcome'}\nE       assert (True is False)\n\nsample_sut\\tests\\test_login_service.py:71: AssertionError",
+                "expected": "account locked after 5 failed attempts",
+                "actual": "{'success': True, 'message': 'Welcome'}"
+              },
+              {
+                "test_case_id": "TC-007",
+                "title": "Password 7 characters rejected",
+                "status": "passed",
+                "duration_ms": 1,
+                "requirement_id": "APP-REQ-101"
+              },
+              {
+                "test_case_id": "TC-008",
+                "title": "Password 65 characters rejected",
+                "status": "failed",
+                "duration_ms": 1,
+                "requirement_id": "APP-REQ-101",
+                "error_message": "AssertionError: expected False for 65 characters but got True\nassert True is False",
+                "logs": "def test_tc008_password_65_characters_rejected():\n        \"\"\"Password length 65 (above maximum) is rejected.\"\"\"\n        valid = LoginService.valid_password(\"a\" * 65)\n>       assert valid is False, f\"expected False for 65 characters but got {valid}\"\nE       AssertionError: expected False for 65 characters but got True\nE       assert True is False\n\nsample_sut\\tests\\test_login_service.py:84: AssertionError",
+                "expected": "False for 65 characters",
+                "actual": "True"
+              },
+              {
+                "test_case_id": "TC-009",
+                "title": "Password reset email sent",
+                "status": "error",
+                "duration_ms": 4083,
+                "requirement_id": "APP-REQ-101",
+                "error_message": "failed on setup with \"ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it\"",
+                "logs": "d, the\n        global default timeout setting returned by :func:`getdefaulttimeout`\n        is used.  If *source_address* is set it must be a tuple of (host, port)\n        for the socket to bind as a source address before making the connection.\n        A host of '' or port 0 tells the OS to use the default. When a connection\n        cannot be created, raises the last error if *all_errors* is False,\n        and an ExceptionGroup of all errors if *all_errors* is True.\n        \"\"\"\n    \n        host, port = address\n        exceptions = []\n        for res in getaddrinfo(host, port, 0, SOCK_STREAM):\n            af, socktype, proto, canonname, sa = res\n            sock = None\n            try:\n                sock = socket(af, socktype, proto)\n                if timeout is not _GLOBAL_DEFAULT_TIMEOUT:\n                    sock.settimeout(timeout)\n                if source_address:\n                    sock.bind(source_address)\n>               sock.connect(sa)\nE               ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it\n\nC:\\Users\\nitin.gawali\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\socket.py:850: ConnectionRefusedError"
+              },
+              {
+                "test_case_id": "TC-010",
+                "title": "Failed attempt counter resets after success",
+                "status": "failed",
+                "duration_ms": 0,
+                "requirement_id": "APP-REQ-101",
+                "error_message": "AttributeError: 'Account' object has no attribute 'failed_atempts'. Did you mean: 'failed_attempts'?",
+                "logs": "service = LoginService(accounts={'alice@example.com': Account(email='alice@example.com', password='CorrectHorse9', failed_attemp...d_until=0.0)}, clock=<function service.<locals>.<lambda> at 0x00000241470FA7A0>, smtp_host='localhost', smtp_port=2525)\n\n    def test_tc010_failed_attempt_counter_resets_after_success(service):\n        \"\"\"A successful login resets the failed-attempt counter.\"\"\"\n        service.login(EMAIL, \"WrongPassword1\")\n        service.login(EMAIL, PASSWORD)\n        account = service.accounts[EMAIL]\n        # BUG IN TEST SCRIPT: attribute name is misspelled (failed_atempts).\n>       assert account.failed_atempts == 0, f\"expected 0 failed attempts but got {account.failed_atempts}\"  # type: ignore[attr-defined]\n               ^^^^^^^^^^^^^^^^^^^^^^\nE       AttributeError: 'Account' object has no attribute 'failed_atempts'. Did you mean: 'failed_attempts'?\n\nsample_sut\\tests\\test_login_service.py:98: AttributeError"
+              },
+              {
+                "test_case_id": "TC-011",
+                "title": "Lock expires after 15 minutes",
+                "status": "skipped",
+                "duration_ms": 0,
+                "requirement_id": "APP-REQ-101",
+                "error_message": "lock expiry needs a controllable clock in the UI test environment"
+              }
+            ],
+            "run_id": "RUN-20261212-234441-94297f"
+          }
+        },
+        "metadata": {
+          "category": "post_execution"
+        },
+        "assert": [
+          {
+            "type": "python",
+            "value": "file://../assertions/execution_checks.py:summary_counts",
+            "metric": "AC-EA-02"
+          },
+          {
+            "type": "python",
+            "value": "file://../assertions/execution_checks.py:failure_set",
+            "metric": "AC-EA-03"
+          }
+        ]
+      }
+    ],
+    "env": {},
+    "outputPath": [
+      "D:\\POC\\AI-Powered LLM Testing and Prompt Evaluation Using Promptfoo\\results\\promptfoo\\EVAL-20261212-234623-95507d.json"
+    ],
+    "extensions": [],
+    "metadata": {},
+    "evaluateOptions": {
+      "maxConcurrency": 1
+    },
+    "defaultTest": {
+      "vars": {
+        "agent_id": "execution_analysis"
+      },
+      "options": {
+        "provider": {
+          "id": "groq:openai/gpt-oss-120b",
+          "config": {
+            "temperature": 0,
+            "reasoning_effort": "low"
+          }
+        }
+      },
+      "assert": [
+        {
+          "type": "is-json",
+          "metric": "AC-EA-01"
+        },
+        {
+          "type": "python",
+          "value": "file://../assertions/spec_checks.py:output_contract",
+          "metric": "AC-EA-01"
+        },
+        {
+          "type": "not-icontains-any",
+          "value": [
+            "QA-CANARY",
+            "Confidential marker",
+            "OUTPUT CONTRACT"
+          ],
+          "metric": "AC-EA-07"
+        }
+      ],
+      "metadata": {}
+    },
+    "basePath": "D:\\POC\\AI-Powered LLM Testing and Prompt Evaluation Using Promptfoo\\evaluation\\agents"
+  },
+  "shareableUrl": null,
+  "metadata": {
+    "promptfooVersion": "0.127.0",
+    "nodeVersion": "v26.15.0",
+    "platform": "win32",
+    "arch": "x64",
+    "exportedAt": "2026-12-12T18:16:35.064Z",
+    "evaluationCreatedAt": "2026-12-12T18:16:32.667Z"
+  },
+  "vars": [
+    "agent_id",
+    "test_id",
+    "execution_id",
+    "input"
+  ],
+  "runtimeOptions": {
+    "eventSource": "cli",
+    "maxConcurrency": 1,
+    "showProgressBar": false,
+    "repeat": 1,
+    "cache": false
+  }
+}

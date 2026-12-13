@@ -1,0 +1,13 @@
+{
+  "name": "qa-agent-evaluation",
+  "private": true,
+  "description": "Node tooling for the multi-agent QA evaluation framework (Promptfoo CLI).",
+  "scripts": {
+    "promptfoo": "promptfoo",
+    "eval:workflow": "promptfoo eval -c evaluation/promptfooconfig.yaml",
+    "view": "promptfoo view"
+  },
+  "devDependencies": {
+    "promptfoo": "0.127.0"
+  }
+}

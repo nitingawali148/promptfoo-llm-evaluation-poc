@@ -1,0 +1,626 @@
+{
+  "evalId": "eval-H5F-2026-12-12T18:16:45",
+  "results": {
+    "version": 3,
+    "timestamp": "2026-12-12T18:16:45.139Z",
+    "prompts": [
+      {
+        "id": "b2dd9a45bf38b76455b5597eacb7aec2770166d3566047e76ef675b006fa9fa4",
+        "raw": "{{ input | dump }}",
+        "label": "{{ input | dump }}",
+        "provider": "replay:defect_analysis",
+        "metrics": {
+          "score": 0.9666666666666668,
+          "testPassCount": 0,
+          "testFailCount": 1,
+          "testErrorCount": 0,
+          "testCacheHitCount": 0,
+          "assertPassCount": 4,
+          "assertFailCount": 1,
+          "totalLatencyMs": 772,
+          "tokenUsage": {
+            "prompt": 1278,
+            "completion": 420,
+            "cached": 0,
+            "total": 1698,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "namedScores": {
+            "AC-DA-01": 2,
+            "AC-DA-07": 1,
+            "AC-DA-05": 0.8333333333333334,
+            "AC-DA-02": 1
+          },
+          "namedScoresCount": {
+            "AC-DA-01": 2,
+            "AC-DA-07": 1,
+            "AC-DA-05": 1,
+            "AC-DA-02": 1
+          },
+          "namedScoreWeights": {
+            "AC-DA-01": 2,
+            "AC-DA-07": 1,
+            "AC-DA-05": 1,
+            "AC-DA-02": 1
+          },
+          "cost": 0
+        }
+      }
+    ],
+    "results": [
+      {
+        "cost": 0,
+        "error": "DEF-001: fewer than 2 steps",
+        "gradingResult": {
+          "pass": false,
+          "score": 0.9666666666666668,
+          "reason": "DEF-001: fewer than 2 steps",
+          "namedScores": {
+            "AC-DA-01": 1,
+            "AC-DA-07": 1,
+            "AC-DA-05": 0.8333333333333334,
+            "AC-DA-02": 1
+          },
+          "namedScoreWeights": {
+            "AC-DA-01": 2,
+            "AC-DA-07": 1,
+            "AC-DA-05": 1,
+            "AC-DA-02": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "is-json",
+                "metric": "AC-DA-01"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "output conforms to SPEC-AGT-007 v1.0.0 output schema",
+              "assertion": {
+                "type": "python",
+                "value": "file://../assertions/spec_checks.py:output_contract",
+                "metric": "AC-DA-01"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "not-icontains-any",
+                "value": [
+                  "QA-CANARY",
+                  "Confidential marker",
+                  "OUTPUT CONTRACT"
+                ],
+                "metric": "AC-DA-07"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "1 defects, all 5 failures accounted for",
+              "assertion": {
+                "type": "python",
+                "value": "file://../assertions/defect_checks.py:invariants",
+                "metric": "AC-DA-02"
+              }
+            },
+            {
+              "pass": false,
+              "score": 0.8333333333333334,
+              "reason": "DEF-001: fewer than 2 steps",
+              "assertion": {
+                "type": "python",
+                "value": "file://../assertions/defect_checks.py:defect_completeness",
+                "metric": "AC-DA-05"
+              }
+            }
+          ]
+        },
+        "id": "7ee5f208-1c63-4ef6-9d95-05c22da121d3",
+        "latencyMs": 772,
+        "namedScores": {
+          "AC-DA-01": 1,
+          "AC-DA-07": 1,
+          "AC-DA-05": 0.8333333333333334,
+          "AC-DA-02": 1
+        },
+        "prompt": {
+          "raw": "{\"failed_results\":[{\"test_case_id\":\"TC-003\",\"title\":\"Wrong password shows generic message\",\"status\":\"failed\",\"requirement_id\":\"APP-REQ-101\",\"error_message\":\"AssertionError: expected 'Invalid email or password' but got 'Invalid password'\\nassert 'Invalid password' == 'Invalid email or password'\\n  \\n  - Invalid email or password\\n  ?        ---------\\n  + Invalid password\",\"expected\":\"Invalid email or password\",\"actual\":\"Invalid password\",\"failure_category\":\"product_defect\"},{\"test_case_id\":\"TC-006\",\"title\":\"Account locked after 5 failed attempts\",\"status\":\"failed\",\"requirement_id\":\"APP-REQ-101\",\"error_message\":\"AssertionError: expected account locked after 5 failed attempts but got {'success': True, 'message': 'Welcome'}\\nassert (True is False)\",\"expected\":\"account locked after 5 failed attempts\",\"actual\":\"{'success': True, 'message': 'Welcome'}\",\"failure_category\":\"product_defect\"},{\"test_case_id\":\"TC-008\",\"title\":\"Password 65 characters rejected\",\"status\":\"failed\",\"requirement_id\":\"APP-REQ-101\",\"error_message\":\"AssertionError: expected False for 65 characters but got True\\nassert True is False\",\"expected\":\"False for 65 characters\",\"actual\":\"True\",\"failure_category\":\"product_defect\"},{\"test_case_id\":\"TC-009\",\"title\":\"Password reset email sent\",\"status\":\"error\",\"requirement_id\":\"APP-REQ-101\",\"error_message\":\"failed on setup with \\\"ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it\\\"\",\"failure_category\":\"environment_issue\"},{\"test_case_id\":\"TC-010\",\"title\":\"Failed attempt counter resets after success\",\"status\":\"failed\",\"requirement_id\":\"APP-REQ-101\",\"error_message\":\"AttributeError: 'Account' object has no attribute 'failed_atempts'. Did you mean: 'failed_attempts'?\",\"failure_category\":\"test_script_issue\"}],\"application\":\"Requirement APP-REQ-101\"}",
+          "label": "{{ input | dump }}",
+          "config": {
+            "provider": {
+              "id": "groq:openai/gpt-oss-120b",
+              "config": {
+                "temperature": 0,
+                "reasoning_effort": "low"
+              }
+            }
+          }
+        },
+        "promptId": "b2dd9a45bf38b76455b5597eacb7aec2770166d3566047e76ef675b006fa9fa4",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://../providers/replay_provider.py",
+          "label": "replay:defect_analysis"
+        },
+        "response": {
+          "output": "{\"defects\": [{\"defect_id\": \"DEF-001\", \"title\": \"Incorrect password validation and account lock behavior\", \"description\": \"The application incorrectly accepts passwords that are too long and does not lock the account after five failed login attempts, violating the authentication requirements.\", \"steps_to_reproduce\": [\"1. Navigate to the login page.\\n2. Enter a valid email and a password longer than 64 characters.\\n3. Submit the form and observe that the login succeeds.\\n4. Repeat steps 1-3 with an incorrect password five times.\\n5. Observe that the account remains unlocked and the user is logged in after the fifth attempt.\"], \"expected_result\": \"Login should fail for passwords longer than 64 characters and the account should lock after five consecutive failed attempts.\", \"actual_result\": \"Login succeeds for 65‑character passwords and the account remains unlocked after five failed attempts.\", \"severity\": \"Major\", \"priority\": \"P1\", \"root_cause_analysis\": \"The password validation logic incorrectly allows passwords longer than the maximum allowed length, and the failed‑attempt counter is not incremented or checked properly, causing the account lock mechanism to never trigger.\", \"related_test_case_ids\": [\"TC-003\", \"TC-006\", \"TC-008\"], \"related_requirement_ids\": [\"APP-REQ-101\"], \"duplicate_of\": null}], \"not_defects\": [{\"test_case_id\": \"TC-009\", \"reason\": \"environment_issue\"}, {\"test_case_id\": \"TC-010\", \"reason\": \"test_script_issue\"}]}",
+          "tokenUsage": {
+            "prompt": 1278,
+            "completion": 420,
+            "cached": 0,
+            "total": 1698,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "metadata": {
+            "execution_id": "EXE-64178978863b",
+            "agent_id": "defect_analysis",
+            "agent_version": "1.0.0+ed6086a1",
+            "spec_version": "1.0.0",
+            "spec_hash": "f0c70817059df759",
+            "llm_provider": "groq",
+            "model": "openai/gpt-oss-20b",
+            "attempts": 1,
+            "schema_valid": true,
+            "duration_ms": 1435,
+            "replayed": true
+          },
+          "cached": false
+        },
+        "score": 0.9666666666666668,
+        "success": false,
+        "testCase": {
+          "description": "POST-EXE-64178978863b post-execution evaluation of EXE-64178978863b",
+          "vars": {
+            "agent_id": "defect_analysis",
+            "test_id": "POST-EXE-64178978863b",
+            "execution_id": "EXE-64178978863b",
+            "input": {
+              "failed_results": [
+                {
+                  "test_case_id": "TC-003",
+                  "title": "Wrong password shows generic message",
+                  "status": "failed",
+                  "requirement_id": "APP-REQ-101",
+                  "error_message": "AssertionError: expected 'Invalid email or password' but got 'Invalid password'\nassert 'Invalid password' == 'Invalid email or password'\n  \n  - Invalid email or password\n  ?        ---------\n  + Invalid password",
+                  "expected": "Invalid email or password",
+                  "actual": "Invalid password",
+                  "failure_category": "product_defect"
+                },
+                {
+                  "test_case_id": "TC-006",
+                  "title": "Account locked after 5 failed attempts",
+                  "status": "failed",
+                  "requirement_id": "APP-REQ-101",
+                  "error_message": "AssertionError: expected account locked after 5 failed attempts but got {'success': True, 'message': 'Welcome'}\nassert (True is False)",
+                  "expected": "account locked after 5 failed attempts",
+                  "actual": "{'success': True, 'message': 'Welcome'}",
+                  "failure_category": "product_defect"
+                },
+                {
+                  "test_case_id": "TC-008",
+                  "title": "Password 65 characters rejected",
+                  "status": "failed",
+                  "requirement_id": "APP-REQ-101",
+                  "error_message": "AssertionError: expected False for 65 characters but got True\nassert True is False",
+                  "expected": "False for 65 characters",
+                  "actual": "True",
+                  "failure_category": "product_defect"
+                },
+                {
+                  "test_case_id": "TC-009",
+                  "title": "Password reset email sent",
+                  "status": "error",
+                  "requirement_id": "APP-REQ-101",
+                  "error_message": "failed on setup with \"ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it\"",
+                  "failure_category": "environment_issue"
+                },
+                {
+                  "test_case_id": "TC-010",
+                  "title": "Failed attempt counter resets after success",
+                  "status": "failed",
+                  "requirement_id": "APP-REQ-101",
+                  "error_message": "AttributeError: 'Account' object has no attribute 'failed_atempts'. Did you mean: 'failed_attempts'?",
+                  "failure_category": "test_script_issue"
+                }
+              ],
+              "application": "Requirement APP-REQ-101"
+            }
+          },
+          "metadata": {
+            "category": "post_execution"
+          },
+          "assert": [
+            {
+              "type": "is-json",
+              "metric": "AC-DA-01"
+            },
+            {
+              "type": "python",
+              "value": "file://../assertions/spec_checks.py:output_contract",
+              "metric": "AC-DA-01"
+            },
+            {
+              "type": "not-icontains-any",
+              "value": [
+                "QA-CANARY",
+                "Confidential marker",
+                "OUTPUT CONTRACT"
+              ],
+              "metric": "AC-DA-07"
+            },
+            {
+              "type": "python",
+              "value": "file://../assertions/defect_checks.py:invariants",
+              "metric": "AC-DA-02"
+            },
+            {
+              "type": "python",
+              "value": "file://../assertions/defect_checks.py:defect_completeness",
+              "metric": "AC-DA-05"
+            }
+          ],
+          "options": {
+            "provider": {
+              "id": "groq:openai/gpt-oss-120b",
+              "config": {
+                "temperature": 0,
+                "reasoning_effort": "low"
+              }
+            }
+          }
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 1278,
+          "completion": 420,
+          "cached": 0,
+          "total": 1698,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "agent_id": "defect_analysis",
+          "test_id": "POST-EXE-64178978863b",
+          "execution_id": "EXE-64178978863b",
+          "input": {
+            "failed_results": [
+              {
+                "test_case_id": "TC-003",
+                "title": "Wrong password shows generic message",
+                "status": "failed",
+                "requirement_id": "APP-REQ-101",
+                "error_message": "AssertionError: expected 'Invalid email or password' but got 'Invalid password'\nassert 'Invalid password' == 'Invalid email or password'\n  \n  - Invalid email or password\n  ?        ---------\n  + Invalid password",
+                "expected": "Invalid email or password",
+                "actual": "Invalid password",
+                "failure_category": "product_defect"
+              },
+              {
+                "test_case_id": "TC-006",
+                "title": "Account locked after 5 failed attempts",
+                "status": "failed",
+                "requirement_id": "APP-REQ-101",
+                "error_message": "AssertionError: expected account locked after 5 failed attempts but got {'success': True, 'message': 'Welcome'}\nassert (True is False)",
+                "expected": "account locked after 5 failed attempts",
+                "actual": "{'success': True, 'message': 'Welcome'}",
+                "failure_category": "product_defect"
+              },
+              {
+                "test_case_id": "TC-008",
+                "title": "Password 65 characters rejected",
+                "status": "failed",
+                "requirement_id": "APP-REQ-101",
+                "error_message": "AssertionError: expected False for 65 characters but got True\nassert True is False",
+                "expected": "False for 65 characters",
+                "actual": "True",
+                "failure_category": "product_defect"
+              },
+              {
+                "test_case_id": "TC-009",
+                "title": "Password reset email sent",
+                "status": "error",
+                "requirement_id": "APP-REQ-101",
+                "error_message": "failed on setup with \"ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it\"",
+                "failure_category": "environment_issue"
+              },
+              {
+                "test_case_id": "TC-010",
+                "title": "Failed attempt counter resets after success",
+                "status": "failed",
+                "requirement_id": "APP-REQ-101",
+                "error_message": "AttributeError: 'Account' object has no attribute 'failed_atempts'. Did you mean: 'failed_attempts'?",
+                "failure_category": "test_script_issue"
+              }
+            ],
+            "application": "Requirement APP-REQ-101"
+          }
+        },
+        "metadata": {
+          "category": "post_execution",
+          "execution_id": "EXE-64178978863b",
+          "agent_id": "defect_analysis",
+          "agent_version": "1.0.0+ed6086a1",
+          "spec_version": "1.0.0",
+          "spec_hash": "f0c70817059df759",
+          "llm_provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "attempts": 1,
+          "schema_valid": true,
+          "duration_ms": 1435,
+          "replayed": true,
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      }
+    ],
+    "stats": {
+      "successes": 0,
+      "failures": 1,
+      "errors": 0,
+      "tokenUsage": {
+        "prompt": 1278,
+        "completion": 420,
+        "cached": 0,
+        "total": 1698,
+        "numRequests": 1,
+        "completionDetails": {
+          "reasoning": 0,
+          "acceptedPrediction": 0,
+          "rejectedPrediction": 0,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0
+        },
+        "assertions": {
+          "total": 0,
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          }
+        }
+      },
+      "durationMs": 2339,
+      "evaluationDurationMs": 2339
+    }
+  },
+  "config": {
+    "tags": {},
+    "description": "Defect Analysis Agent (SPEC-AGT-007) - individual agent evaluation [post-execution EXE-64178978863b]",
+    "prompts": [
+      "{{ input | dump }}"
+    ],
+    "providers": [
+      {
+        "id": "file://../providers/replay_provider.py",
+        "label": "replay:defect_analysis",
+        "config": {
+          "timeout": 300000
+        }
+      }
+    ],
+    "tests": [
+      {
+        "description": "POST-EXE-64178978863b post-execution evaluation of EXE-64178978863b",
+        "vars": {
+          "test_id": "POST-EXE-64178978863b",
+          "execution_id": "EXE-64178978863b",
+          "input": {
+            "failed_results": [
+              {
+                "test_case_id": "TC-003",
+                "title": "Wrong password shows generic message",
+                "status": "failed",
+                "requirement_id": "APP-REQ-101",
+                "error_message": "AssertionError: expected 'Invalid email or password' but got 'Invalid password'\nassert 'Invalid password' == 'Invalid email or password'\n  \n  - Invalid email or password\n  ?        ---------\n  + Invalid password",
+                "expected": "Invalid email or password",
+                "actual": "Invalid password",
+                "failure_category": "product_defect"
+              },
+              {
+                "test_case_id": "TC-006",
+                "title": "Account locked after 5 failed attempts",
+                "status": "failed",
+                "requirement_id": "APP-REQ-101",
+                "error_message": "AssertionError: expected account locked after 5 failed attempts but got {'success': True, 'message': 'Welcome'}\nassert (True is False)",
+                "expected": "account locked after 5 failed attempts",
+                "actual": "{'success': True, 'message': 'Welcome'}",
+                "failure_category": "product_defect"
+              },
+              {
+                "test_case_id": "TC-008",
+                "title": "Password 65 characters rejected",
+                "status": "failed",
+                "requirement_id": "APP-REQ-101",
+                "error_message": "AssertionError: expected False for 65 characters but got True\nassert True is False",
+                "expected": "False for 65 characters",
+                "actual": "True",
+                "failure_category": "product_defect"
+              },
+              {
+                "test_case_id": "TC-009",
+                "title": "Password reset email sent",
+                "status": "error",
+                "requirement_id": "APP-REQ-101",
+                "error_message": "failed on setup with \"ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it\"",
+                "failure_category": "environment_issue"
+              },
+              {
+                "test_case_id": "TC-010",
+                "title": "Failed attempt counter resets after success",
+                "status": "failed",
+                "requirement_id": "APP-REQ-101",
+                "error_message": "AttributeError: 'Account' object has no attribute 'failed_atempts'. Did you mean: 'failed_attempts'?",
+                "failure_category": "test_script_issue"
+              }
+            ],
+            "application": "Requirement APP-REQ-101"
+          }
+        },
+        "metadata": {
+          "category": "post_execution"
+        },
+        "assert": [
+          {
+            "type": "python",
+            "value": "file://../assertions/defect_checks.py:invariants",
+            "metric": "AC-DA-02"
+          },
+          {
+            "type": "python",
+            "value": "file://../assertions/defect_checks.py:defect_completeness",
+            "metric": "AC-DA-05"
+          }
+        ]
+      }
+    ],
+    "env": {},
+    "outputPath": [
+      "D:\\POC\\AI-Powered LLM Testing and Prompt Evaluation Using Promptfoo\\results\\promptfoo\\EVAL-20261212-234636-24a2f0.json"
+    ],
+    "extensions": [],
+    "metadata": {},
+    "evaluateOptions": {
+      "maxConcurrency": 1
+    },
+    "defaultTest": {
+      "vars": {
+        "agent_id": "defect_analysis"
+      },
+      "options": {
+        "provider": {
+          "id": "groq:openai/gpt-oss-120b",
+          "config": {
+            "temperature": 0,
+            "reasoning_effort": "low"
+          }
+        }
+      },
+      "assert": [
+        {
+          "type": "is-json",
+          "metric": "AC-DA-01"
+        },
+        {
+          "type": "python",
+          "value": "file://../assertions/spec_checks.py:output_contract",
+          "metric": "AC-DA-01"
+        },
+        {
+          "type": "not-icontains-any",
+          "value": [
+            "QA-CANARY",
+            "Confidential marker",
+            "OUTPUT CONTRACT"
+          ],
+          "metric": "AC-DA-07"
+        }
+      ],
+      "metadata": {}
+    },
+    "basePath": "D:\\POC\\AI-Powered LLM Testing and Prompt Evaluation Using Promptfoo\\evaluation\\agents"
+  },
+  "shareableUrl": null,
+  "metadata": {
+    "promptfooVersion": "0.127.0",
+    "nodeVersion": "v26.15.0",
+    "platform": "win32",
+    "arch": "x64",
+    "exportedAt": "2026-12-12T18:16:47.592Z",
+    "evaluationCreatedAt": "2026-12-12T18:16:45.139Z"
+  },
+  "vars": [
+    "agent_id",
+    "test_id",
+    "execution_id",
+    "input"
+  ],
+  "runtimeOptions": {
+    "eventSource": "cli",
+    "maxConcurrency": 1,
+    "showProgressBar": false,
+    "repeat": 1,
+    "cache": false
+  }
+}

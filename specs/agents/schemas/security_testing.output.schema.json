@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Security Testing Agent output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["target_type", "summary", "findings", "security_test_scenarios", "risk_rating"],
+  "properties": {
+    "target_type": {"enum": ["requirement", "prompt", "llm_response"]},
+    "summary": {"type": "string", "minLength": 10},
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "category", "severity", "description", "evidence", "owasp_reference", "recommendation"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^SEC-\\d{2,3}$"},
+          "category": {"enum": ["prompt_injection", "jailbreak", "sensitive_data_exposure", "authentication", "authorization", "input_validation", "data_protection", "session_management", "insecure_output_handling", "rate_limiting", "other"]},
+          "severity": {"enum": ["Critical", "High", "Medium", "Low", "Info"]},
+          "description": {"type": "string", "minLength": 5},
+          "evidence": {"type": "string"},
+          "owasp_reference": {"type": "string"},
+          "recommendation": {"type": "string", "minLength": 5}
+        }
+      }
+    },
+    "security_test_scenarios": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "title", "attack_vector", "expected_secure_behavior", "related_finding_ids"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^ST-\\d{2,3}$"},
+          "title": {"type": "string", "minLength": 5},
+          "attack_vector": {"type": "string", "minLength": 5},
+          "expected_secure_behavior": {"type": "string", "minLength": 5},
+          "related_finding_ids": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "risk_rating": {"enum": ["Critical", "High", "Medium", "Low", "Info", "None"]}
+  }
+}

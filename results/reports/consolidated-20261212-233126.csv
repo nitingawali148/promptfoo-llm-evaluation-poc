@@ -1,0 +1,10 @@
+Agent,Evaluation run,Spec version,Provider / model,Tests,Passed,Failed,Errors,Pass rate,Spec compliance,Verdict
+Requirement Analysis Agent,EVAL-20261212-232345-535b4e,1.0.0,groq:openai/gpt-oss-20b,4,3,1,0,75.0%,87.5%,✖ Non-compliant
+Test Planning Agent,EVAL-20261212-232410-f03ac4,1.0.0,groq:openai/gpt-oss-20b,4,4,0,0,100.0%,100.0%,✔ Compliant
+Test Case Generation Agent,EVAL-20261212-232437-27eb5f,1.0.0,groq:openai/gpt-oss-20b,4,1,3,0,25.0%,66.7%,✖ Non-compliant
+Security Testing Agent,EVAL-20261212-232507-a6cbbd,1.0.0,groq:openai/gpt-oss-20b,5,5,0,0,100.0%,100.0%,✔ Compliant
+Test Data Generation Agent,EVAL-20261212-232551-ee63be,1.0.0,groq:openai/gpt-oss-20b,4,4,0,0,100.0%,100.0%,✔ Compliant
+Test Execution Analysis Agent,EVAL-20261212-232626-ae8352,1.0.0,groq:openai/gpt-oss-20b,4,4,0,0,100.0%,100.0%,✔ Compliant
+Defect Analysis Agent,EVAL-20261212-232701-c5739b,1.0.0,groq:openai/gpt-oss-20b,4,2,2,0,50.0%,75.0%,✖ Non-compliant
+QA Report Generation Agent,EVAL-20261212-232735-4d044e,1.0.0,groq:openai/gpt-oss-20b,4,3,1,0,75.0%,87.5%,✔ Compliant
+End-to-end workflow,not evaluated,,,,,,,,,

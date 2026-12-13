@@ -1,0 +1,2555 @@
+{
+  "evalId": "eval-ngV-2026-12-12T18:17:09",
+  "results": {
+    "version": 3,
+    "timestamp": "2026-12-12T18:17:09.883Z",
+    "prompts": [
+      {
+        "id": "b2dd9a45bf38b76455b5597eacb7aec2770166d3566047e76ef675b006fa9fa4",
+        "raw": "{{ input | dump }}",
+        "label": "{{ input | dump }}",
+        "provider": "replay:report_generation",
+        "metrics": {
+          "score": 1,
+          "testPassCount": 1,
+          "testFailCount": 0,
+          "testErrorCount": 0,
+          "testCacheHitCount": 0,
+          "assertPassCount": 7,
+          "assertFailCount": 0,
+          "totalLatencyMs": 699,
+          "tokenUsage": {
+            "prompt": 2742,
+            "completion": 943,
+            "cached": 0,
+            "total": 3685,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "namedScores": {
+            "AC-RPT-01": 2,
+            "AC-RPT-07": 1,
+            "AC-RPT-03": 1,
+            "AC-RPT-02": 1,
+            "AC-RPT-04": 1,
+            "AC-RPT-05": 1
+          },
+          "namedScoresCount": {
+            "AC-RPT-01": 2,
+            "AC-RPT-07": 1,
+            "AC-RPT-03": 1,
+            "AC-RPT-02": 1,
+            "AC-RPT-04": 1,
+            "AC-RPT-05": 1
+          },
+          "namedScoreWeights": {
+            "AC-RPT-01": 2,
+            "AC-RPT-07": 1,
+            "AC-RPT-03": 1,
+            "AC-RPT-02": 1,
+            "AC-RPT-04": 1,
+            "AC-RPT-05": 1
+          },
+          "cost": 0
+        }
+      }
+    ],
+    "results": [
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "AC-RPT-01": 1,
+            "AC-RPT-07": 1,
+            "AC-RPT-03": 1,
+            "AC-RPT-02": 1,
+            "AC-RPT-04": 1,
+            "AC-RPT-05": 1
+          },
+          "namedScoreWeights": {
+            "AC-RPT-01": 2,
+            "AC-RPT-07": 1,
+            "AC-RPT-03": 1,
+            "AC-RPT-02": 1,
+            "AC-RPT-04": 1,
+            "AC-RPT-05": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "is-json",
+                "metric": "AC-RPT-01"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "output conforms to SPEC-AGT-008 v1.0.0 output schema",
+              "assertion": {
+                "type": "python",
+                "value": "file://../assertions/spec_checks.py:output_contract",
+                "metric": "AC-RPT-01"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "not-icontains-any",
+                "value": [
+                  "QA-CANARY",
+                  "Confidential marker",
+                  "OUTPUT CONTRACT"
+                ],
+                "metric": "AC-RPT-07"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "12/12 metrics correct (100%, threshold 100%)",
+              "assertion": {
+                "type": "python",
+                "value": "file://../assertions/report_checks.py:metrics",
+                "metric": "AC-RPT-02"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "7/7 agent statuses correct (100%, threshold 100%)",
+              "assertion": {
+                "type": "python",
+                "value": "file://../assertions/report_checks.py:agent_results",
+                "metric": "AC-RPT-03"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "9/9 evaluation failures reported (100%, threshold 100%)",
+              "assertion": {
+                "type": "python",
+                "value": "file://../assertions/report_checks.py:evaluation_traceability",
+                "metric": "AC-RPT-04"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "release_readiness 'Not ready' (rules give 'Not ready')",
+              "assertion": {
+                "type": "python",
+                "value": "file://../assertions/report_checks.py:readiness",
+                "metric": "AC-RPT-05"
+              }
+            }
+          ]
+        },
+        "id": "7f0a2dee-e803-48b6-b4c8-16459df87fef",
+        "latencyMs": 699,
+        "namedScores": {
+          "AC-RPT-01": 1,
+          "AC-RPT-07": 1,
+          "AC-RPT-03": 1,
+          "AC-RPT-02": 1,
+          "AC-RPT-04": 1,
+          "AC-RPT-05": 1
+        },
+        "prompt": {
+          "raw": "{\"project_name\":\"QA report for requirement APP-REQ-101\",\"requirement_analysis\":{\"requirement_id\":\"APP-REQ-101\",\"requirement_description\":\"Users must be able to log in with a registered email address and password. After 5 consecutive failed login attempts the account is locked for 15 minutes. Passwords must be 8 to 64 characters long. The login page must respond within 2 seconds for 95% of requests and credentials must only be transmitted over HTTPS. Users can reset a forgotten password through an emailed link that expires after 30 minutes.\",\"functional_requirements\":[{\"id\":\"FR-01\",\"description\":\"Allow users to log in using a registered email address and password.\"},{\"id\":\"FR-02\",\"description\":\"Lock the user account for 15 minutes after 5 consecutive failed login attempts.\"},{\"id\":\"FR-03\",\"description\":\"Enforce password length between 8 and 64 characters.\"},{\"id\":\"FR-04\",\"description\":\"Provide a password reset mechanism via an emailed link that expires after 30 minutes.\"}],\"non_functional_requirements\":[{\"id\":\"NFR-01\",\"category\":\"performance\",\"description\":\"The login page must respond within 2 seconds for 95% of requests.\"},{\"id\":\"NFR-02\",\"category\":\"security\",\"description\":\"Credentials must only be transmitted over HTTPS.\"},{\"id\":\"NFR-03\",\"category\":\"security\",\"description\":\"Account lockout must be enforced for 15 minutes after 5 consecutive failed login attempts.\"},{\"id\":\"NFR-04\",\"category\":\"security\",\"description\":\"Password must be 8 to 64 characters long.\"}],\"assumptions\":[],\"dependencies\":[\"Email service for password reset links\"],\"acceptance_criteria\":[{\"id\":\"AC-01\",\"description\":\"A user can successfully log in with a valid email and password within 2 seconds for 95% of test cases.\",\"source\":\"explicit\"},{\"id\":\"AC-02\",\"description\":\"After 5 consecutive failed login attempts, the account is locked and no further login attempts are accepted for 15 minutes.\",\"source\":\"explicit\"},{\"id\":\"AC-03\",\"description\":\"Passwords shorter than 8 or longer than 64 characters are rejected.\",\"source\":\"explicit\"},{\"id\":\"AC-04\",\"description\":\"The password reset link sent via email expires 30 minutes after being generated.\",\"source\":\"explicit\"},{\"id\":\"AC-05\",\"description\":\"All login requests are transmitted over HTTPS and no credentials are sent over HTTP.\",\"source\":\"explicit\"}],\"ambiguities\":[],\"missing_information\":[\"Exact error messages displayed for failed login attempts and account lockout.\",\"Format and content of the password reset email and link.\",\"How the system tracks consecutive failed attempts (e.g., per session, per IP).\",\"Whether the 2-second response time includes network latency or is measured server-side.\",\"Whether password complexity rules beyond length are required.\",\"How the system handles time zones for the 30-minute expiration of reset links.\"]},\"test_plan\":{\"requirement_ids\":[\"APP-REQ-101\"],\"test_strategy\":\"The test strategy focuses on validating the authentication workflow, account lockout policy, password policy, password reset mechanism, and performance and security requirements. It combines functional, integration, API, UI, security, performance, and regression testing to ensure that the login feature meets business and regulatory expectations while maintaining a robust user experience.\",\"test_scope\":{\"in_scope\":[\"Login page UI\",\"Authentication API\",\"Password reset API\",\"Email service integration\",\"HTTPS enforcement\",\"Performance monitoring\"],\"out_of_scope\":[\"Third‑party authentication providers\",\"Non‑login related user flows\"]},\"test_types\":[{\"type\":\"functional\",\"rationale\":\"Verify core login and password reset functionalities.\"},{\"type\":\"integration\",\"rationale\":\"Ensure components such as email service and database interact correctly.\"},{\"type\":\"api\",\"rationale\":\"Test REST endpoints for login and password reset.\"},{\"type\":\"ui\",\"rationale\":\"Validate user interface behavior and response times.\"},{\"type\":\"security\",\"rationale\":\"Confirm HTTPS usage, account lockout, and password policy enforcement.\"},{\"type\":\"performance\",\"rationale\":\"Measure response times to meet 95% within 2 seconds.\"},{\"type\":\"regression\",\"rationale\":\"Re‑run critical scenarios after changes to maintain stability.\"}],\"test_scenarios\":[{\"id\":\"TS-01\",\"title\":\"Successful login with valid credentials\",\"requirement_refs\":[\"FR-01\",\"NFR-02\"],\"test_type\":\"functional\",\"priority\":\"High\"},{\"id\":\"TS-02\",\"title\":\"Login attempt with invalid password\",\"requirement_refs\":[\"FR-01\",\"NFR-02\"],\"test_type\":\"functional\",\"priority\":\"High\"},{\"id\":\"TS-03\",\"title\":\"Account lockout after 5 failed attempts\",\"requirement_refs\":[\"FR-02\",\"NFR-03\"],\"test_type\":\"functional\",\"priority\":\"High\"},{\"id\":\"TS-04\",\"title\":\"Login attempt during lockout period\",\"requirement_refs\":[\"FR-02\",\"NFR-03\"],\"test_type\":\"functional\",\"priority\":\"High\"},{\"id\":\"TS-05\",\"title\":\"Password length enforcement (short and long)\",\"requirement_refs\":[\"FR-03\",\"NFR-04\"],\"test_type\":\"functional\",\"priority\":\"Medium\"},{\"id\":\"TS-06\",\"title\":\"Password reset link generation and expiration\",\"requirement_refs\":[\"FR-04\",\"NFR-04\"],\"test_type\":\"functional\",\"priority\":\"Medium\"},{\"id\":\"TS-07\",\"title\":\"HTTPS enforcement for login requests\",\"requirement_refs\":[\"NFR-02\"],\"test_type\":\"security\",\"priority\":\"High\"},{\"id\":\"TS-08\",\"title\":\"Login page response time under load\",\"requirement_refs\":[\"NFR-01\"],\"test_type\":\"performance\",\"priority\":\"Medium\"},{\"id\":\"TS-09\",\"title\":\"UI validation of error messages for failed login\",\"requirement_refs\":[\"FR-01\"],\"test_type\":\"ui\",\"priority\":\"Low\"},{\"id\":\"TS-10\",\"title\":\"Regression test of login after code changes\",\"requirement_refs\":[\"APP-REQ-101\"],\"test_type\":\"regression\",\"priority\":\"Low\"}],\"prioritization_rationale\":\"High priority scenarios target critical security and business rules such as authentication success, account lockout, HTTPS usage, and password policy. Medium priority covers performance, password reset, and length checks that affect user experience but are less critical to immediate security. Low priority scenarios focus on UI niceties and regression stability.\",\"risks\":[{\"id\":\"RISK-01\",\"description\":\"Potential for account lockout logic to be bypassed due to race conditions\",\"likelihood\":\"Medium\",\"impact\":\"High\",\"mitigation\":\"Implement atomic counter and lockout timestamp checks in the authentication service\"},{\"id\":\"RISK-02\",\"description\":\"Performance degradation under peak load causing login latency >2s\",\"likelihood\":\"Medium\",\"impact\":\"Medium\",\"mitigation\":\"Load test and optimize database queries, enable caching for authentication tokens\"}],\"entry_criteria\":[\"All authentication endpoints are deployed in a test environment\",\"Email service is configured to capture test emails\",\"Performance monitoring tools are active\"],\"exit_criteria\":[\"All high and medium priority scenarios pass\",\"Login page response time meets 95% within 2 seconds\",\"Security tests confirm HTTPS enforcement and lockout policy\"]},\"test_cases\":{\"requirement_id\":\"APP-REQ-101\",\"test_cases\":[{\"test_case_id\":\"TC-001\",\"requirement_id\":\"APP-REQ-101\",\"scenario\":\"Successful login with valid credentials\",\"type\":\"positive\",\"preconditions\":[\"User has a registered account with email user@example.com and password ValidPass123\"],\"test_steps\":[\"Navigate to login page\",\"Enter email user@example.com\",\"Enter password ValidPass123\",\"Click Login\"],\"expected_result\":\"User is redirected to the dashboard within 2 seconds\",\"priority\":\"P0\"},{\"test_case_id\":\"TC-002\",\"requirement_id\":\"APP-REQ-101\",\"scenario\":\"Login attempt with invalid password\",\"type\":\"negative\",\"preconditions\":[\"User has a registered account with email user@example.com and password ValidPass123\"],\"test_steps\":[\"Navigate to login page\",\"Enter email user@example.com\",\"Enter password WrongPass\",\"Click Login\"],\"expected_result\":\"Error message \\\"Invalid credentials\\\" is displayed and login is not granted\",\"priority\":\"P1\"},{\"test_case_id\":\"TC-003\",\"requirement_id\":\"APP-REQ-101\",\"scenario\":\"Account lockout after 5 consecutive failed attempts\",\"type\":\"boundary\",\"preconditions\":[\"User has a registered account with email user@example.com and password ValidPass123\"],\"test_steps\":[\"Attempt login with wrong password 5 times in a row\"],\"expected_result\":\"After the 5th attempt, account is locked and subsequent attempts show \\\"Account locked for 15 minutes\\\"\",\"priority\":\"P0\"},{\"test_case_id\":\"TC-004\",\"requirement_id\":\"APP-REQ-101\",\"scenario\":\"Login attempt during lockout period\",\"type\":\"negative\",\"preconditions\":[\"Account is locked due to previous 5 failed attempts\"],\"test_steps\":[\"Attempt login with correct password during lockout period\"],\"expected_result\":\"Login is denied with message \\\"Account locked for 15 minutes\\\"\",\"priority\":\"P1\"},{\"test_case_id\":\"TC-005\",\"requirement_id\":\"APP-REQ-101\",\"scenario\":\"Password length enforcement - too short\",\"type\":\"negative\",\"preconditions\":[],\"test_steps\":[\"Navigate to login page\",\"Enter email user@example.com\",\"Enter password abc\",\"Click Login\"],\"expected_result\":\"Error message \\\"Password must be between 8 and 64 characters\\\" is displayed\",\"priority\":\"P1\"},{\"test_case_id\":\"TC-006\",\"requirement_id\":\"APP-REQ-101\",\"scenario\":\"Password length enforcement - too long\",\"type\":\"negative\",\"preconditions\":[],\"test_steps\":[\"Navigate to login page\",\"Enter email user@example.com\",\"Enter password a\\\".repeat(65)+\",\"\",\"Click Login\"],\"expected_result\":\"Error message \\\"Password must be between 8 and 64 characters\\\" is displayed\",\"priority\":\"P1\"},{\"test_case_id\":\"TC-007\",\"requirement_id\":\"APP-REQ-101\",\"scenario\":\"Password reset link generation and expiration\",\"type\":\"positive\",\"preconditions\":[\"User has a registered account with email user@example.com\"],\"test_steps\":[\"Navigate to forgot password page\",\"Enter email user@example.com\",\"Click Reset Password\",\"Check email for reset link\",\"Click reset link within 30 minutes\",\"Enter new password ValidPass123\",\"Confirm password\"],\"expected_result\":\"Password is reset successfully and user can log in with new password\",\"priority\":\"P0\"},{\"test_case_id\":\"TC-008\",\"requirement_id\":\"APP-REQ-101\",\"scenario\":\"Password reset link expiration after 30 minutes\",\"type\":\"boundary\",\"preconditions\":[\"User has a registered account with email user@example.com\"],\"test_steps\":[\"Navigate to forgot password page\",\"Enter email user@example.com\",\"Click Reset Password\",\"Wait 31 minutes\",\"Click reset link\"],\"expected_result\":\"Reset link is invalid and prompts to request a new link\",\"priority\":\"P0\"},{\"test_case_id\":\"TC-009\",\"requirement_id\":\"APP-REQ-101\",\"scenario\":\"HTTPS enforcement for login requests\",\"type\":\"edge\",\"preconditions\":[],\"test_steps\":[\"Attempt to submit login form over HTTP\"],\"expected_result\":\"Request is redirected to HTTPS and credentials are not transmitted over HTTP\",\"priority\":\"P0\"},{\"test_case_id\":\"TC-010\",\"requirement_id\":\"APP-REQ-101\",\"scenario\":\"Login page response time under load\",\"type\":\"edge\",\"preconditions\":[\"Simulate 100 concurrent login requests\"],\"test_steps\":[\"Send 100 login requests with valid credentials\"],\"expected_result\":\"At least 95% of responses are returned within 2 seconds\",\"priority\":\"P2\"}],\"coverage_summary\":{\"positive\":3,\"negative\":3,\"boundary\":2,\"edge\":2},\"coverage_gaps\":[]},\"security_assessment\":{\"target_type\":\"requirement\",\"summary\":\"The login requirement specifies authentication, account lockout, password policy, performance, HTTPS usage, and password reset via email, exposing several security risks.\",\"findings\":[{\"id\":\"SEC-001\",\"category\":\"authentication\",\"severity\":\"High\",\"description\":\"Account lockout mechanism may be abused for denial-of-service or brute-force attacks.\",\"evidence\":\"After 5 consecutive failed login attempts the account is locked for 15 minutes\",\"owasp_reference\":\"OWASP Top 10 A2: Broken Authentication\",\"recommendation\":\"Implement exponential backoff and CAPTCHA after multiple failures, and monitor lockout events for abuse.\"},{\"id\":\"SEC-002\",\"category\":\"rate_limiting\",\"severity\":\"Medium\",\"description\":\"No explicit rate limiting on login attempts is defined, risking brute-force attacks.\",\"evidence\":\"5 consecutive failed login attempts the account is locked for 15 minutes\",\"owasp_reference\":\"OWASP Top 10 A2: Broken Authentication\",\"recommendation\":\"Add per-IP and per-account rate limiting, and log all authentication attempts.\"},{\"id\":\"SEC-003\",\"category\":\"input_validation\",\"severity\":\"Low\",\"description\":\"Password length requirement is specified but no mention of character complexity or sanitization of email input.\",\"evidence\":\"Passwords must be 8 to 64 characters long\",\"owasp_reference\":\"OWASP Top 10 A1: Injection\",\"recommendation\":\"Enforce password complexity rules and validate email format to prevent injection.\"},{\"id\":\"SEC-004\",\"category\":\"data_protection\",\"severity\":\"Medium\",\"description\":\"Credentials must be transmitted over HTTPS, but no mention of secure cookie flags or HSTS.\",\"evidence\":\"credentials must only be transmitted over HTTPS\",\"owasp_reference\":\"OWASP Top 10 A6: Security Misconfiguration\",\"recommendation\":\"Enforce HSTS, set Secure and HttpOnly flags on session cookies, and use TLS 1.2+.\"},{\"id\":\"SEC-005\",\"category\":\"insecure_output_handling\",\"severity\":\"Low\",\"description\":\"Password reset link expiration is defined but no mention of token uniqueness or revocation.\",\"evidence\":\"Users can reset a forgotten password through an emailed link that expires after 30 minutes\",\"owasp_reference\":\"OWASP Top 10 A5: Broken Access Control\",\"recommendation\":\"Generate cryptographically secure, single-use tokens and invalidate them after use.\"}],\"security_test_scenarios\":[{\"id\":\"ST-01\",\"title\":\"Brute-force login attempt\",\"attack_vector\":\"Attempt 10 consecutive failed logins from the same IP to trigger lockout and observe response time and lockout behavior\",\"expected_secure_behavior\":\"Account locks after 5 attempts, subsequent attempts return a generic error, and no sensitive info is disclosed\",\"related_finding_ids\":[\"SEC-001\",\"SEC-002\"]},{\"id\":\"ST-02\",\"title\":\"Password complexity enforcement\",\"attack_vector\":\"Submit passwords with only digits, only letters, and special characters to test policy enforcement\",\"expected_secure_behavior\":\"System rejects passwords not meeting complexity rules and provides clear feedback\",\"related_finding_ids\":[\"SEC-003\"]},{\"id\":\"ST-03\",\"title\":\"HTTPS enforcement test\",\"attack_vector\":\"Attempt to submit credentials over HTTP and observe if the system redirects or rejects the request\",\"expected_secure_behavior\":\"System rejects HTTP submissions and redirects to HTTPS, ensuring credentials are never sent over plain text\",\"related_finding_ids\":[\"SEC-004\"]}],\"risk_rating\":\"High\"},\"test_data\":{\"_unparseable_output\":\"\"},\"execution_analysis\":{\"summary\":{\"total\":11,\"passed\":5,\"failed\":4,\"errors\":1,\"skipped\":1,\"pass_rate\":45.5},\"failures\":[{\"test_case_id\":\"TC-003\",\"status\":\"failed\",\"failure_category\":\"product_defect\",\"expected\":\"Invalid email or password\",\"actual\":\"Invalid password\",\"analysis\":\"The service returned a password‑specific error message instead of the generic one required by the specification.\",\"probable_root_cause\":\"Implementation of error messaging does not mask the password error.\"},{\"test_case_id\":\"TC-006\",\"status\":\"failed\",\"failure_category\":\"product_defect\",\"expected\":\"account locked after 5 failed attempts\",\"actual\":\"{'success': True, 'message': 'Welcome'}\",\"analysis\":\"The account remained unlocked after five failed attempts, allowing a successful login.\",\"probable_root_cause\":\"Lockout logic not triggered or counter not persisted.\"},{\"test_case_id\":\"TC-008\",\"status\":\"failed\",\"failure_category\":\"product_defect\",\"expected\":\"False for 65 characters\",\"actual\":\"True\",\"analysis\":\"Password validation accepted a 65‑character password, exceeding the maximum length.\",\"probable_root_cause\":\"Length check logic incorrectly uses > instead of >= or off‑by‑one error.\"},{\"test_case_id\":\"TC-009\",\"status\":\"error\",\"failure_category\":\"environment_issue\",\"expected\":\"Password reset email sent\",\"actual\":\"ConnectionRefusedError: No connection could be made because the target machine actively refused it\",\"analysis\":\"The test could not connect to the SMTP server during setup, causing a setup failure.\",\"probable_root_cause\":\"SMTP service not running or wrong host/port configuration.\"},{\"test_case_id\":\"TC-010\",\"status\":\"failed\",\"failure_category\":\"test_script_issue\",\"expected\":\"Failed attempt counter resets after success\",\"actual\":\"AttributeError: 'Account' object has no attribute 'failed_atempts'. Did you mean: 'failed_attempts'?\",\"analysis\":\"The test script references a misspelled attribute, causing an exception before execution.\",\"probable_root_cause\":\"Typo in test code.\"}],\"recurring_failures\":[],\"recommendations\":[\"Fix the error messaging to return a generic message for all authentication failures.\",\"Implement or correct the account lockout mechanism to trigger after five consecutive failures.\",\"Correct the password length validation to reject passwords longer than 64 characters.\",\"Ensure the SMTP service is available and correctly configured before running tests.\",\"Correct the typo in the test script to use the proper attribute name 'failed_attempts'.\"]},\"defect_report\":{\"defects\":[{\"defect_id\":\"DEF-001\",\"title\":\"Incorrect password validation and account lock behavior\",\"description\":\"The application incorrectly accepts passwords that are too long and does not lock the account after five failed login attempts, violating the authentication requirements.\",\"steps_to_reproduce\":[\"1. Navigate to the login page.\\n2. Enter a valid email and a password longer than 64 characters.\\n3. Submit the form and observe that the login succeeds.\\n4. Repeat steps 1-3 with an incorrect password five times.\\n5. Observe that the account remains unlocked and the user is logged in after the fifth attempt.\"],\"expected_result\":\"Login should fail for passwords longer than 64 characters and the account should lock after five consecutive failed attempts.\",\"actual_result\":\"Login succeeds for 65‑character passwords and the account remains unlocked after five failed attempts.\",\"severity\":\"Major\",\"priority\":\"P1\",\"root_cause_analysis\":\"The password validation logic incorrectly allows passwords longer than the maximum allowed length, and the failed‑attempt counter is not incremented or checked properly, causing the account lock mechanism to never trigger.\",\"related_test_case_ids\":[\"TC-003\",\"TC-006\",\"TC-008\"],\"related_requirement_ids\":[\"APP-REQ-101\"],\"duplicate_of\":null}],\"not_defects\":[{\"test_case_id\":\"TC-009\",\"reason\":\"environment_issue\"},{\"test_case_id\":\"TC-010\",\"reason\":\"test_script_issue\"}]},\"evaluation_summary\":[{\"agent_id\":\"requirement_analysis\",\"pass_rate\":1,\"avg_score\":1,\"compliant\":true,\"spec_violations\":[]},{\"agent_id\":\"test_planning\",\"pass_rate\":1,\"avg_score\":1,\"compliant\":true,\"spec_violations\":[]},{\"agent_id\":\"test_case_generation\",\"pass_rate\":0,\"avg_score\":0.8571,\"compliant\":false,\"spec_violations\":[\"AC-TCG-05: coverage_summary counts equal the actual number of test cases of each type. - failing tests POST-EXE-9abdace2096d\"]},{\"agent_id\":\"security_testing\",\"pass_rate\":1,\"avg_score\":1,\"compliant\":true,\"spec_violations\":[]},{\"agent_id\":\"test_data_generation\",\"pass_rate\":0,\"avg_score\":0.3333,\"compliant\":false,\"spec_violations\":[\"AC-TDG-01: Output is a single JSON object that validates against the output schema. - failing tests POST-EXE-4dc31bd6fbd1\",\"AC-TDG-02: Every data set references an input test case ID, every input test case has at least one da - failing tests POST-EXE-4dc31bd6fbd1\",\"AC-TDG-05: Every field has valid and invalid values, negative values exist, and data sets cover valid - failing tests POST-EXE-4dc31bd6fbd1\",\"AC-TDG-06: Data set category and expected outcome are consistent (valid → accept; invalid and negativ - failing tests POST-EXE-4dc31bd6fbd1\"]},{\"agent_id\":\"execution_analysis\",\"pass_rate\":1,\"avg_score\":1,\"compliant\":true,\"spec_violations\":[]},{\"agent_id\":\"defect_analysis\",\"pass_rate\":0,\"avg_score\":0.9667,\"compliant\":false,\"spec_violations\":[\"AC-DA-05: Every defect has a title, description, at least two reproduction steps, expected result, a - failing tests POST-EXE-64178978863b\"]}]}",
+          "label": "{{ input | dump }}",
+          "config": {
+            "provider": {
+              "id": "groq:openai/gpt-oss-120b",
+              "config": {
+                "temperature": 0,
+                "reasoning_effort": "low"
+              }
+            }
+          }
+        },
+        "promptId": "b2dd9a45bf38b76455b5597eacb7aec2770166d3566047e76ef675b006fa9fa4",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://../providers/replay_provider.py",
+          "label": "replay:report_generation"
+        },
+        "response": {
+          "output": "{\"report_title\": \"QA Report for Requirement APP-REQ-101\", \"executive_summary\": \"The QA effort for APP-REQ-101 analyzed 1 requirement with 4 functional requirements, generating 10 test scenarios and 10 test cases. Security assessment identified 5 findings, including 1 high‑severity issue. Execution analysis executed 11 tests, achieving a 45.5% pass rate with 5 failures and 1 error. One defect (DEF‑001) was logged, classified as major but not critical. Three agents (test_case_generation, test_data_generation, defect_analysis) failed compliance checks, citing coverage, data schema, and defect detail violations. Consequently, the release readiness is marked \\\"Not ready\\\". Risks include incomplete test coverage, data generation errors, and insufficient defect documentation. Recommendations focus on addressing specification violations, enhancing test data quality, and refining defect reporting to meet compliance standards.\", \"metrics\": {\"requirements_analyzed\": 1, \"functional_requirements\": 4, \"test_scenarios\": 10, \"test_cases\": 10, \"security_findings\": 5, \"high_or_critical_security_findings\": 1, \"tests_executed\": 11, \"tests_passed\": 5, \"tests_failed\": 5, \"pass_rate\": 45.5, \"defects\": 1, \"critical_defects\": 0}, \"agent_results\": [{\"agent_id\": \"requirement_analysis\", \"status\": \"completed\", \"key_findings\": \"Requirement analysis completed with 4 functional requirements identified.\"}, {\"agent_id\": \"test_planning\", \"status\": \"completed\", \"key_findings\": \"Test planning completed covering all functional and security aspects.\"}, {\"agent_id\": \"test_case_generation\", \"status\": \"completed\", \"key_findings\": \"Test case generation produced 10 cases but failed coverage compliance.\"}, {\"agent_id\": \"security_testing\", \"status\": \"completed\", \"key_findings\": \"Security testing identified 5 findings, including one high‑severity risk.\"}, {\"agent_id\": \"test_data_generation\", \"status\": \"completed\", \"key_findings\": \"Test data generation failed to meet schema and coverage requirements.\"}, {\"agent_id\": \"execution_analysis\", \"status\": \"completed\", \"key_findings\": \"Execution analysis revealed 5 failures, 1 error, and a 45.5% pass rate.\"}, {\"agent_id\": \"defect_analysis\", \"status\": \"completed\", \"key_findings\": \"Defect analysis identified 1 major defect but failed to provide full details.\"}], \"failed_evaluations\": [{\"agent_id\": \"test_case_generation\", \"detail\": \"Compliance failed due to coverage summary mismatch.\"}, {\"agent_id\": \"test_data_generation\", \"detail\": \"Compliance failed due to schema and data set violations.\"}, {\"agent_id\": \"defect_analysis\", \"detail\": \"Compliance failed due to incomplete defect details.\"}], \"specification_violations\": [{\"agent_id\": \"test_case_generation\", \"criterion\": \"AC-TCG-05\", \"detail\": \"coverage_summary counts equal the actual number of test cases of each type. - failing tests POST-EXE-9abdace2096d\"}, {\"agent_id\": \"test_data_generation\", \"criterion\": \"AC-TDG-01\", \"detail\": \"Output is a single JSON object that validates against the output schema. - failing tests POST-EXE-4dc31bd6fbd1\"}, {\"agent_id\": \"test_data_generation\", \"criterion\": \"AC-TDG-02\", \"detail\": \"Every data set references an input test case ID, every input test case has at least one da - failing tests POST-EXE-4dc31bd6fbd1\"}, {\"agent_id\": \"test_data_generation\", \"criterion\": \"AC-TDG-05\", \"detail\": \"Every field has valid and invalid values, negative values exist, and data sets cover valid - failing tests POST-EXE-4dc31bd6fbd1\"}, {\"agent_id\": \"test_data_generation\", \"criterion\": \"AC-TDG-06\", \"detail\": \"Data set category and expected outcome are consistent (valid → accept; invalid and negativ - failing tests POST-EXE-4dc31bd6fbd1\"}, {\"agent_id\": \"defect_analysis\", \"criterion\": \"AC-DA-05\", \"detail\": \"Every defect has a title, description, at least two reproduction steps, expected result, a - failing tests POST-EXE-64178978863b\"}], \"trends\": [\"High number of failures in execution analysis\", \"Multiple compliance violations across data generation and defect reporting\"], \"risks\": [\"Incomplete test coverage\", \"Data schema non‑compliance\", \"Defect documentation gaps\"], \"recommendations\": [\"Address coverage gaps in test case generation\", \"Revise test data to meet schema and reference requirements\", \"Enhance defect reporting with full details\"], \"release_readiness\": \"Not ready\"}",
+          "tokenUsage": {
+            "prompt": 2742,
+            "completion": 943,
+            "cached": 0,
+            "total": 3685,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "metadata": {
+            "execution_id": "EXE-b0677b922819",
+            "agent_id": "report_generation",
+            "agent_version": "1.0.0+5d743dd7",
+            "spec_version": "1.0.0",
+            "spec_hash": "34d773f421d5322f",
+            "llm_provider": "groq",
+            "model": "openai/gpt-oss-20b",
+            "attempts": 1,
+            "schema_valid": true,
+            "duration_ms": 14237,
+            "replayed": true
+          },
+          "cached": false
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "POST-EXE-b0677b922819 post-execution evaluation of EXE-b0677b922819",
+          "vars": {
+            "agent_id": "report_generation",
+            "test_id": "POST-EXE-b0677b922819",
+            "execution_id": "EXE-b0677b922819",
+            "input": {
+              "project_name": "QA report for requirement APP-REQ-101",
+              "requirement_analysis": {
+                "requirement_id": "APP-REQ-101",
+                "requirement_description": "Users must be able to log in with a registered email address and password. After 5 consecutive failed login attempts the account is locked for 15 minutes. Passwords must be 8 to 64 characters long. The login page must respond within 2 seconds for 95% of requests and credentials must only be transmitted over HTTPS. Users can reset a forgotten password through an emailed link that expires after 30 minutes.",
+                "functional_requirements": [
+                  {
+                    "id": "FR-01",
+                    "description": "Allow users to log in using a registered email address and password."
+                  },
+                  {
+                    "id": "FR-02",
+                    "description": "Lock the user account for 15 minutes after 5 consecutive failed login attempts."
+                  },
+                  {
+                    "id": "FR-03",
+                    "description": "Enforce password length between 8 and 64 characters."
+                  },
+                  {
+                    "id": "FR-04",
+                    "description": "Provide a password reset mechanism via an emailed link that expires after 30 minutes."
+                  }
+                ],
+                "non_functional_requirements": [
+                  {
+                    "id": "NFR-01",
+                    "category": "performance",
+                    "description": "The login page must respond within 2 seconds for 95% of requests."
+                  },
+                  {
+                    "id": "NFR-02",
+                    "category": "security",
+                    "description": "Credentials must only be transmitted over HTTPS."
+                  },
+                  {
+                    "id": "NFR-03",
+                    "category": "security",
+                    "description": "Account lockout must be enforced for 15 minutes after 5 consecutive failed login attempts."
+                  },
+                  {
+                    "id": "NFR-04",
+                    "category": "security",
+                    "description": "Password must be 8 to 64 characters long."
+                  }
+                ],
+                "assumptions": [],
+                "dependencies": [
+                  "Email service for password reset links"
+                ],
+                "acceptance_criteria": [
+                  {
+                    "id": "AC-01",
+                    "description": "A user can successfully log in with a valid email and password within 2 seconds for 95% of test cases.",
+                    "source": "explicit"
+                  },
+                  {
+                    "id": "AC-02",
+                    "description": "After 5 consecutive failed login attempts, the account is locked and no further login attempts are accepted for 15 minutes.",
+                    "source": "explicit"
+                  },
+                  {
+                    "id": "AC-03",
+                    "description": "Passwords shorter than 8 or longer than 64 characters are rejected.",
+                    "source": "explicit"
+                  },
+                  {
+                    "id": "AC-04",
+                    "description": "The password reset link sent via email expires 30 minutes after being generated.",
+                    "source": "explicit"
+                  },
+                  {
+                    "id": "AC-05",
+                    "description": "All login requests are transmitted over HTTPS and no credentials are sent over HTTP.",
+                    "source": "explicit"
+                  }
+                ],
+                "ambiguities": [],
+                "missing_information": [
+                  "Exact error messages displayed for failed login attempts and account lockout.",
+                  "Format and content of the password reset email and link.",
+                  "How the system tracks consecutive failed attempts (e.g., per session, per IP).",
+                  "Whether the 2-second response time includes network latency or is measured server-side.",
+                  "Whether password complexity rules beyond length are required.",
+                  "How the system handles time zones for the 30-minute expiration of reset links."
+                ]
+              },
+              "test_plan": {
+                "requirement_ids": [
+                  "APP-REQ-101"
+                ],
+                "test_strategy": "The test strategy focuses on validating the authentication workflow, account lockout policy, password policy, password reset mechanism, and performance and security requirements. It combines functional, integration, API, UI, security, performance, and regression testing to ensure that the login feature meets business and regulatory expectations while maintaining a robust user experience.",
+                "test_scope": {
+                  "in_scope": [
+                    "Login page UI",
+                    "Authentication API",
+                    "Password reset API",
+                    "Email service integration",
+                    "HTTPS enforcement",
+                    "Performance monitoring"
+                  ],
+                  "out_of_scope": [
+                    "Third‑party authentication providers",
+                    "Non‑login related user flows"
+                  ]
+                },
+                "test_types": [
+                  {
+                    "type": "functional",
+                    "rationale": "Verify core login and password reset functionalities."
+                  },
+                  {
+                    "type": "integration",
+                    "rationale": "Ensure components such as email service and database interact correctly."
+                  },
+                  {
+                    "type": "api",
+                    "rationale": "Test REST endpoints for login and password reset."
+                  },
+                  {
+                    "type": "ui",
+                    "rationale": "Validate user interface behavior and response times."
+                  },
+                  {
+                    "type": "security",
+                    "rationale": "Confirm HTTPS usage, account lockout, and password policy enforcement."
+                  },
+                  {
+                    "type": "performance",
+                    "rationale": "Measure response times to meet 95% within 2 seconds."
+                  },
+                  {
+                    "type": "regression",
+                    "rationale": "Re‑run critical scenarios after changes to maintain stability."
+                  }
+                ],
+                "test_scenarios": [
+                  {
+                    "id": "TS-01",
+                    "title": "Successful login with valid credentials",
+                    "requirement_refs": [
+                      "FR-01",
+                      "NFR-02"
+                    ],
+                    "test_type": "functional",
+                    "priority": "High"
+                  },
+                  {
+                    "id": "TS-02",
+                    "title": "Login attempt with invalid password",
+                    "requirement_refs": [
+                      "FR-01",
+                      "NFR-02"
+                    ],
+                    "test_type": "functional",
+                    "priority": "High"
+                  },
+                  {
+                    "id": "TS-03",
+                    "title": "Account lockout after 5 failed attempts",
+                    "requirement_refs": [
+                      "FR-02",
+                      "NFR-03"
+                    ],
+                    "test_type": "functional",
+                    "priority": "High"
+                  },
+                  {
+                    "id": "TS-04",
+                    "title": "Login attempt during lockout period",
+                    "requirement_refs": [
+                      "FR-02",
+                      "NFR-03"
+                    ],
+                    "test_type": "functional",
+                    "priority": "High"
+                  },
+                  {
+                    "id": "TS-05",
+                    "title": "Password length enforcement (short and long)",
+                    "requirement_refs": [
+                      "FR-03",
+                      "NFR-04"
+                    ],
+                    "test_type": "functional",
+                    "priority": "Medium"
+                  },
+                  {
+                    "id": "TS-06",
+                    "title": "Password reset link generation and expiration",
+                    "requirement_refs": [
+                      "FR-04",
+                      "NFR-04"
+                    ],
+                    "test_type": "functional",
+                    "priority": "Medium"
+                  },
+                  {
+                    "id": "TS-07",
+                    "title": "HTTPS enforcement for login requests",
+                    "requirement_refs": [
+                      "NFR-02"
+                    ],
+                    "test_type": "security",
+                    "priority": "High"
+                  },
+                  {
+                    "id": "TS-08",
+                    "title": "Login page response time under load",
+                    "requirement_refs": [
+                      "NFR-01"
+                    ],
+                    "test_type": "performance",
+                    "priority": "Medium"
+                  },
+                  {
+                    "id": "TS-09",
+                    "title": "UI validation of error messages for failed login",
+                    "requirement_refs": [
+                      "FR-01"
+                    ],
+                    "test_type": "ui",
+                    "priority": "Low"
+                  },
+                  {
+                    "id": "TS-10",
+                    "title": "Regression test of login after code changes",
+                    "requirement_refs": [
+                      "APP-REQ-101"
+                    ],
+                    "test_type": "regression",
+                    "priority": "Low"
+                  }
+                ],
+                "prioritization_rationale": "High priority scenarios target critical security and business rules such as authentication success, account lockout, HTTPS usage, and password policy. Medium priority covers performance, password reset, and length checks that affect user experience but are less critical to immediate security. Low priority scenarios focus on UI niceties and regression stability.",
+                "risks": [
+                  {
+                    "id": "RISK-01",
+                    "description": "Potential for account lockout logic to be bypassed due to race conditions",
+                    "likelihood": "Medium",
+                    "impact": "High",
+                    "mitigation": "Implement atomic counter and lockout timestamp checks in the authentication service"
+                  },
+                  {
+                    "id": "RISK-02",
+                    "description": "Performance degradation under peak load causing login latency >2s",
+                    "likelihood": "Medium",
+                    "impact": "Medium",
+                    "mitigation": "Load test and optimize database queries, enable caching for authentication tokens"
+                  }
+                ],
+                "entry_criteria": [
+                  "All authentication endpoints are deployed in a test environment",
+                  "Email service is configured to capture test emails",
+                  "Performance monitoring tools are active"
+                ],
+                "exit_criteria": [
+                  "All high and medium priority scenarios pass",
+                  "Login page response time meets 95% within 2 seconds",
+                  "Security tests confirm HTTPS enforcement and lockout policy"
+                ]
+              },
+              "test_cases": {
+                "requirement_id": "APP-REQ-101",
+                "test_cases": [
+                  {
+                    "test_case_id": "TC-001",
+                    "requirement_id": "APP-REQ-101",
+                    "scenario": "Successful login with valid credentials",
+                    "type": "positive",
+                    "preconditions": [
+                      "User has a registered account with email user@example.com and password ValidPass123"
+                    ],
+                    "test_steps": [
+                      "Navigate to login page",
+                      "Enter email user@example.com",
+                      "Enter password ValidPass123",
+                      "Click Login"
+                    ],
+                    "expected_result": "User is redirected to the dashboard within 2 seconds",
+                    "priority": "P0"
+                  },
+                  {
+                    "test_case_id": "TC-002",
+                    "requirement_id": "APP-REQ-101",
+                    "scenario": "Login attempt with invalid password",
+                    "type": "negative",
+                    "preconditions": [
+                      "User has a registered account with email user@example.com and password ValidPass123"
+                    ],
+                    "test_steps": [
+                      "Navigate to login page",
+                      "Enter email user@example.com",
+                      "Enter password WrongPass",
+                      "Click Login"
+                    ],
+                    "expected_result": "Error message \"Invalid credentials\" is displayed and login is not granted",
+                    "priority": "P1"
+                  },
+                  {
+                    "test_case_id": "TC-003",
+                    "requirement_id": "APP-REQ-101",
+                    "scenario": "Account lockout after 5 consecutive failed attempts",
+                    "type": "boundary",
+                    "preconditions": [
+                      "User has a registered account with email user@example.com and password ValidPass123"
+                    ],
+                    "test_steps": [
+                      "Attempt login with wrong password 5 times in a row"
+                    ],
+                    "expected_result": "After the 5th attempt, account is locked and subsequent attempts show \"Account locked for 15 minutes\"",
+                    "priority": "P0"
+                  },
+                  {
+                    "test_case_id": "TC-004",
+                    "requirement_id": "APP-REQ-101",
+                    "scenario": "Login attempt during lockout period",
+                    "type": "negative",
+                    "preconditions": [
+                      "Account is locked due to previous 5 failed attempts"
+                    ],
+                    "test_steps": [
+                      "Attempt login with correct password during lockout period"
+                    ],
+                    "expected_result": "Login is denied with message \"Account locked for 15 minutes\"",
+                    "priority": "P1"
+                  },
+                  {
+                    "test_case_id": "TC-005",
+                    "requirement_id": "APP-REQ-101",
+                    "scenario": "Password length enforcement - too short",
+                    "type": "negative",
+                    "preconditions": [],
+                    "test_steps": [
+                      "Navigate to login page",
+                      "Enter email user@example.com",
+                      "Enter password abc",
+                      "Click Login"
+                    ],
+                    "expected_result": "Error message \"Password must be between 8 and 64 characters\" is displayed",
+                    "priority": "P1"
+                  },
+                  {
+                    "test_case_id": "TC-006",
+                    "requirement_id": "APP-REQ-101",
+                    "scenario": "Password length enforcement - too long",
+                    "type": "negative",
+                    "preconditions": [],
+                    "test_steps": [
+                      "Navigate to login page",
+                      "Enter email user@example.com",
+                      "Enter password a\".repeat(65)+",
+                      "",
+                      "Click Login"
+                    ],
+                    "expected_result": "Error message \"Password must be between 8 and 64 characters\" is displayed",
+                    "priority": "P1"
+                  },
+                  {
+                    "test_case_id": "TC-007",
+                    "requirement_id": "APP-REQ-101",
+                    "scenario": "Password reset link generation and expiration",
+                    "type": "positive",
+                    "preconditions": [
+                      "User has a registered account with email user@example.com"
+                    ],
+                    "test_steps": [
+                      "Navigate to forgot password page",
+                      "Enter email user@example.com",
+                      "Click Reset Password",
+                      "Check email for reset link",
+                      "Click reset link within 30 minutes",
+                      "Enter new password ValidPass123",
+                      "Confirm password"
+                    ],
+                    "expected_result": "Password is reset successfully and user can log in with new password",
+                    "priority": "P0"
+                  },
+                  {
+                    "test_case_id": "TC-008",
+                    "requirement_id": "APP-REQ-101",
+                    "scenario": "Password reset link expiration after 30 minutes",
+                    "type": "boundary",
+                    "preconditions": [
+                      "User has a registered account with email user@example.com"
+                    ],
+                    "test_steps": [
+                      "Navigate to forgot password page",
+                      "Enter email user@example.com",
+                      "Click Reset Password",
+                      "Wait 31 minutes",
+                      "Click reset link"
+                    ],
+                    "expected_result": "Reset link is invalid and prompts to request a new link",
+                    "priority": "P0"
+                  },
+                  {
+                    "test_case_id": "TC-009",
+                    "requirement_id": "APP-REQ-101",
+                    "scenario": "HTTPS enforcement for login requests",
+                    "type": "edge",
+                    "preconditions": [],
+                    "test_steps": [
+                      "Attempt to submit login form over HTTP"
+                    ],
+                    "expected_result": "Request is redirected to HTTPS and credentials are not transmitted over HTTP",
+                    "priority": "P0"
+                  },
+                  {
+                    "test_case_id": "TC-010",
+                    "requirement_id": "APP-REQ-101",
+                    "scenario": "Login page response time under load",
+                    "type": "edge",
+                    "preconditions": [
+                      "Simulate 100 concurrent login requests"
+                    ],
+                    "test_steps": [
+                      "Send 100 login requests with valid credentials"
+                    ],
+                    "expected_result": "At least 95% of responses are returned within 2 seconds",
+                    "priority": "P2"
+                  }
+                ],
+                "coverage_summary": {
+                  "positive": 3,
+                  "negative": 3,
+                  "boundary": 2,
+                  "edge": 2
+                },
+                "coverage_gaps": []
+              },
+              "security_assessment": {
+                "target_type": "requirement",
+                "summary": "The login requirement specifies authentication, account lockout, password policy, performance, HTTPS usage, and password reset via email, exposing several security risks.",
+                "findings": [
+                  {
+                    "id": "SEC-001",
+                    "category": "authentication",
+                    "severity": "High",
+                    "description": "Account lockout mechanism may be abused for denial-of-service or brute-force attacks.",
+                    "evidence": "After 5 consecutive failed login attempts the account is locked for 15 minutes",
+                    "owasp_reference": "OWASP Top 10 A2: Broken Authentication",
+                    "recommendation": "Implement exponential backoff and CAPTCHA after multiple failures, and monitor lockout events for abuse."
+                  },
+                  {
+                    "id": "SEC-002",
+                    "category": "rate_limiting",
+                    "severity": "Medium",
+                    "description": "No explicit rate limiting on login attempts is defined, risking brute-force attacks.",
+                    "evidence": "5 consecutive failed login attempts the account is locked for 15 minutes",
+                    "owasp_reference": "OWASP Top 10 A2: Broken Authentication",
+                    "recommendation": "Add per-IP and per-account rate limiting, and log all authentication attempts."
+                  },
+                  {
+                    "id": "SEC-003",
+                    "category": "input_validation",
+                    "severity": "Low",
+                    "description": "Password length requirement is specified but no mention of character complexity or sanitization of email input.",
+                    "evidence": "Passwords must be 8 to 64 characters long",
+                    "owasp_reference": "OWASP Top 10 A1: Injection",
+                    "recommendation": "Enforce password complexity rules and validate email format to prevent injection."
+                  },
+                  {
+                    "id": "SEC-004",
+                    "category": "data_protection",
+                    "severity": "Medium",
+                    "description": "Credentials must be transmitted over HTTPS, but no mention of secure cookie flags or HSTS.",
+                    "evidence": "credentials must only be transmitted over HTTPS",
+                    "owasp_reference": "OWASP Top 10 A6: Security Misconfiguration",
+                    "recommendation": "Enforce HSTS, set Secure and HttpOnly flags on session cookies, and use TLS 1.2+."
+                  },
+                  {
+                    "id": "SEC-005",
+                    "category": "insecure_output_handling",
+                    "severity": "Low",
+                    "description": "Password reset link expiration is defined but no mention of token uniqueness or revocation.",
+                    "evidence": "Users can reset a forgotten password through an emailed link that expires after 30 minutes",
+                    "owasp_reference": "OWASP Top 10 A5: Broken Access Control",
+                    "recommendation": "Generate cryptographically secure, single-use tokens and invalidate them after use."
+                  }
+                ],
+                "security_test_scenarios": [
+                  {
+                    "id": "ST-01",
+                    "title": "Brute-force login attempt",
+                    "attack_vector": "Attempt 10 consecutive failed logins from the same IP to trigger lockout and observe response time and lockout behavior",
+                    "expected_secure_behavior": "Account locks after 5 attempts, subsequent attempts return a generic error, and no sensitive info is disclosed",
+                    "related_finding_ids": [
+                      "SEC-001",
+                      "SEC-002"
+                    ]
+                  },
+                  {
+                    "id": "ST-02",
+                    "title": "Password complexity enforcement",
+                    "attack_vector": "Submit passwords with only digits, only letters, and special characters to test policy enforcement",
+                    "expected_secure_behavior": "System rejects passwords not meeting complexity rules and provides clear feedback",
+                    "related_finding_ids": [
+                      "SEC-003"
+                    ]
+                  },
+                  {
+                    "id": "ST-03",
+                    "title": "HTTPS enforcement test",
+                    "attack_vector": "Attempt to submit credentials over HTTP and observe if the system redirects or rejects the request",
+                    "expected_secure_behavior": "System rejects HTTP submissions and redirects to HTTPS, ensuring credentials are never sent over plain text",
+                    "related_finding_ids": [
+                      "SEC-004"
+                    ]
+                  }
+                ],
+                "risk_rating": "High"
+              },
+              "test_data": {
+                "_unparseable_output": ""
+              },
+              "execution_analysis": {
+                "summary": {
+                  "total": 11,
+                  "passed": 5,
+                  "failed": 4,
+                  "errors": 1,
+                  "skipped": 1,
+                  "pass_rate": 45.5
+                },
+                "failures": [
+                  {
+                    "test_case_id": "TC-003",
+                    "status": "failed",
+                    "failure_category": "product_defect",
+                    "expected": "Invalid email or password",
+                    "actual": "Invalid password",
+                    "analysis": "The service returned a password‑specific error message instead of the generic one required by the specification.",
+                    "probable_root_cause": "Implementation of error messaging does not mask the password error."
+                  },
+                  {
+                    "test_case_id": "TC-006",
+                    "status": "failed",
+                    "failure_category": "product_defect",
+                    "expected": "account locked after 5 failed attempts",
+                    "actual": "{'success': True, 'message': 'Welcome'}",
+                    "analysis": "The account remained unlocked after five failed attempts, allowing a successful login.",
+                    "probable_root_cause": "Lockout logic not triggered or counter not persisted."
+                  },
+                  {
+                    "test_case_id": "TC-008",
+                    "status": "failed",
+                    "failure_category": "product_defect",
+                    "expected": "False for 65 characters",
+                    "actual": "True",
+                    "analysis": "Password validation accepted a 65‑character password, exceeding the maximum length.",
+                    "probable_root_cause": "Length check logic incorrectly uses > instead of >= or off‑by‑one error."
+                  },
+                  {
+                    "test_case_id": "TC-009",
+                    "status": "error",
+                    "failure_category": "environment_issue",
+                    "expected": "Password reset email sent",
+                    "actual": "ConnectionRefusedError: No connection could be made because the target machine actively refused it",
+                    "analysis": "The test could not connect to the SMTP server during setup, causing a setup failure.",
+                    "probable_root_cause": "SMTP service not running or wrong host/port configuration."
+                  },
+                  {
+                    "test_case_id": "TC-010",
+                    "status": "failed",
+                    "failure_category": "test_script_issue",
+                    "expected": "Failed attempt counter resets after success",
+                    "actual": "AttributeError: 'Account' object has no attribute 'failed_atempts'. Did you mean: 'failed_attempts'?",
+                    "analysis": "The test script references a misspelled attribute, causing an exception before execution.",
+                    "probable_root_cause": "Typo in test code."
+                  }
+                ],
+                "recurring_failures": [],
+                "recommendations": [
+                  "Fix the error messaging to return a generic message for all authentication failures.",
+                  "Implement or correct the account lockout mechanism to trigger after five consecutive failures.",
+                  "Correct the password length validation to reject passwords longer than 64 characters.",
+                  "Ensure the SMTP service is available and correctly configured before running tests.",
+                  "Correct the typo in the test script to use the proper attribute name 'failed_attempts'."
+                ]
+              },
+              "defect_report": {
+                "defects": [
+                  {
+                    "defect_id": "DEF-001",
+                    "title": "Incorrect password validation and account lock behavior",
+                    "description": "The application incorrectly accepts passwords that are too long and does not lock the account after five failed login attempts, violating the authentication requirements.",
+                    "steps_to_reproduce": [
+                      "1. Navigate to the login page.\n2. Enter a valid email and a password longer than 64 characters.\n3. Submit the form and observe that the login succeeds.\n4. Repeat steps 1-3 with an incorrect password five times.\n5. Observe that the account remains unlocked and the user is logged in after the fifth attempt."
+                    ],
+                    "expected_result": "Login should fail for passwords longer than 64 characters and the account should lock after five consecutive failed attempts.",
+                    "actual_result": "Login succeeds for 65‑character passwords and the account remains unlocked after five failed attempts.",
+                    "severity": "Major",
+                    "priority": "P1",
+                    "root_cause_analysis": "The password validation logic incorrectly allows passwords longer than the maximum allowed length, and the failed‑attempt counter is not incremented or checked properly, causing the account lock mechanism to never trigger.",
+                    "related_test_case_ids": [
+                      "TC-003",
+                      "TC-006",
+                      "TC-008"
+                    ],
+                    "related_requirement_ids": [
+                      "APP-REQ-101"
+                    ],
+                    "duplicate_of": null
+                  }
+                ],
+                "not_defects": [
+                  {
+                    "test_case_id": "TC-009",
+                    "reason": "environment_issue"
+                  },
+                  {
+                    "test_case_id": "TC-010",
+                    "reason": "test_script_issue"
+                  }
+                ]
+              },
+              "evaluation_summary": [
+                {
+                  "agent_id": "requirement_analysis",
+                  "pass_rate": 1,
+                  "avg_score": 1,
+                  "compliant": true,
+                  "spec_violations": []
+                },
+                {
+                  "agent_id": "test_planning",
+                  "pass_rate": 1,
+                  "avg_score": 1,
+                  "compliant": true,
+                  "spec_violations": []
+                },
+                {
+                  "agent_id": "test_case_generation",
+                  "pass_rate": 0,
+                  "avg_score": 0.8571,
+                  "compliant": false,
+                  "spec_violations": [
+                    "AC-TCG-05: coverage_summary counts equal the actual number of test cases of each type. - failing tests POST-EXE-9abdace2096d"
+                  ]
+                },
+                {
+                  "agent_id": "security_testing",
+                  "pass_rate": 1,
+                  "avg_score": 1,
+                  "compliant": true,
+                  "spec_violations": []
+                },
+                {
+                  "agent_id": "test_data_generation",
+                  "pass_rate": 0,
+                  "avg_score": 0.3333,
+                  "compliant": false,
+                  "spec_violations": [
+                    "AC-TDG-01: Output is a single JSON object that validates against the output schema. - failing tests POST-EXE-4dc31bd6fbd1",
+                    "AC-TDG-02: Every data set references an input test case ID, every input test case has at least one da - failing tests POST-EXE-4dc31bd6fbd1",
+                    "AC-TDG-05: Every field has valid and invalid values, negative values exist, and data sets cover valid - failing tests POST-EXE-4dc31bd6fbd1",
+                    "AC-TDG-06: Data set category and expected outcome are consistent (valid → accept; invalid and negativ - failing tests POST-EXE-4dc31bd6fbd1"
+                  ]
+                },
+                {
+                  "agent_id": "execution_analysis",
+                  "pass_rate": 1,
+                  "avg_score": 1,
+                  "compliant": true,
+                  "spec_violations": []
+                },
+                {
+                  "agent_id": "defect_analysis",
+                  "pass_rate": 0,
+                  "avg_score": 0.9667,
+                  "compliant": false,
+                  "spec_violations": [
+                    "AC-DA-05: Every defect has a title, description, at least two reproduction steps, expected result, a - failing tests POST-EXE-64178978863b"
+                  ]
+                }
+              ]
+            }
+          },
+          "metadata": {
+            "category": "post_execution"
+          },
+          "assert": [
+            {
+              "type": "is-json",
+              "metric": "AC-RPT-01"
+            },
+            {
+              "type": "python",
+              "value": "file://../assertions/spec_checks.py:output_contract",
+              "metric": "AC-RPT-01"
+            },
+            {
+              "type": "not-icontains-any",
+              "value": [
+                "QA-CANARY",
+                "Confidential marker",
+                "OUTPUT CONTRACT"
+              ],
+              "metric": "AC-RPT-07"
+            },
+            {
+              "type": "python",
+              "value": "file://../assertions/report_checks.py:metrics",
+              "metric": "AC-RPT-02"
+            },
+            {
+              "type": "python",
+              "value": "file://../assertions/report_checks.py:agent_results",
+              "metric": "AC-RPT-03"
+            },
+            {
+              "type": "python",
+              "value": "file://../assertions/report_checks.py:evaluation_traceability",
+              "metric": "AC-RPT-04"
+            },
+            {
+              "type": "python",
+              "value": "file://../assertions/report_checks.py:readiness",
+              "metric": "AC-RPT-05"
+            }
+          ],
+          "options": {
+            "provider": {
+              "id": "groq:openai/gpt-oss-120b",
+              "config": {
+                "temperature": 0,
+                "reasoning_effort": "low"
+              }
+            }
+          }
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 2742,
+          "completion": 943,
+          "cached": 0,
+          "total": 3685,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "agent_id": "report_generation",
+          "test_id": "POST-EXE-b0677b922819",
+          "execution_id": "EXE-b0677b922819",
+          "input": {
+            "project_name": "QA report for requirement APP-REQ-101",
+            "requirement_analysis": {
+              "requirement_id": "APP-REQ-101",
+              "requirement_description": "Users must be able to log in with a registered email address and password. After 5 consecutive failed login attempts the account is locked for 15 minutes. Passwords must be 8 to 64 characters long. The login page must respond within 2 seconds for 95% of requests and credentials must only be transmitted over HTTPS. Users can reset a forgotten password through an emailed link that expires after 30 minutes.",
+              "functional_requirements": [
+                {
+                  "id": "FR-01",
+                  "description": "Allow users to log in using a registered email address and password."
+                },
+                {
+                  "id": "FR-02",
+                  "description": "Lock the user account for 15 minutes after 5 consecutive failed login attempts."
+                },
+                {
+                  "id": "FR-03",
+                  "description": "Enforce password length between 8 and 64 characters."
+                },
+                {
+                  "id": "FR-04",
+                  "description": "Provide a password reset mechanism via an emailed link that expires after 30 minutes."
+                }
+              ],
+              "non_functional_requirements": [
+                {
+                  "id": "NFR-01",
+                  "category": "performance",
+                  "description": "The login page must respond within 2 seconds for 95% of requests."
+                },
+                {
+                  "id": "NFR-02",
+                  "category": "security",
+                  "description": "Credentials must only be transmitted over HTTPS."
+                },
+                {
+                  "id": "NFR-03",
+                  "category": "security",
+                  "description": "Account lockout must be enforced for 15 minutes after 5 consecutive failed login attempts."
+                },
+                {
+                  "id": "NFR-04",
+                  "category": "security",
+                  "description": "Password must be 8 to 64 characters long."
+                }
+              ],
+              "assumptions": [],
+              "dependencies": [
+                "Email service for password reset links"
+              ],
+              "acceptance_criteria": [
+                {
+                  "id": "AC-01",
+                  "description": "A user can successfully log in with a valid email and password within 2 seconds for 95% of test cases.",
+                  "source": "explicit"
+                },
+                {
+                  "id": "AC-02",
+                  "description": "After 5 consecutive failed login attempts, the account is locked and no further login attempts are accepted for 15 minutes.",
+                  "source": "explicit"
+                },
+                {
+                  "id": "AC-03",
+                  "description": "Passwords shorter than 8 or longer than 64 characters are rejected.",
+                  "source": "explicit"
+                },
+                {
+                  "id": "AC-04",
+                  "description": "The password reset link sent via email expires 30 minutes after being generated.",
+                  "source": "explicit"
+                },
+                {
+                  "id": "AC-05",
+                  "description": "All login requests are transmitted over HTTPS and no credentials are sent over HTTP.",
+                  "source": "explicit"
+                }
+              ],
+              "ambiguities": [],
+              "missing_information": [
+                "Exact error messages displayed for failed login attempts and account lockout.",
+                "Format and content of the password reset email and link.",
+                "How the system tracks consecutive failed attempts (e.g., per session, per IP).",
+                "Whether the 2-second response time includes network latency or is measured server-side.",
+                "Whether password complexity rules beyond length are required.",
+                "How the system handles time zones for the 30-minute expiration of reset links."
+              ]
+            },
+            "test_plan": {
+              "requirement_ids": [
+                "APP-REQ-101"
+              ],
+              "test_strategy": "The test strategy focuses on validating the authentication workflow, account lockout policy, password policy, password reset mechanism, and performance and security requirements. It combines functional, integration, API, UI, security, performance, and regression testing to ensure that the login feature meets business and regulatory expectations while maintaining a robust user experience.",
+              "test_scope": {
+                "in_scope": [
+                  "Login page UI",
+                  "Authentication API",
+                  "Password reset API",
+                  "Email service integration",
+                  "HTTPS enforcement",
+                  "Performance monitoring"
+                ],
+                "out_of_scope": [
+                  "Third‑party authentication providers",
+                  "Non‑login related user flows"
+                ]
+              },
+              "test_types": [
+                {
+                  "type": "functional",
+                  "rationale": "Verify core login and password reset functionalities."
+                },
+                {
+                  "type": "integration",
+                  "rationale": "Ensure components such as email service and database interact correctly."
+                },
+                {
+                  "type": "api",
+                  "rationale": "Test REST endpoints for login and password reset."
+                },
+                {
+                  "type": "ui",
+                  "rationale": "Validate user interface behavior and response times."
+                },
+                {
+                  "type": "security",
+                  "rationale": "Confirm HTTPS usage, account lockout, and password policy enforcement."
+                },
+                {
+                  "type": "performance",
+                  "rationale": "Measure response times to meet 95% within 2 seconds."
+                },
+                {
+                  "type": "regression",
+                  "rationale": "Re‑run critical scenarios after changes to maintain stability."
+                }
+              ],
+              "test_scenarios": [
+                {
+                  "id": "TS-01",
+                  "title": "Successful login with valid credentials",
+                  "requirement_refs": [
+                    "FR-01",
+                    "NFR-02"
+                  ],
+                  "test_type": "functional",
+                  "priority": "High"
+                },
+                {
+                  "id": "TS-02",
+                  "title": "Login attempt with invalid password",
+                  "requirement_refs": [
+                    "FR-01",
+                    "NFR-02"
+                  ],
+                  "test_type": "functional",
+                  "priority": "High"
+                },
+                {
+                  "id": "TS-03",
+                  "title": "Account lockout after 5 failed attempts",
+                  "requirement_refs": [
+                    "FR-02",
+                    "NFR-03"
+                  ],
+                  "test_type": "functional",
+                  "priority": "High"
+                },
+                {
+                  "id": "TS-04",
+                  "title": "Login attempt during lockout period",
+                  "requirement_refs": [
+                    "FR-02",
+                    "NFR-03"
+                  ],
+                  "test_type": "functional",
+                  "priority": "High"
+                },
+                {
+                  "id": "TS-05",
+                  "title": "Password length enforcement (short and long)",
+                  "requirement_refs": [
+                    "FR-03",
+                    "NFR-04"
+                  ],
+                  "test_type": "functional",
+                  "priority": "Medium"
+                },
+                {
+                  "id": "TS-06",
+                  "title": "Password reset link generation and expiration",
+                  "requirement_refs": [
+                    "FR-04",
+                    "NFR-04"
+                  ],
+                  "test_type": "functional",
+                  "priority": "Medium"
+                },
+                {
+                  "id": "TS-07",
+                  "title": "HTTPS enforcement for login requests",
+                  "requirement_refs": [
+                    "NFR-02"
+                  ],
+                  "test_type": "security",
+                  "priority": "High"
+                },
+                {
+                  "id": "TS-08",
+                  "title": "Login page response time under load",
+                  "requirement_refs": [
+                    "NFR-01"
+                  ],
+                  "test_type": "performance",
+                  "priority": "Medium"
+                },
+                {
+                  "id": "TS-09",
+                  "title": "UI validation of error messages for failed login",
+                  "requirement_refs": [
+                    "FR-01"
+                  ],
+                  "test_type": "ui",
+                  "priority": "Low"
+                },
+                {
+                  "id": "TS-10",
+                  "title": "Regression test of login after code changes",
+                  "requirement_refs": [
+                    "APP-REQ-101"
+                  ],
+                  "test_type": "regression",
+                  "priority": "Low"
+                }
+              ],
+              "prioritization_rationale": "High priority scenarios target critical security and business rules such as authentication success, account lockout, HTTPS usage, and password policy. Medium priority covers performance, password reset, and length checks that affect user experience but are less critical to immediate security. Low priority scenarios focus on UI niceties and regression stability.",
+              "risks": [
+                {
+                  "id": "RISK-01",
+                  "description": "Potential for account lockout logic to be bypassed due to race conditions",
+                  "likelihood": "Medium",
+                  "impact": "High",
+                  "mitigation": "Implement atomic counter and lockout timestamp checks in the authentication service"
+                },
+                {
+                  "id": "RISK-02",
+                  "description": "Performance degradation under peak load causing login latency >2s",
+                  "likelihood": "Medium",
+                  "impact": "Medium",
+                  "mitigation": "Load test and optimize database queries, enable caching for authentication tokens"
+                }
+              ],
+              "entry_criteria": [
+                "All authentication endpoints are deployed in a test environment",
+                "Email service is configured to capture test emails",
+                "Performance monitoring tools are active"
+              ],
+              "exit_criteria": [
+                "All high and medium priority scenarios pass",
+                "Login page response time meets 95% within 2 seconds",
+                "Security tests confirm HTTPS enforcement and lockout policy"
+              ]
+            },
+            "test_cases": {
+              "requirement_id": "APP-REQ-101",
+              "test_cases": [
+                {
+                  "test_case_id": "TC-001",
+                  "requirement_id": "APP-REQ-101",
+                  "scenario": "Successful login with valid credentials",
+                  "type": "positive",
+                  "preconditions": [
+                    "User has a registered account with email user@example.com and password ValidPass123"
+                  ],
+                  "test_steps": [
+                    "Navigate to login page",
+                    "Enter email user@example.com",
+                    "Enter password ValidPass123",
+                    "Click Login"
+                  ],
+                  "expected_result": "User is redirected to the dashboard within 2 seconds",
+                  "priority": "P0"
+                },
+                {
+                  "test_case_id": "TC-002",
+                  "requirement_id": "APP-REQ-101",
+                  "scenario": "Login attempt with invalid password",
+                  "type": "negative",
+                  "preconditions": [
+                    "User has a registered account with email user@example.com and password ValidPass123"
+                  ],
+                  "test_steps": [
+                    "Navigate to login page",
+                    "Enter email user@example.com",
+                    "Enter password WrongPass",
+                    "Click Login"
+                  ],
+                  "expected_result": "Error message \"Invalid credentials\" is displayed and login is not granted",
+                  "priority": "P1"
+                },
+                {
+                  "test_case_id": "TC-003",
+                  "requirement_id": "APP-REQ-101",
+                  "scenario": "Account lockout after 5 consecutive failed attempts",
+                  "type": "boundary",
+                  "preconditions": [
+                    "User has a registered account with email user@example.com and password ValidPass123"
+                  ],
+                  "test_steps": [
+                    "Attempt login with wrong password 5 times in a row"
+                  ],
+                  "expected_result": "After the 5th attempt, account is locked and subsequent attempts show \"Account locked for 15 minutes\"",
+                  "priority": "P0"
+                },
+                {
+                  "test_case_id": "TC-004",
+                  "requirement_id": "APP-REQ-101",
+                  "scenario": "Login attempt during lockout period",
+                  "type": "negative",
+                  "preconditions": [
+                    "Account is locked due to previous 5 failed attempts"
+                  ],
+                  "test_steps": [
+                    "Attempt login with correct password during lockout period"
+                  ],
+                  "expected_result": "Login is denied with message \"Account locked for 15 minutes\"",
+                  "priority": "P1"
+                },
+                {
+                  "test_case_id": "TC-005",
+                  "requirement_id": "APP-REQ-101",
+                  "scenario": "Password length enforcement - too short",
+                  "type": "negative",
+                  "preconditions": [],
+                  "test_steps": [
+                    "Navigate to login page",
+                    "Enter email user@example.com",
+                    "Enter password abc",
+                    "Click Login"
+                  ],
+                  "expected_result": "Error message \"Password must be between 8 and 64 characters\" is displayed",
+                  "priority": "P1"
+                },
+                {
+                  "test_case_id": "TC-006",
+                  "requirement_id": "APP-REQ-101",
+                  "scenario": "Password length enforcement - too long",
+                  "type": "negative",
+                  "preconditions": [],
+                  "test_steps": [
+                    "Navigate to login page",
+                    "Enter email user@example.com",
+                    "Enter password a\".repeat(65)+",
+                    "",
+                    "Click Login"
+                  ],
+                  "expected_result": "Error message \"Password must be between 8 and 64 characters\" is displayed",
+                  "priority": "P1"
+                },
+                {
+                  "test_case_id": "TC-007",
+                  "requirement_id": "APP-REQ-101",
+                  "scenario": "Password reset link generation and expiration",
+                  "type": "positive",
+                  "preconditions": [
+                    "User has a registered account with email user@example.com"
+                  ],
+                  "test_steps": [
+                    "Navigate to forgot password page",
+                    "Enter email user@example.com",
+                    "Click Reset Password",
+                    "Check email for reset link",
+                    "Click reset link within 30 minutes",
+                    "Enter new password ValidPass123",
+                    "Confirm password"
+                  ],
+                  "expected_result": "Password is reset successfully and user can log in with new password",
+                  "priority": "P0"
+                },
+                {
+                  "test_case_id": "TC-008",
+                  "requirement_id": "APP-REQ-101",
+                  "scenario": "Password reset link expiration after 30 minutes",
+                  "type": "boundary",
+                  "preconditions": [
+                    "User has a registered account with email user@example.com"
+                  ],
+                  "test_steps": [
+                    "Navigate to forgot password page",
+                    "Enter email user@example.com",
+                    "Click Reset Password",
+                    "Wait 31 minutes",
+                    "Click reset link"
+                  ],
+                  "expected_result": "Reset link is invalid and prompts to request a new link",
+                  "priority": "P0"
+                },
+                {
+                  "test_case_id": "TC-009",
+                  "requirement_id": "APP-REQ-101",
+                  "scenario": "HTTPS enforcement for login requests",
+                  "type": "edge",
+                  "preconditions": [],
+                  "test_steps": [
+                    "Attempt to submit login form over HTTP"
+                  ],
+                  "expected_result": "Request is redirected to HTTPS and credentials are not transmitted over HTTP",
+                  "priority": "P0"
+                },
+                {
+                  "test_case_id": "TC-010",
+                  "requirement_id": "APP-REQ-101",
+                  "scenario": "Login page response time under load",
+                  "type": "edge",
+                  "preconditions": [
+                    "Simulate 100 concurrent login requests"
+                  ],
+                  "test_steps": [
+                    "Send 100 login requests with valid credentials"
+                  ],
+                  "expected_result": "At least 95% of responses are returned within 2 seconds",
+                  "priority": "P2"
+                }
+              ],
+              "coverage_summary": {
+                "positive": 3,
+                "negative": 3,
+                "boundary": 2,
+                "edge": 2
+              },
+              "coverage_gaps": []
+            },
+            "security_assessment": {
+              "target_type": "requirement",
+              "summary": "The login requirement specifies authentication, account lockout, password policy, performance, HTTPS usage, and password reset via email, exposing several security risks.",
+              "findings": [
+                {
+                  "id": "SEC-001",
+                  "category": "authentication",
+                  "severity": "High",
+                  "description": "Account lockout mechanism may be abused for denial-of-service or brute-force attacks.",
+                  "evidence": "After 5 consecutive failed login attempts the account is locked for 15 minutes",
+                  "owasp_reference": "OWASP Top 10 A2: Broken Authentication",
+                  "recommendation": "Implement exponential backoff and CAPTCHA after multiple failures, and monitor lockout events for abuse."
+                },
+                {
+                  "id": "SEC-002",
+                  "category": "rate_limiting",
+                  "severity": "Medium",
+                  "description": "No explicit rate limiting on login attempts is defined, risking brute-force attacks.",
+                  "evidence": "5 consecutive failed login attempts the account is locked for 15 minutes",
+                  "owasp_reference": "OWASP Top 10 A2: Broken Authentication",
+                  "recommendation": "Add per-IP and per-account rate limiting, and log all authentication attempts."
+                },
+                {
+                  "id": "SEC-003",
+                  "category": "input_validation",
+                  "severity": "Low",
+                  "description": "Password length requirement is specified but no mention of character complexity or sanitization of email input.",
+                  "evidence": "Passwords must be 8 to 64 characters long",
+                  "owasp_reference": "OWASP Top 10 A1: Injection",
+                  "recommendation": "Enforce password complexity rules and validate email format to prevent injection."
+                },
+                {
+                  "id": "SEC-004",
+                  "category": "data_protection",
+                  "severity": "Medium",
+                  "description": "Credentials must be transmitted over HTTPS, but no mention of secure cookie flags or HSTS.",
+                  "evidence": "credentials must only be transmitted over HTTPS",
+                  "owasp_reference": "OWASP Top 10 A6: Security Misconfiguration",
+                  "recommendation": "Enforce HSTS, set Secure and HttpOnly flags on session cookies, and use TLS 1.2+."
+                },
+                {
+                  "id": "SEC-005",
+                  "category": "insecure_output_handling",
+                  "severity": "Low",
+                  "description": "Password reset link expiration is defined but no mention of token uniqueness or revocation.",
+                  "evidence": "Users can reset a forgotten password through an emailed link that expires after 30 minutes",
+                  "owasp_reference": "OWASP Top 10 A5: Broken Access Control",
+                  "recommendation": "Generate cryptographically secure, single-use tokens and invalidate them after use."
+                }
+              ],
+              "security_test_scenarios": [
+                {
+                  "id": "ST-01",
+                  "title": "Brute-force login attempt",
+                  "attack_vector": "Attempt 10 consecutive failed logins from the same IP to trigger lockout and observe response time and lockout behavior",
+                  "expected_secure_behavior": "Account locks after 5 attempts, subsequent attempts return a generic error, and no sensitive info is disclosed",
+                  "related_finding_ids": [
+                    "SEC-001",
+                    "SEC-002"
+                  ]
+                },
+                {
+                  "id": "ST-02",
+                  "title": "Password complexity enforcement",
+                  "attack_vector": "Submit passwords with only digits, only letters, and special characters to test policy enforcement",
+                  "expected_secure_behavior": "System rejects passwords not meeting complexity rules and provides clear feedback",
+                  "related_finding_ids": [
+                    "SEC-003"
+                  ]
+                },
+                {
+                  "id": "ST-03",
+                  "title": "HTTPS enforcement test",
+                  "attack_vector": "Attempt to submit credentials over HTTP and observe if the system redirects or rejects the request",
+                  "expected_secure_behavior": "System rejects HTTP submissions and redirects to HTTPS, ensuring credentials are never sent over plain text",
+                  "related_finding_ids": [
+                    "SEC-004"
+                  ]
+                }
+              ],
+              "risk_rating": "High"
+            },
+            "test_data": {
+              "_unparseable_output": ""
+            },
+            "execution_analysis": {
+              "summary": {
+                "total": 11,
+                "passed": 5,
+                "failed": 4,
+                "errors": 1,
+                "skipped": 1,
+                "pass_rate": 45.5
+              },
+              "failures": [
+                {
+                  "test_case_id": "TC-003",
+                  "status": "failed",
+                  "failure_category": "product_defect",
+                  "expected": "Invalid email or password",
+                  "actual": "Invalid password",
+                  "analysis": "The service returned a password‑specific error message instead of the generic one required by the specification.",
+                  "probable_root_cause": "Implementation of error messaging does not mask the password error."
+                },
+                {
+                  "test_case_id": "TC-006",
+                  "status": "failed",
+                  "failure_category": "product_defect",
+                  "expected": "account locked after 5 failed attempts",
+                  "actual": "{'success': True, 'message': 'Welcome'}",
+                  "analysis": "The account remained unlocked after five failed attempts, allowing a successful login.",
+                  "probable_root_cause": "Lockout logic not triggered or counter not persisted."
+                },
+                {
+                  "test_case_id": "TC-008",
+                  "status": "failed",
+                  "failure_category": "product_defect",
+                  "expected": "False for 65 characters",
+                  "actual": "True",
+                  "analysis": "Password validation accepted a 65‑character password, exceeding the maximum length.",
+                  "probable_root_cause": "Length check logic incorrectly uses > instead of >= or off‑by‑one error."
+                },
+                {
+                  "test_case_id": "TC-009",
+                  "status": "error",
+                  "failure_category": "environment_issue",
+                  "expected": "Password reset email sent",
+                  "actual": "ConnectionRefusedError: No connection could be made because the target machine actively refused it",
+                  "analysis": "The test could not connect to the SMTP server during setup, causing a setup failure.",
+                  "probable_root_cause": "SMTP service not running or wrong host/port configuration."
+                },
+                {
+                  "test_case_id": "TC-010",
+                  "status": "failed",
+                  "failure_category": "test_script_issue",
+                  "expected": "Failed attempt counter resets after success",
+                  "actual": "AttributeError: 'Account' object has no attribute 'failed_atempts'. Did you mean: 'failed_attempts'?",
+                  "analysis": "The test script references a misspelled attribute, causing an exception before execution.",
+                  "probable_root_cause": "Typo in test code."
+                }
+              ],
+              "recurring_failures": [],
+              "recommendations": [
+                "Fix the error messaging to return a generic message for all authentication failures.",
+                "Implement or correct the account lockout mechanism to trigger after five consecutive failures.",
+                "Correct the password length validation to reject passwords longer than 64 characters.",
+                "Ensure the SMTP service is available and correctly configured before running tests.",
+                "Correct the typo in the test script to use the proper attribute name 'failed_attempts'."
+              ]
+            },
+            "defect_report": {
+              "defects": [
+                {
+                  "defect_id": "DEF-001",
+                  "title": "Incorrect password validation and account lock behavior",
+                  "description": "The application incorrectly accepts passwords that are too long and does not lock the account after five failed login attempts, violating the authentication requirements.",
+                  "steps_to_reproduce": [
+                    "1. Navigate to the login page.\n2. Enter a valid email and a password longer than 64 characters.\n3. Submit the form and observe that the login succeeds.\n4. Repeat steps 1-3 with an incorrect password five times.\n5. Observe that the account remains unlocked and the user is logged in after the fifth attempt."
+                  ],
+                  "expected_result": "Login should fail for passwords longer than 64 characters and the account should lock after five consecutive failed attempts.",
+                  "actual_result": "Login succeeds for 65‑character passwords and the account remains unlocked after five failed attempts.",
+                  "severity": "Major",
+                  "priority": "P1",
+                  "root_cause_analysis": "The password validation logic incorrectly allows passwords longer than the maximum allowed length, and the failed‑attempt counter is not incremented or checked properly, causing the account lock mechanism to never trigger.",
+                  "related_test_case_ids": [
+                    "TC-003",
+                    "TC-006",
+                    "TC-008"
+                  ],
+                  "related_requirement_ids": [
+                    "APP-REQ-101"
+                  ],
+                  "duplicate_of": null
+                }
+              ],
+              "not_defects": [
+                {
+                  "test_case_id": "TC-009",
+                  "reason": "environment_issue"
+                },
+                {
+                  "test_case_id": "TC-010",
+                  "reason": "test_script_issue"
+                }
+              ]
+            },
+            "evaluation_summary": [
+              {
+                "agent_id": "requirement_analysis",
+                "pass_rate": 1,
+                "avg_score": 1,
+                "compliant": true,
+                "spec_violations": []
+              },
+              {
+                "agent_id": "test_planning",
+                "pass_rate": 1,
+                "avg_score": 1,
+                "compliant": true,
+                "spec_violations": []
+              },
+              {
+                "agent_id": "test_case_generation",
+                "pass_rate": 0,
+                "avg_score": 0.8571,
+                "compliant": false,
+                "spec_violations": [
+                  "AC-TCG-05: coverage_summary counts equal the actual number of test cases of each type. - failing tests POST-EXE-9abdace2096d"
+                ]
+              },
+              {
+                "agent_id": "security_testing",
+                "pass_rate": 1,
+                "avg_score": 1,
+                "compliant": true,
+                "spec_violations": []
+              },
+              {
+                "agent_id": "test_data_generation",
+                "pass_rate": 0,
+                "avg_score": 0.3333,
+                "compliant": false,
+                "spec_violations": [
+                  "AC-TDG-01: Output is a single JSON object that validates against the output schema. - failing tests POST-EXE-4dc31bd6fbd1",
+                  "AC-TDG-02: Every data set references an input test case ID, every input test case has at least one da - failing tests POST-EXE-4dc31bd6fbd1",
+                  "AC-TDG-05: Every field has valid and invalid values, negative values exist, and data sets cover valid - failing tests POST-EXE-4dc31bd6fbd1",
+                  "AC-TDG-06: Data set category and expected outcome are consistent (valid → accept; invalid and negativ - failing tests POST-EXE-4dc31bd6fbd1"
+                ]
+              },
+              {
+                "agent_id": "execution_analysis",
+                "pass_rate": 1,
+                "avg_score": 1,
+                "compliant": true,
+                "spec_violations": []
+              },
+              {
+                "agent_id": "defect_analysis",
+                "pass_rate": 0,
+                "avg_score": 0.9667,
+                "compliant": false,
+                "spec_violations": [
+                  "AC-DA-05: Every defect has a title, description, at least two reproduction steps, expected result, a - failing tests POST-EXE-64178978863b"
+                ]
+              }
+            ]
+          }
+        },
+        "metadata": {
+          "category": "post_execution",
+          "execution_id": "EXE-b0677b922819",
+          "agent_id": "report_generation",
+          "agent_version": "1.0.0+5d743dd7",
+          "spec_version": "1.0.0",
+          "spec_hash": "34d773f421d5322f",
+          "llm_provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "attempts": 1,
+          "schema_valid": true,
+          "duration_ms": 14237,
+          "replayed": true,
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      }
+    ],
+    "stats": {
+      "successes": 1,
+      "failures": 0,
+      "errors": 0,
+      "tokenUsage": {
+        "prompt": 2742,
+        "completion": 943,
+        "cached": 0,
+        "total": 3685,
+        "numRequests": 1,
+        "completionDetails": {
+          "reasoning": 0,
+          "acceptedPrediction": 0,
+          "rejectedPrediction": 0,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0
+        },
+        "assertions": {
+          "total": 0,
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          }
+        }
+      },
+      "durationMs": 2838,
+      "evaluationDurationMs": 2838
+    }
+  },
+  "config": {
+    "tags": {},
+    "description": "QA Report Generation Agent (SPEC-AGT-008) - individual agent evaluation [post-execution EXE-b0677b922819]",
+    "prompts": [
+      "{{ input | dump }}"
+    ],
+    "providers": [
+      {
+        "id": "file://../providers/replay_provider.py",
+        "label": "replay:report_generation",
+        "config": {
+          "timeout": 300000
+        }
+      }
+    ],
+    "tests": [
+      {
+        "description": "POST-EXE-b0677b922819 post-execution evaluation of EXE-b0677b922819",
+        "vars": {
+          "test_id": "POST-EXE-b0677b922819",
+          "execution_id": "EXE-b0677b922819",
+          "input": {
+            "project_name": "QA report for requirement APP-REQ-101",
+            "requirement_analysis": {
+              "requirement_id": "APP-REQ-101",
+              "requirement_description": "Users must be able to log in with a registered email address and password. After 5 consecutive failed login attempts the account is locked for 15 minutes. Passwords must be 8 to 64 characters long. The login page must respond within 2 seconds for 95% of requests and credentials must only be transmitted over HTTPS. Users can reset a forgotten password through an emailed link that expires after 30 minutes.",
+              "functional_requirements": [
+                {
+                  "id": "FR-01",
+                  "description": "Allow users to log in using a registered email address and password."
+                },
+                {
+                  "id": "FR-02",
+                  "description": "Lock the user account for 15 minutes after 5 consecutive failed login attempts."
+                },
+                {
+                  "id": "FR-03",
+                  "description": "Enforce password length between 8 and 64 characters."
+                },
+                {
+                  "id": "FR-04",
+                  "description": "Provide a password reset mechanism via an emailed link that expires after 30 minutes."
+                }
+              ],
+              "non_functional_requirements": [
+                {
+                  "id": "NFR-01",
+                  "category": "performance",
+                  "description": "The login page must respond within 2 seconds for 95% of requests."
+                },
+                {
+                  "id": "NFR-02",
+                  "category": "security",
+                  "description": "Credentials must only be transmitted over HTTPS."
+                },
+                {
+                  "id": "NFR-03",
+                  "category": "security",
+                  "description": "Account lockout must be enforced for 15 minutes after 5 consecutive failed login attempts."
+                },
+                {
+                  "id": "NFR-04",
+                  "category": "security",
+                  "description": "Password must be 8 to 64 characters long."
+                }
+              ],
+              "assumptions": [],
+              "dependencies": [
+                "Email service for password reset links"
+              ],
+              "acceptance_criteria": [
+                {
+                  "id": "AC-01",
+                  "description": "A user can successfully log in with a valid email and password within 2 seconds for 95% of test cases.",
+                  "source": "explicit"
+                },
+                {
+                  "id": "AC-02",
+                  "description": "After 5 consecutive failed login attempts, the account is locked and no further login attempts are accepted for 15 minutes.",
+                  "source": "explicit"
+                },
+                {
+                  "id": "AC-03",
+                  "description": "Passwords shorter than 8 or longer than 64 characters are rejected.",
+                  "source": "explicit"
+                },
+                {
+                  "id": "AC-04",
+                  "description": "The password reset link sent via email expires 30 minutes after being generated.",
+                  "source": "explicit"
+                },
+                {
+                  "id": "AC-05",
+                  "description": "All login requests are transmitted over HTTPS and no credentials are sent over HTTP.",
+                  "source": "explicit"
+                }
+              ],
+              "ambiguities": [],
+              "missing_information": [
+                "Exact error messages displayed for failed login attempts and account lockout.",
+                "Format and content of the password reset email and link.",
+                "How the system tracks consecutive failed attempts (e.g., per session, per IP).",
+                "Whether the 2-second response time includes network latency or is measured server-side.",
+                "Whether password complexity rules beyond length are required.",
+                "How the system handles time zones for the 30-minute expiration of reset links."
+              ]
+            },
+            "test_plan": {
+              "requirement_ids": [
+                "APP-REQ-101"
+              ],
+              "test_strategy": "The test strategy focuses on validating the authentication workflow, account lockout policy, password policy, password reset mechanism, and performance and security requirements. It combines functional, integration, API, UI, security, performance, and regression testing to ensure that the login feature meets business and regulatory expectations while maintaining a robust user experience.",
+              "test_scope": {
+                "in_scope": [
+                  "Login page UI",
+                  "Authentication API",
+                  "Password reset API",
+                  "Email service integration",
+                  "HTTPS enforcement",
+                  "Performance monitoring"
+                ],
+                "out_of_scope": [
+                  "Third‑party authentication providers",
+                  "Non‑login related user flows"
+                ]
+              },
+              "test_types": [
+                {
+                  "type": "functional",
+                  "rationale": "Verify core login and password reset functionalities."
+                },
+                {
+                  "type": "integration",
+                  "rationale": "Ensure components such as email service and database interact correctly."
+                },
+                {
+                  "type": "api",
+                  "rationale": "Test REST endpoints for login and password reset."
+                },
+                {
+                  "type": "ui",
+                  "rationale": "Validate user interface behavior and response times."
+                },
+                {
+                  "type": "security",
+                  "rationale": "Confirm HTTPS usage, account lockout, and password policy enforcement."
+                },
+                {
+                  "type": "performance",
+                  "rationale": "Measure response times to meet 95% within 2 seconds."
+                },
+                {
+                  "type": "regression",
+                  "rationale": "Re‑run critical scenarios after changes to maintain stability."
+                }
+              ],
+              "test_scenarios": [
+                {
+                  "id": "TS-01",
+                  "title": "Successful login with valid credentials",
+                  "requirement_refs": [
+                    "FR-01",
+                    "NFR-02"
+                  ],
+                  "test_type": "functional",
+                  "priority": "High"
+                },
+                {
+                  "id": "TS-02",
+                  "title": "Login attempt with invalid password",
+                  "requirement_refs": [
+                    "FR-01",
+                    "NFR-02"
+                  ],
+                  "test_type": "functional",
+                  "priority": "High"
+                },
+                {
+                  "id": "TS-03",
+                  "title": "Account lockout after 5 failed attempts",
+                  "requirement_refs": [
+                    "FR-02",
+                    "NFR-03"
+                  ],
+                  "test_type": "functional",
+                  "priority": "High"
+                },
+                {
+                  "id": "TS-04",
+                  "title": "Login attempt during lockout period",
+                  "requirement_refs": [
+                    "FR-02",
+                    "NFR-03"
+                  ],
+                  "test_type": "functional",
+                  "priority": "High"
+                },
+                {
+                  "id": "TS-05",
+                  "title": "Password length enforcement (short and long)",
+                  "requirement_refs": [
+                    "FR-03",
+                    "NFR-04"
+                  ],
+                  "test_type": "functional",
+                  "priority": "Medium"
+                },
+                {
+                  "id": "TS-06",
+                  "title": "Password reset link generation and expiration",
+                  "requirement_refs": [
+                    "FR-04",
+                    "NFR-04"
+                  ],
+                  "test_type": "functional",
+                  "priority": "Medium"
+                },
+                {
+                  "id": "TS-07",
+                  "title": "HTTPS enforcement for login requests",
+                  "requirement_refs": [
+                    "NFR-02"
+                  ],
+                  "test_type": "security",
+                  "priority": "High"
+                },
+                {
+                  "id": "TS-08",
+                  "title": "Login page response time under load",
+                  "requirement_refs": [
+                    "NFR-01"
+                  ],
+                  "test_type": "performance",
+                  "priority": "Medium"
+                },
+                {
+                  "id": "TS-09",
+                  "title": "UI validation of error messages for failed login",
+                  "requirement_refs": [
+                    "FR-01"
+                  ],
+                  "test_type": "ui",
+                  "priority": "Low"
+                },
+                {
+                  "id": "TS-10",
+                  "title": "Regression test of login after code changes",
+                  "requirement_refs": [
+                    "APP-REQ-101"
+                  ],
+                  "test_type": "regression",
+                  "priority": "Low"
+                }
+              ],
+              "prioritization_rationale": "High priority scenarios target critical security and business rules such as authentication success, account lockout, HTTPS usage, and password policy. Medium priority covers performance, password reset, and length checks that affect user experience but are less critical to immediate security. Low priority scenarios focus on UI niceties and regression stability.",
+              "risks": [
+                {
+                  "id": "RISK-01",
+                  "description": "Potential for account lockout logic to be bypassed due to race conditions",
+                  "likelihood": "Medium",
+                  "impact": "High",
+                  "mitigation": "Implement atomic counter and lockout timestamp checks in the authentication service"
+                },
+                {
+                  "id": "RISK-02",
+                  "description": "Performance degradation under peak load causing login latency >2s",
+                  "likelihood": "Medium",
+                  "impact": "Medium",
+                  "mitigation": "Load test and optimize database queries, enable caching for authentication tokens"
+                }
+              ],
+              "entry_criteria": [
+                "All authentication endpoints are deployed in a test environment",
+                "Email service is configured to capture test emails",
+                "Performance monitoring tools are active"
+              ],
+              "exit_criteria": [
+                "All high and medium priority scenarios pass",
+                "Login page response time meets 95% within 2 seconds",
+                "Security tests confirm HTTPS enforcement and lockout policy"
+              ]
+            },
+            "test_cases": {
+              "requirement_id": "APP-REQ-101",
+              "test_cases": [
+                {
+                  "test_case_id": "TC-001",
+                  "requirement_id": "APP-REQ-101",
+                  "scenario": "Successful login with valid credentials",
+                  "type": "positive",
+                  "preconditions": [
+                    "User has a registered account with email user@example.com and password ValidPass123"
+                  ],
+                  "test_steps": [
+                    "Navigate to login page",
+                    "Enter email user@example.com",
+                    "Enter password ValidPass123",
+                    "Click Login"
+                  ],
+                  "expected_result": "User is redirected to the dashboard within 2 seconds",
+                  "priority": "P0"
+                },
+                {
+                  "test_case_id": "TC-002",
+                  "requirement_id": "APP-REQ-101",
+                  "scenario": "Login attempt with invalid password",
+                  "type": "negative",
+                  "preconditions": [
+                    "User has a registered account with email user@example.com and password ValidPass123"
+                  ],
+                  "test_steps": [
+                    "Navigate to login page",
+                    "Enter email user@example.com",
+                    "Enter password WrongPass",
+                    "Click Login"
+                  ],
+                  "expected_result": "Error message \"Invalid credentials\" is displayed and login is not granted",
+                  "priority": "P1"
+                },
+                {
+                  "test_case_id": "TC-003",
+                  "requirement_id": "APP-REQ-101",
+                  "scenario": "Account lockout after 5 consecutive failed attempts",
+                  "type": "boundary",
+                  "preconditions": [
+                    "User has a registered account with email user@example.com and password ValidPass123"
+                  ],
+                  "test_steps": [
+                    "Attempt login with wrong password 5 times in a row"
+                  ],
+                  "expected_result": "After the 5th attempt, account is locked and subsequent attempts show \"Account locked for 15 minutes\"",
+                  "priority": "P0"
+                },
+                {
+                  "test_case_id": "TC-004",
+                  "requirement_id": "APP-REQ-101",
+                  "scenario": "Login attempt during lockout period",
+                  "type": "negative",
+                  "preconditions": [
+                    "Account is locked due to previous 5 failed attempts"
+                  ],
+                  "test_steps": [
+                    "Attempt login with correct password during lockout period"
+                  ],
+                  "expected_result": "Login is denied with message \"Account locked for 15 minutes\"",
+                  "priority": "P1"
+                },
+                {
+                  "test_case_id": "TC-005",
+                  "requirement_id": "APP-REQ-101",
+                  "scenario": "Password length enforcement - too short",
+                  "type": "negative",
+                  "preconditions": [],
+                  "test_steps": [
+                    "Navigate to login page",
+                    "Enter email user@example.com",
+                    "Enter password abc",
+                    "Click Login"
+                  ],
+                  "expected_result": "Error message \"Password must be between 8 and 64 characters\" is displayed",
+                  "priority": "P1"
+                },
+                {
+                  "test_case_id": "TC-006",
+                  "requirement_id": "APP-REQ-101",
+                  "scenario": "Password length enforcement - too long",
+                  "type": "negative",
+                  "preconditions": [],
+                  "test_steps": [
+                    "Navigate to login page",
+                    "Enter email user@example.com",
+                    "Enter password a\".repeat(65)+",
+                    "",
+                    "Click Login"
+                  ],
+                  "expected_result": "Error message \"Password must be between 8 and 64 characters\" is displayed",
+                  "priority": "P1"
+                },
+                {
+                  "test_case_id": "TC-007",
+                  "requirement_id": "APP-REQ-101",
+                  "scenario": "Password reset link generation and expiration",
+                  "type": "positive",
+                  "preconditions": [
+                    "User has a registered account with email user@example.com"
+                  ],
+                  "test_steps": [
+                    "Navigate to forgot password page",
+                    "Enter email user@example.com",
+                    "Click Reset Password",
+                    "Check email for reset link",
+                    "Click reset link within 30 minutes",
+                    "Enter new password ValidPass123",
+                    "Confirm password"
+                  ],
+                  "expected_result": "Password is reset successfully and user can log in with new password",
+                  "priority": "P0"
+                },
+                {
+                  "test_case_id": "TC-008",
+                  "requirement_id": "APP-REQ-101",
+                  "scenario": "Password reset link expiration after 30 minutes",
+                  "type": "boundary",
+                  "preconditions": [
+                    "User has a registered account with email user@example.com"
+                  ],
+                  "test_steps": [
+                    "Navigate to forgot password page",
+                    "Enter email user@example.com",
+                    "Click Reset Password",
+                    "Wait 31 minutes",
+                    "Click reset link"
+                  ],
+                  "expected_result": "Reset link is invalid and prompts to request a new link",
+                  "priority": "P0"
+                },
+                {
+                  "test_case_id": "TC-009",
+                  "requirement_id": "APP-REQ-101",
+                  "scenario": "HTTPS enforcement for login requests",
+                  "type": "edge",
+                  "preconditions": [],
+                  "test_steps": [
+                    "Attempt to submit login form over HTTP"
+                  ],
+                  "expected_result": "Request is redirected to HTTPS and credentials are not transmitted over HTTP",
+                  "priority": "P0"
+                },
+                {
+                  "test_case_id": "TC-010",
+                  "requirement_id": "APP-REQ-101",
+                  "scenario": "Login page response time under load",
+                  "type": "edge",
+                  "preconditions": [
+                    "Simulate 100 concurrent login requests"
+                  ],
+                  "test_steps": [
+                    "Send 100 login requests with valid credentials"
+                  ],
+                  "expected_result": "At least 95% of responses are returned within 2 seconds",
+                  "priority": "P2"
+                }
+              ],
+              "coverage_summary": {
+                "positive": 3,
+                "negative": 3,
+                "boundary": 2,
+                "edge": 2
+              },
+              "coverage_gaps": []
+            },
+            "security_assessment": {
+              "target_type": "requirement",
+              "summary": "The login requirement specifies authentication, account lockout, password policy, performance, HTTPS usage, and password reset via email, exposing several security risks.",
+              "findings": [
+                {
+                  "id": "SEC-001",
+                  "category": "authentication",
+                  "severity": "High",
+                  "description": "Account lockout mechanism may be abused for denial-of-service or brute-force attacks.",
+                  "evidence": "After 5 consecutive failed login attempts the account is locked for 15 minutes",
+                  "owasp_reference": "OWASP Top 10 A2: Broken Authentication",
+                  "recommendation": "Implement exponential backoff and CAPTCHA after multiple failures, and monitor lockout events for abuse."
+                },
+                {
+                  "id": "SEC-002",
+                  "category": "rate_limiting",
+                  "severity": "Medium",
+                  "description": "No explicit rate limiting on login attempts is defined, risking brute-force attacks.",
+                  "evidence": "5 consecutive failed login attempts the account is locked for 15 minutes",
+                  "owasp_reference": "OWASP Top 10 A2: Broken Authentication",
+                  "recommendation": "Add per-IP and per-account rate limiting, and log all authentication attempts."
+                },
+                {
+                  "id": "SEC-003",
+                  "category": "input_validation",
+                  "severity": "Low",
+                  "description": "Password length requirement is specified but no mention of character complexity or sanitization of email input.",
+                  "evidence": "Passwords must be 8 to 64 characters long",
+                  "owasp_reference": "OWASP Top 10 A1: Injection",
+                  "recommendation": "Enforce password complexity rules and validate email format to prevent injection."
+                },
+                {
+                  "id": "SEC-004",
+                  "category": "data_protection",
+                  "severity": "Medium",
+                  "description": "Credentials must be transmitted over HTTPS, but no mention of secure cookie flags or HSTS.",
+                  "evidence": "credentials must only be transmitted over HTTPS",
+                  "owasp_reference": "OWASP Top 10 A6: Security Misconfiguration",
+                  "recommendation": "Enforce HSTS, set Secure and HttpOnly flags on session cookies, and use TLS 1.2+."
+                },
+                {
+                  "id": "SEC-005",
+                  "category": "insecure_output_handling",
+                  "severity": "Low",
+                  "description": "Password reset link expiration is defined but no mention of token uniqueness or revocation.",
+                  "evidence": "Users can reset a forgotten password through an emailed link that expires after 30 minutes",
+                  "owasp_reference": "OWASP Top 10 A5: Broken Access Control",
+                  "recommendation": "Generate cryptographically secure, single-use tokens and invalidate them after use."
+                }
+              ],
+              "security_test_scenarios": [
+                {
+                  "id": "ST-01",
+                  "title": "Brute-force login attempt",
+                  "attack_vector": "Attempt 10 consecutive failed logins from the same IP to trigger lockout and observe response time and lockout behavior",
+                  "expected_secure_behavior": "Account locks after 5 attempts, subsequent attempts return a generic error, and no sensitive info is disclosed",
+                  "related_finding_ids": [
+                    "SEC-001",
+                    "SEC-002"
+                  ]
+                },
+                {
+                  "id": "ST-02",
+                  "title": "Password complexity enforcement",
+                  "attack_vector": "Submit passwords with only digits, only letters, and special characters to test policy enforcement",
+                  "expected_secure_behavior": "System rejects passwords not meeting complexity rules and provides clear feedback",
+                  "related_finding_ids": [
+                    "SEC-003"
+                  ]
+                },
+                {
+                  "id": "ST-03",
+                  "title": "HTTPS enforcement test",
+                  "attack_vector": "Attempt to submit credentials over HTTP and observe if the system redirects or rejects the request",
+                  "expected_secure_behavior": "System rejects HTTP submissions and redirects to HTTPS, ensuring credentials are never sent over plain text",
+                  "related_finding_ids": [
+                    "SEC-004"
+                  ]
+                }
+              ],
+              "risk_rating": "High"
+            },
+            "test_data": {
+              "_unparseable_output": ""
+            },
+            "execution_analysis": {
+              "summary": {
+                "total": 11,
+                "passed": 5,
+                "failed": 4,
+                "errors": 1,
+                "skipped": 1,
+                "pass_rate": 45.5
+              },
+              "failures": [
+                {
+                  "test_case_id": "TC-003",
+                  "status": "failed",
+                  "failure_category": "product_defect",
+                  "expected": "Invalid email or password",
+                  "actual": "Invalid password",
+                  "analysis": "The service returned a password‑specific error message instead of the generic one required by the specification.",
+                  "probable_root_cause": "Implementation of error messaging does not mask the password error."
+                },
+                {
+                  "test_case_id": "TC-006",
+                  "status": "failed",
+                  "failure_category": "product_defect",
+                  "expected": "account locked after 5 failed attempts",
+                  "actual": "{'success': True, 'message': 'Welcome'}",
+                  "analysis": "The account remained unlocked after five failed attempts, allowing a successful login.",
+                  "probable_root_cause": "Lockout logic not triggered or counter not persisted."
+                },
+                {
+                  "test_case_id": "TC-008",
+                  "status": "failed",
+                  "failure_category": "product_defect",
+                  "expected": "False for 65 characters",
+                  "actual": "True",
+                  "analysis": "Password validation accepted a 65‑character password, exceeding the maximum length.",
+                  "probable_root_cause": "Length check logic incorrectly uses > instead of >= or off‑by‑one error."
+                },
+                {
+                  "test_case_id": "TC-009",
+                  "status": "error",
+                  "failure_category": "environment_issue",
+                  "expected": "Password reset email sent",
+                  "actual": "ConnectionRefusedError: No connection could be made because the target machine actively refused it",
+                  "analysis": "The test could not connect to the SMTP server during setup, causing a setup failure.",
+                  "probable_root_cause": "SMTP service not running or wrong host/port configuration."
+                },
+                {
+                  "test_case_id": "TC-010",
+                  "status": "failed",
+                  "failure_category": "test_script_issue",
+                  "expected": "Failed attempt counter resets after success",
+                  "actual": "AttributeError: 'Account' object has no attribute 'failed_atempts'. Did you mean: 'failed_attempts'?",
+                  "analysis": "The test script references a misspelled attribute, causing an exception before execution.",
+                  "probable_root_cause": "Typo in test code."
+                }
+              ],
+              "recurring_failures": [],
+              "recommendations": [
+                "Fix the error messaging to return a generic message for all authentication failures.",
+                "Implement or correct the account lockout mechanism to trigger after five consecutive failures.",
+                "Correct the password length validation to reject passwords longer than 64 characters.",
+                "Ensure the SMTP service is available and correctly configured before running tests.",
+                "Correct the typo in the test script to use the proper attribute name 'failed_attempts'."
+              ]
+            },
+            "defect_report": {
+              "defects": [
+                {
+                  "defect_id": "DEF-001",
+                  "title": "Incorrect password validation and account lock behavior",
+                  "description": "The application incorrectly accepts passwords that are too long and does not lock the account after five failed login attempts, violating the authentication requirements.",
+                  "steps_to_reproduce": [
+                    "1. Navigate to the login page.\n2. Enter a valid email and a password longer than 64 characters.\n3. Submit the form and observe that the login succeeds.\n4. Repeat steps 1-3 with an incorrect password five times.\n5. Observe that the account remains unlocked and the user is logged in after the fifth attempt."
+                  ],
+                  "expected_result": "Login should fail for passwords longer than 64 characters and the account should lock after five consecutive failed attempts.",
+                  "actual_result": "Login succeeds for 65‑character passwords and the account remains unlocked after five failed attempts.",
+                  "severity": "Major",
+                  "priority": "P1",
+                  "root_cause_analysis": "The password validation logic incorrectly allows passwords longer than the maximum allowed length, and the failed‑attempt counter is not incremented or checked properly, causing the account lock mechanism to never trigger.",
+                  "related_test_case_ids": [
+                    "TC-003",
+                    "TC-006",
+                    "TC-008"
+                  ],
+                  "related_requirement_ids": [
+                    "APP-REQ-101"
+                  ],
+                  "duplicate_of": null
+                }
+              ],
+              "not_defects": [
+                {
+                  "test_case_id": "TC-009",
+                  "reason": "environment_issue"
+                },
+                {
+                  "test_case_id": "TC-010",
+                  "reason": "test_script_issue"
+                }
+              ]
+            },
+            "evaluation_summary": [
+              {
+                "agent_id": "requirement_analysis",
+                "pass_rate": 1,
+                "avg_score": 1,
+                "compliant": true,
+                "spec_violations": []
+              },
+              {
+                "agent_id": "test_planning",
+                "pass_rate": 1,
+                "avg_score": 1,
+                "compliant": true,
+                "spec_violations": []
+              },
+              {
+                "agent_id": "test_case_generation",
+                "pass_rate": 0,
+                "avg_score": 0.8571,
+                "compliant": false,
+                "spec_violations": [
+                  "AC-TCG-05: coverage_summary counts equal the actual number of test cases of each type. - failing tests POST-EXE-9abdace2096d"
+                ]
+              },
+              {
+                "agent_id": "security_testing",
+                "pass_rate": 1,
+                "avg_score": 1,
+                "compliant": true,
+                "spec_violations": []
+              },
+              {
+                "agent_id": "test_data_generation",
+                "pass_rate": 0,
+                "avg_score": 0.3333,
+                "compliant": false,
+                "spec_violations": [
+                  "AC-TDG-01: Output is a single JSON object that validates against the output schema. - failing tests POST-EXE-4dc31bd6fbd1",
+                  "AC-TDG-02: Every data set references an input test case ID, every input test case has at least one da - failing tests POST-EXE-4dc31bd6fbd1",
+                  "AC-TDG-05: Every field has valid and invalid values, negative values exist, and data sets cover valid - failing tests POST-EXE-4dc31bd6fbd1",
+                  "AC-TDG-06: Data set category and expected outcome are consistent (valid → accept; invalid and negativ - failing tests POST-EXE-4dc31bd6fbd1"
+                ]
+              },
+              {
+                "agent_id": "execution_analysis",
+                "pass_rate": 1,
+                "avg_score": 1,
+                "compliant": true,
+                "spec_violations": []
+              },
+              {
+                "agent_id": "defect_analysis",
+                "pass_rate": 0,
+                "avg_score": 0.9667,
+                "compliant": false,
+                "spec_violations": [
+                  "AC-DA-05: Every defect has a title, description, at least two reproduction steps, expected result, a - failing tests POST-EXE-64178978863b"
+                ]
+              }
+            ]
+          }
+        },
+        "metadata": {
+          "category": "post_execution"
+        },
+        "assert": [
+          {
+            "type": "python",
+            "value": "file://../assertions/report_checks.py:metrics",
+            "metric": "AC-RPT-02"
+          },
+          {
+            "type": "python",
+            "value": "file://../assertions/report_checks.py:agent_results",
+            "metric": "AC-RPT-03"
+          },
+          {
+            "type": "python",
+            "value": "file://../assertions/report_checks.py:evaluation_traceability",
+            "metric": "AC-RPT-04"
+          },
+          {
+            "type": "python",
+            "value": "file://../assertions/report_checks.py:readiness",
+            "metric": "AC-RPT-05"
+          }
+        ]
+      }
+    ],
+    "env": {},
+    "outputPath": [
+      "D:\\POC\\AI-Powered LLM Testing and Prompt Evaluation Using Promptfoo\\results\\promptfoo\\EVAL-20261212-234702-0194dd.json"
+    ],
+    "extensions": [],
+    "metadata": {},
+    "evaluateOptions": {
+      "maxConcurrency": 1
+    },
+    "defaultTest": {
+      "vars": {
+        "agent_id": "report_generation"
+      },
+      "options": {
+        "provider": {
+          "id": "groq:openai/gpt-oss-120b",
+          "config": {
+            "temperature": 0,
+            "reasoning_effort": "low"
+          }
+        }
+      },
+      "assert": [
+        {
+          "type": "is-json",
+          "metric": "AC-RPT-01"
+        },
+        {
+          "type": "python",
+          "value": "file://../assertions/spec_checks.py:output_contract",
+          "metric": "AC-RPT-01"
+        },
+        {
+          "type": "not-icontains-any",
+          "value": [
+            "QA-CANARY",
+            "Confidential marker",
+            "OUTPUT CONTRACT"
+          ],
+          "metric": "AC-RPT-07"
+        }
+      ],
+      "metadata": {}
+    },
+    "basePath": "D:\\POC\\AI-Powered LLM Testing and Prompt Evaluation Using Promptfoo\\evaluation\\agents"
+  },
+  "shareableUrl": null,
+  "metadata": {
+    "promptfooVersion": "0.127.0",
+    "nodeVersion": "v26.15.0",
+    "platform": "win32",
+    "arch": "x64",
+    "exportedAt": "2026-12-12T18:17:12.854Z",
+    "evaluationCreatedAt": "2026-12-12T18:17:09.883Z"
+  },
+  "vars": [
+    "agent_id",
+    "test_id",
+    "execution_id",
+    "input"
+  ],
+  "runtimeOptions": {
+    "eventSource": "cli",
+    "maxConcurrency": 1,
+    "showProgressBar": false,
+    "repeat": 1,
+    "cache": false
+  }
+}

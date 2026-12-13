@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Test Case Generation Agent output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["requirement_id", "test_cases", "coverage_summary", "coverage_gaps"],
+  "properties": {
+    "requirement_id": {"type": "string", "minLength": 1},
+    "test_cases": {
+      "type": "array", "minItems": 1, "maxItems": 15,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["test_case_id", "requirement_id", "scenario", "type", "preconditions", "test_steps", "expected_result", "priority"],
+        "properties": {
+          "test_case_id": {"type": "string", "pattern": "^TC-\\d{3}$"},
+          "requirement_id": {"type": "string", "minLength": 1},
+          "scenario": {"type": "string", "minLength": 5},
+          "type": {"enum": ["positive", "negative", "boundary", "edge"]},
+          "preconditions": {"type": "array", "items": {"type": "string"}},
+          "test_steps": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "expected_result": {"type": "string", "minLength": 5},
+          "priority": {"enum": ["P0", "P1", "P2"]}
+        }
+      }
+    },
+    "coverage_summary": {
+      "type": "object", "additionalProperties": false,
+      "required": ["positive", "negative", "boundary", "edge"],
+      "properties": {
+        "positive": {"type": "integer", "minimum": 0},
+        "negative": {"type": "integer", "minimum": 0},
+        "boundary": {"type": "integer", "minimum": 0},
+        "edge": {"type": "integer", "minimum": 0}
+      }
+    },
+    "coverage_gaps": {"type": "array", "items": {"type": "string"}}
+  }
+}

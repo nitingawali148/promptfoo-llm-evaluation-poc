@@ -1,0 +1,96 @@
+[
+  {
+    "test_case_id": "TC-001",
+    "title": "Valid login succeeds",
+    "status": "passed",
+    "duration_ms": 1.0,
+    "requirement_id": "APP-REQ-101"
+  },
+  {
+    "test_case_id": "TC-002",
+    "title": "Wrong password rejected",
+    "status": "passed",
+    "duration_ms": 0.0,
+    "requirement_id": "APP-REQ-101"
+  },
+  {
+    "test_case_id": "TC-003",
+    "title": "Wrong password shows generic message",
+    "status": "failed",
+    "duration_ms": 1.0,
+    "requirement_id": "APP-REQ-101",
+    "error_message": "AssertionError: expected 'Invalid email or password' but got 'Invalid password'\nassert 'Invalid password' == 'Invalid email or password'\n  \n  - Invalid email or password\n  ?        ---------\n  + Invalid password",
+    "logs": "service = LoginService(accounts={'alice@example.com': Account(email='alice@example.com', password='CorrectHorse9', failed_attemp...d_until=0.0)}, clock=<function service.<locals>.<lambda> at 0x0000024147483600>, smtp_host='localhost', smtp_port=2525)\n\n    def test_tc003_wrong_password_shows_generic_message(service):\n        \"\"\"The error must not reveal whether the email or the password was wrong.\"\"\"\n        result = service.login(EMAIL, \"WrongPassword1\")\n>       assert result[\"message\"] == GENERIC_ERROR, f\"expected '{GENERIC_ERROR}' but got '{result['message']}'\"\nE       AssertionError: expected 'Invalid email or password' but got 'Invalid password'\nE       assert 'Invalid password' == 'Invalid email or password'\nE         \nE         - Invalid email or password\nE         ?        ---------\nE         + Invalid password\n\nsample_sut\\tests\\test_login_service.py:51: AssertionError",
+    "expected": "Invalid email or password",
+    "actual": "Invalid password"
+  },
+  {
+    "test_case_id": "TC-004",
+    "title": "Unknown email rejected",
+    "status": "passed",
+    "duration_ms": 1.0,
+    "requirement_id": "APP-REQ-101"
+  },
+  {
+    "test_case_id": "TC-005",
+    "title": "Empty email rejected",
+    "status": "passed",
+    "duration_ms": 1.0,
+    "requirement_id": "APP-REQ-101"
+  },
+  {
+    "test_case_id": "TC-006",
+    "title": "Account locked after 5 failed attempts",
+    "status": "failed",
+    "duration_ms": 1.0,
+    "requirement_id": "APP-REQ-101",
+    "error_message": "AssertionError: expected account locked after 5 failed attempts but got {'success': True, 'message': 'Welcome'}\nassert (True is False)",
+    "logs": "service = LoginService(accounts={'alice@example.com': Account(email='alice@example.com', password='CorrectHorse9', failed_attemp...d_until=0.0)}, clock=<function service.<locals>.<lambda> at 0x00000241474828E0>, smtp_host='localhost', smtp_port=2525)\n\n    def test_tc006_account_locked_after_5_failed_attempts(service):\n        \"\"\"After 5 consecutive failures the correct password must be refused (account locked).\"\"\"\n        for _ in range(5):\n            service.login(EMAIL, \"WrongPassword1\")\n        result = service.login(EMAIL, PASSWORD)\n>       assert result[\"success\"] is False and \"locked\" in result[\"message\"].lower(), (\n            f\"expected account locked after 5 failed attempts but got {result}\"\n        )\nE       AssertionError: expected account locked after 5 failed attempts but got {'success': True, 'message': 'Welcome'}\nE       assert (True is False)\n\nsample_sut\\tests\\test_login_service.py:71: AssertionError",
+    "expected": "account locked after 5 failed attempts",
+    "actual": "{'success': True, 'message': 'Welcome'}"
+  },
+  {
+    "test_case_id": "TC-007",
+    "title": "Password 7 characters rejected",
+    "status": "passed",
+    "duration_ms": 1.0,
+    "requirement_id": "APP-REQ-101"
+  },
+  {
+    "test_case_id": "TC-008",
+    "title": "Password 65 characters rejected",
+    "status": "failed",
+    "duration_ms": 1.0,
+    "requirement_id": "APP-REQ-101",
+    "error_message": "AssertionError: expected False for 65 characters but got True\nassert True is False",
+    "logs": "def test_tc008_password_65_characters_rejected():\n        \"\"\"Password length 65 (above maximum) is rejected.\"\"\"\n        valid = LoginService.valid_password(\"a\" * 65)\n>       assert valid is False, f\"expected False for 65 characters but got {valid}\"\nE       AssertionError: expected False for 65 characters but got True\nE       assert True is False\n\nsample_sut\\tests\\test_login_service.py:84: AssertionError",
+    "expected": "False for 65 characters",
+    "actual": "True"
+  },
+  {
+    "test_case_id": "TC-009",
+    "title": "Password reset email sent",
+    "status": "error",
+    "duration_ms": 4083.0,
+    "requirement_id": "APP-REQ-101",
+    "error_message": "failed on setup with \"ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it\"",
+    "logs": "d, the\n        global default timeout setting returned by :func:`getdefaulttimeout`\n        is used.  If *source_address* is set it must be a tuple of (host, port)\n        for the socket to bind as a source address before making the connection.\n        A host of '' or port 0 tells the OS to use the default. When a connection\n        cannot be created, raises the last error if *all_errors* is False,\n        and an ExceptionGroup of all errors if *all_errors* is True.\n        \"\"\"\n    \n        host, port = address\n        exceptions = []\n        for res in getaddrinfo(host, port, 0, SOCK_STREAM):\n            af, socktype, proto, canonname, sa = res\n            sock = None\n            try:\n                sock = socket(af, socktype, proto)\n                if timeout is not _GLOBAL_DEFAULT_TIMEOUT:\n                    sock.settimeout(timeout)\n                if source_address:\n                    sock.bind(source_address)\n>               sock.connect(sa)\nE               ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it\n\nC:\\Users\\nitin.gawali\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\socket.py:850: ConnectionRefusedError"
+  },
+  {
+    "test_case_id": "TC-010",
+    "title": "Failed attempt counter resets after success",
+    "status": "failed",
+    "duration_ms": 0.0,
+    "requirement_id": "APP-REQ-101",
+    "error_message": "AttributeError: 'Account' object has no attribute 'failed_atempts'. Did you mean: 'failed_attempts'?",
+    "logs": "service = LoginService(accounts={'alice@example.com': Account(email='alice@example.com', password='CorrectHorse9', failed_attemp...d_until=0.0)}, clock=<function service.<locals>.<lambda> at 0x00000241470FA7A0>, smtp_host='localhost', smtp_port=2525)\n\n    def test_tc010_failed_attempt_counter_resets_after_success(service):\n        \"\"\"A successful login resets the failed-attempt counter.\"\"\"\n        service.login(EMAIL, \"WrongPassword1\")\n        service.login(EMAIL, PASSWORD)\n        account = service.accounts[EMAIL]\n        # BUG IN TEST SCRIPT: attribute name is misspelled (failed_atempts).\n>       assert account.failed_atempts == 0, f\"expected 0 failed attempts but got {account.failed_atempts}\"  # type: ignore[attr-defined]\n               ^^^^^^^^^^^^^^^^^^^^^^\nE       AttributeError: 'Account' object has no attribute 'failed_atempts'. Did you mean: 'failed_attempts'?\n\nsample_sut\\tests\\test_login_service.py:98: AttributeError"
+  },
+  {
+    "test_case_id": "TC-011",
+    "title": "Lock expires after 15 minutes",
+    "status": "skipped",
+    "duration_ms": 0.0,
+    "requirement_id": "APP-REQ-101",
+    "error_message": "lock expiry needs a controllable clock in the UI test environment"
+  }
+]

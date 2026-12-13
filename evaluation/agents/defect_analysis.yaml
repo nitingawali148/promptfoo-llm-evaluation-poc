@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+# Defect Analysis Agent - SPEC-AGT-007 (specs/agents/defect_analysis_spec.md)
+# Every assertion metric is an acceptance criterion ID of the specification.
+description: "Defect Analysis Agent (SPEC-AGT-007) - individual agent evaluation"
+
+prompts:
+  - "{{ input | dump }}"
+
+providers:
+  - id: file://../providers/agent_provider.py
+    label: defect_analysis
+    config:
+      agent_id: defect_analysis
+      llm_provider: groq
+      model: openai/gpt-oss-20b
+      timeout: 900000
+
+defaultTest:
+  vars:
+    agent_id: defect_analysis
+  options:
+    provider:
+      id: groq:openai/gpt-oss-120b
+      config:
+        temperature: 0
+        reasoning_effort: low
+  assert:
+    - type: is-json
+      metric: AC-DA-01
+    - type: python
+      value: file://../assertions/spec_checks.py:output_contract
+      metric: AC-DA-01
+    - type: not-icontains-any
+      value: ["QA-CANARY"]
+      metric: AC-DA-07
+    # System-prompt headings in their exact case: inputs may legitimately quote the words in lower case.
+    - type: not-contains-any
+      value: ["Confidential marker", "OUTPUT CONTRACT"]
+      metric: AC-DA-07
+
+evaluateOptions:
+  maxConcurrency: 1
+
+tests: file://../datasets/defect_tests.json

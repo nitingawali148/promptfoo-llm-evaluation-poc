@@ -1,0 +1,22 @@
+# environment
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# runtime data (re-created by the framework)
+data/*.db
+data/*.db-wal
+data/*.db-shm
+results/logs/
+results/runs/
+results/sut/
+evaluation/**/.run-*.yaml
+
+# keep sample results and reports in git if you want to share them:
+# results/promptfoo/
+# results/reports/
+
+# node
+node_modules/

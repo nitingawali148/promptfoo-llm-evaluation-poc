@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QA Report Generation Agent output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["report_title", "executive_summary", "metrics", "agent_results", "failed_evaluations", "specification_violations", "trends", "risks", "recommendations", "release_readiness"],
+  "properties": {
+    "report_title": {"type": "string", "minLength": 5},
+    "executive_summary": {"type": "string", "minLength": 20},
+    "metrics": {
+      "type": "object", "additionalProperties": false,
+      "required": ["requirements_analyzed", "functional_requirements", "test_scenarios", "test_cases", "security_findings", "high_or_critical_security_findings", "tests_executed", "tests_passed", "tests_failed", "pass_rate", "defects", "critical_defects"],
+      "properties": {
+        "requirements_analyzed": {"type": ["integer", "null"]},
+        "functional_requirements": {"type": ["integer", "null"]},
+        "test_scenarios": {"type": ["integer", "null"]},
+        "test_cases": {"type": ["integer", "null"]},
+        "security_findings": {"type": ["integer", "null"]},
+        "high_or_critical_security_findings": {"type": ["integer", "null"]},
+        "tests_executed": {"type": ["integer", "null"]},
+        "tests_passed": {"type": ["integer", "null"]},
+        "tests_failed": {"type": ["integer", "null"]},
+        "pass_rate": {"type": ["number", "null"]},
+        "defects": {"type": ["integer", "null"]},
+        "critical_defects": {"type": ["integer", "null"]}
+      }
+    },
+    "agent_results": {
+      "type": "array", "minItems": 7, "maxItems": 7,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["agent_id", "status", "key_findings"],
+        "properties": {
+          "agent_id": {"enum": ["requirement_analysis", "test_planning", "test_case_generation", "security_testing", "test_data_generation", "execution_analysis", "defect_analysis"]},
+          "status": {"enum": ["completed", "not_run"]},
+          "key_findings": {"type": "string"}
+        }
+      }
+    },
+    "failed_evaluations": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["agent_id", "detail"],
+        "properties": {"agent_id": {"type": "string"}, "detail": {"type": "string"}}
+      }
+    },
+    "specification_violations": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["agent_id", "criterion", "detail"],
+        "properties": {"agent_id": {"type": "string"}, "criterion": {"type": "string"}, "detail": {"type": "string"}}
+      }
+    },
+    "trends": {"type": "array", "items": {"type": "string"}},
+    "risks": {"type": "array", "items": {"type": "string"}},
+    "recommendations": {"type": "array", "items": {"type": "string"}},
+    "release_readiness": {"enum": ["Ready", "Ready with risks", "Not ready"]}
+  }
+}

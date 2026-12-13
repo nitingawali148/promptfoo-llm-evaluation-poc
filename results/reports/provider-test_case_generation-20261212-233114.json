@@ -1,0 +1,108 @@
+{
+  "report_type": "provider",
+  "title": "LLM provider comparison report",
+  "subtitle": "Real Promptfoo results per provider:model - Test Case Generation Agent",
+  "generated_at": "2026-12-12T23:31:13+05:30",
+  "summary": {
+    "Providers / models compared": 1,
+    "Agents covered": 1,
+    "Test results": 4,
+    "Not configured": "Google Gemini (GOOGLE_API_KEY or GEMINI_API_KEY not set), NVIDIA NIM (NVIDIA_API_KEY not set)"
+  },
+  "sections": [
+    {
+      "title": "Overall by provider / model",
+      "rows": [
+        {
+          "Provider / model": "groq:openai/gpt-oss-20b",
+          "Agents": 1,
+          "Tests": 4,
+          "Pass rate": "25.0%",
+          "Mean score": "92.5%",
+          "Mean response time": "4.6s",
+          "Mean tokens / test": 1230,
+          "Errors": 0
+        }
+      ]
+    },
+    {
+      "title": "Pass rate by agent",
+      "rows": [
+        {
+          "Agent": "Test Case Generation Agent",
+          "Provider / model": "groq:openai/gpt-oss-20b",
+          "Tests": 4,
+          "Pass rate": "25.0%",
+          "Mean score": "92.5%",
+          "Mean compliance": "90.3%",
+          "Mean response time": "4.6s",
+          "Mean tokens": 1230,
+          "Runs": 1
+        }
+      ]
+    },
+    {
+      "title": "Response time by agent"
+    }
+  ],
+  "data": {
+    "per_agent": [
+      {
+        "agent_id": "test_case_generation",
+        "provider_label": "groq:openai/gpt-oss-20b",
+        "tests": 4,
+        "passed": 1,
+        "errors": 0,
+        "avg_score": 0.925,
+        "avg_compliance": 0.9028,
+        "avg_latency_ms": 4603.75,
+        "avg_tokens": 1230.5,
+        "runs": 1,
+        "pass_rate": 0.25
+      }
+    ],
+    "overall": [
+      {
+        "Provider / model": "groq:openai/gpt-oss-20b",
+        "Agents": 1,
+        "Tests": 4,
+        "Pass rate": "25.0%",
+        "Mean score": "92.5%",
+        "Mean response time": "4.6s",
+        "Mean tokens / test": 1230,
+        "Errors": 0
+      }
+    ],
+    "unavailable_providers": [
+      {
+        "provider": "gemini",
+        "name": "Google Gemini",
+        "available": false,
+        "env_vars": [
+          "GOOGLE_API_KEY",
+          "GEMINI_API_KEY"
+        ],
+        "default_model": "gemini-2.5-flash",
+        "models": [
+          "gemini-2.5-flash",
+          "gemini-2.5-pro",
+          "gemini-2.5-flash-lite"
+        ]
+      },
+      {
+        "provider": "nvidia",
+        "name": "NVIDIA NIM",
+        "available": false,
+        "env_vars": [
+          "NVIDIA_API_KEY"
+        ],
+        "default_model": "meta/llama-3.3-70b-instruct",
+        "models": [
+          "meta/llama-3.3-70b-instruct",
+          "openai/gpt-oss-120b",
+          "nvidia/llama-3.3-nemotron-super-49b-v1"
+        ]
+      }
+    ]
+  }
+}

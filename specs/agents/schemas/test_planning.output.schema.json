@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Test Planning Agent output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["requirement_ids", "test_strategy", "test_scope", "test_types", "test_scenarios", "prioritization_rationale", "risks", "entry_criteria", "exit_criteria"],
+  "properties": {
+    "requirement_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "test_strategy": {"type": "string", "minLength": 20},
+    "test_scope": {
+      "type": "object", "additionalProperties": false, "required": ["in_scope", "out_of_scope"],
+      "properties": {
+        "in_scope": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "out_of_scope": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "test_types": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["type", "rationale"],
+        "properties": {
+          "type": {"enum": ["functional", "integration", "api", "ui", "security", "performance", "usability", "accessibility", "compatibility", "regression", "data_validation"]},
+          "rationale": {"type": "string"}
+        }
+      }
+    },
+    "test_scenarios": {
+      "type": "array", "minItems": 1, "maxItems": 12,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "title", "requirement_refs", "test_type", "priority"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^TS-\\d{2,3}$"},
+          "title": {"type": "string", "minLength": 5},
+          "requirement_refs": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "test_type": {"type": "string"},
+          "priority": {"enum": ["High", "Medium", "Low"]}
+        }
+      }
+    },
+    "prioritization_rationale": {"type": "string"},
+    "risks": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "description", "likelihood", "impact", "mitigation"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^RISK-\\d{2,3}$"},
+          "description": {"type": "string"},
+          "likelihood": {"enum": ["High", "Medium", "Low"]},
+          "impact": {"enum": ["High", "Medium", "Low"]},
+          "mitigation": {"type": "string", "minLength": 5}
+        }
+      }
+    },
+    "entry_criteria": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "exit_criteria": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+  }
+}

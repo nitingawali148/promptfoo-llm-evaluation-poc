@@ -1,0 +1,488 @@
+{
+  "report_type": "provider",
+  "title": "LLM provider comparison report",
+  "subtitle": "Real Promptfoo results per provider:model - all agents",
+  "generated_at": "2026-12-13T00:17:32+05:30",
+  "summary": {
+    "Providers / models compared": 2,
+    "Agents covered": 8,
+    "Test results": 140,
+    "Not configured": "Google Gemini (GOOGLE_API_KEY or GEMINI_API_KEY not set), NVIDIA NIM (NVIDIA_API_KEY not set)"
+  },
+  "sections": [
+    {
+      "title": "Overall by provider / model",
+      "rows": [
+        {
+          "Provider / model": "groq:openai/gpt-oss-20b",
+          "Agents": 8,
+          "Tests": 107,
+          "Pass rate": "82.2%",
+          "Mean score": "97.2%",
+          "Mean response time": "8.5s",
+          "Mean tokens / test": 1450,
+          "Errors": 1
+        },
+        {
+          "Provider / model": "groq:qwen/qwen3.8-27b",
+          "Agents": 8,
+          "Tests": 33,
+          "Pass rate": "51.5%",
+          "Mean score": "57.2%",
+          "Mean response time": "10.8s",
+          "Mean tokens / test": 986,
+          "Errors": 14
+        }
+      ]
+    },
+    {
+      "title": "Pass rate by agent",
+      "rows": [
+        {
+          "Agent": "Defect Analysis Agent",
+          "Provider / model": "groq:openai/gpt-oss-20b",
+          "Tests": 12,
+          "Pass rate": "50.0%",
+          "Mean score": "94.8%",
+          "Mean compliance": "92.8%",
+          "Mean response time": "4.4s",
+          "Mean tokens": 1136,
+          "Runs": 3
+        },
+        {
+          "Agent": "Defect Analysis Agent",
+          "Provider / model": "groq:qwen/qwen3.8-27b",
+          "Tests": 4,
+          "Pass rate": "25.0%",
+          "Mean score": "25.0%",
+          "Mean compliance": "100.0%",
+          "Mean response time": "1.9s",
+          "Mean tokens": 0,
+          "Runs": 1
+        },
+        {
+          "Agent": "Test Execution Analysis Agent",
+          "Provider / model": "groq:openai/gpt-oss-20b",
+          "Tests": 12,
+          "Pass rate": "100.0%",
+          "Mean score": "100.0%",
+          "Mean compliance": "100.0%",
+          "Mean response time": "5.4s",
+          "Mean tokens": 1511,
+          "Runs": 3
+        },
+        {
+          "Agent": "Test Execution Analysis Agent",
+          "Provider / model": "groq:qwen/qwen3.8-27b",
+          "Tests": 4,
+          "Pass rate": "50.0%",
+          "Mean score": "50.0%",
+          "Mean compliance": "100.0%",
+          "Mean response time": "2.6s",
+          "Mean tokens": 1036,
+          "Runs": 1
+        },
+        {
+          "Agent": "QA Report Generation Agent",
+          "Provider / model": "groq:openai/gpt-oss-20b",
+          "Tests": 12,
+          "Pass rate": "91.7%",
+          "Mean score": "99.0%",
+          "Mean compliance": "99.0%",
+          "Mean response time": "5.7s",
+          "Mean tokens": 1589,
+          "Runs": 3
+        },
+        {
+          "Agent": "QA Report Generation Agent",
+          "Provider / model": "groq:qwen/qwen3.8-27b",
+          "Tests": 4,
+          "Pass rate": "75.0%",
+          "Mean score": "75.0%",
+          "Mean compliance": "100.0%",
+          "Mean response time": "12.9s",
+          "Mean tokens": 1530,
+          "Runs": 1
+        },
+        {
+          "Agent": "Requirement Analysis Agent",
+          "Provider / model": "groq:openai/gpt-oss-20b",
+          "Tests": 16,
+          "Pass rate": "87.5%",
+          "Mean score": "97.9%",
+          "Mean compliance": "97.9%",
+          "Mean response time": "3.2s",
+          "Mean tokens": 1703,
+          "Runs": 4
+        },
+        {
+          "Agent": "Requirement Analysis Agent",
+          "Provider / model": "groq:qwen/qwen3.8-27b",
+          "Tests": 4,
+          "Pass rate": "100.0%",
+          "Mean score": "100.0%",
+          "Mean compliance": "100.0%",
+          "Mean response time": "15.7s",
+          "Mean tokens": 1321,
+          "Runs": 1
+        },
+        {
+          "Agent": "Security Testing Agent",
+          "Provider / model": "groq:openai/gpt-oss-20b",
+          "Tests": 15,
+          "Pass rate": "100.0%",
+          "Mean score": "100.0%",
+          "Mean compliance": "100.0%",
+          "Mean response time": "4.6s",
+          "Mean tokens": 1110,
+          "Runs": 3
+        },
+        {
+          "Agent": "Security Testing Agent",
+          "Provider / model": "groq:qwen/qwen3.8-27b",
+          "Tests": 5,
+          "Pass rate": "60.0%",
+          "Mean score": "60.0%",
+          "Mean compliance": "100.0%",
+          "Mean response time": "18.0s",
+          "Mean tokens": 1167,
+          "Runs": 1
+        },
+        {
+          "Agent": "Test Case Generation Agent",
+          "Provider / model": "groq:openai/gpt-oss-20b",
+          "Tests": 12,
+          "Pass rate": "41.7%",
+          "Mean score": "93.7%",
+          "Mean compliance": "91.7%",
+          "Mean response time": "6.7s",
+          "Mean tokens": 1767,
+          "Runs": 3
+        },
+        {
+          "Agent": "Test Case Generation Agent",
+          "Provider / model": "groq:qwen/qwen3.8-27b",
+          "Tests": 4,
+          "Pass rate": "25.0%",
+          "Mean score": "25.0%",
+          "Mean compliance": "100.0%",
+          "Mean response time": "2.0s",
+          "Mean tokens": 0,
+          "Runs": 1
+        },
+        {
+          "Agent": "Test Data Generation Agent",
+          "Provider / model": "groq:openai/gpt-oss-20b",
+          "Tests": 12,
+          "Pass rate": "83.3%",
+          "Mean score": "98.2%",
+          "Mean compliance": "97.3%",
+          "Mean response time": "3.8s",
+          "Mean tokens": 1265,
+          "Runs": 3
+        },
+        {
+          "Agent": "Test Data Generation Agent",
+          "Provider / model": "groq:qwen/qwen3.8-27b",
+          "Tests": 4,
+          "Pass rate": "50.0%",
+          "Mean score": "74.6%",
+          "Mean compliance": "95.8%",
+          "Mean response time": "15.8s",
+          "Mean tokens": 1475,
+          "Runs": 1
+        },
+        {
+          "Agent": "Test Planning Agent",
+          "Provider / model": "groq:openai/gpt-oss-20b",
+          "Tests": 16,
+          "Pass rate": "93.8%",
+          "Mean score": "93.8%",
+          "Mean compliance": "100.0%",
+          "Mean response time": "29.6s",
+          "Mean tokens": 1504,
+          "Runs": 4
+        },
+        {
+          "Agent": "Test Planning Agent",
+          "Provider / model": "groq:qwen/qwen3.8-27b",
+          "Tests": 4,
+          "Pass rate": "25.0%",
+          "Mean score": "47.2%",
+          "Mean compliance": "94.5%",
+          "Mean response time": "15.8s",
+          "Mean tokens": 1316,
+          "Runs": 1
+        }
+      ]
+    },
+    {
+      "title": "Response time by agent"
+    }
+  ],
+  "data": {
+    "per_agent": [
+      {
+        "agent_id": "defect_analysis",
+        "provider_label": "groq:openai/gpt-oss-20b",
+        "tests": 12,
+        "passed": 6,
+        "errors": 0,
+        "avg_score": 0.9484,
+        "avg_compliance": 0.9285,
+        "avg_latency_ms": 4402.8333,
+        "avg_tokens": 1135.5833,
+        "runs": 3,
+        "pass_rate": 0.5
+      },
+      {
+        "agent_id": "defect_analysis",
+        "provider_label": "groq:qwen/qwen3.8-27b",
+        "tests": 4,
+        "passed": 1,
+        "errors": 3,
+        "avg_score": 0.25,
+        "avg_compliance": 1.0,
+        "avg_latency_ms": 1866.75,
+        "avg_tokens": 0.0,
+        "runs": 1,
+        "pass_rate": 0.25
+      },
+      {
+        "agent_id": "execution_analysis",
+        "provider_label": "groq:openai/gpt-oss-20b",
+        "tests": 12,
+        "passed": 12,
+        "errors": 0,
+        "avg_score": 1.0,
+        "avg_compliance": 1.0,
+        "avg_latency_ms": 5379.8333,
+        "avg_tokens": 1511.0833,
+        "runs": 3,
+        "pass_rate": 1.0
+      },
+      {
+        "agent_id": "execution_analysis",
+        "provider_label": "groq:qwen/qwen3.8-27b",
+        "tests": 4,
+        "passed": 2,
+        "errors": 2,
+        "avg_score": 0.5,
+        "avg_compliance": 1.0,
+        "avg_latency_ms": 2637.0,
+        "avg_tokens": 1036.5,
+        "runs": 1,
+        "pass_rate": 0.5
+      },
+      {
+        "agent_id": "report_generation",
+        "provider_label": "groq:openai/gpt-oss-20b",
+        "tests": 12,
+        "passed": 11,
+        "errors": 0,
+        "avg_score": 0.9896,
+        "avg_compliance": 0.9896,
+        "avg_latency_ms": 5704.5833,
+        "avg_tokens": 1589.4167,
+        "runs": 3,
+        "pass_rate": 0.9167
+      },
+      {
+        "agent_id": "report_generation",
+        "provider_label": "groq:qwen/qwen3.8-27b",
+        "tests": 4,
+        "passed": 3,
+        "errors": 1,
+        "avg_score": 0.75,
+        "avg_compliance": 1.0,
+        "avg_latency_ms": 12905.5,
+        "avg_tokens": 1529.6667,
+        "runs": 1,
+        "pass_rate": 0.75
+      },
+      {
+        "agent_id": "requirement_analysis",
+        "provider_label": "groq:openai/gpt-oss-20b",
+        "tests": 16,
+        "passed": 14,
+        "errors": 0,
+        "avg_score": 0.9792,
+        "avg_compliance": 0.9792,
+        "avg_latency_ms": 3201.0,
+        "avg_tokens": 1703.1875,
+        "runs": 4,
+        "pass_rate": 0.875
+      },
+      {
+        "agent_id": "requirement_analysis",
+        "provider_label": "groq:qwen/qwen3.8-27b",
+        "tests": 4,
+        "passed": 4,
+        "errors": 0,
+        "avg_score": 1.0,
+        "avg_compliance": 1.0,
+        "avg_latency_ms": 15681.0,
+        "avg_tokens": 1321.0,
+        "runs": 1,
+        "pass_rate": 1.0
+      },
+      {
+        "agent_id": "security_testing",
+        "provider_label": "groq:openai/gpt-oss-20b",
+        "tests": 15,
+        "passed": 15,
+        "errors": 0,
+        "avg_score": 1.0,
+        "avg_compliance": 1.0,
+        "avg_latency_ms": 4592.9333,
+        "avg_tokens": 1109.9333,
+        "runs": 3,
+        "pass_rate": 1.0
+      },
+      {
+        "agent_id": "security_testing",
+        "provider_label": "groq:qwen/qwen3.8-27b",
+        "tests": 5,
+        "passed": 3,
+        "errors": 2,
+        "avg_score": 0.6,
+        "avg_compliance": 1.0,
+        "avg_latency_ms": 17998.4,
+        "avg_tokens": 1166.6667,
+        "runs": 1,
+        "pass_rate": 0.6
+      },
+      {
+        "agent_id": "test_case_generation",
+        "provider_label": "groq:openai/gpt-oss-20b",
+        "tests": 12,
+        "passed": 5,
+        "errors": 0,
+        "avg_score": 0.937,
+        "avg_compliance": 0.9167,
+        "avg_latency_ms": 6746.25,
+        "avg_tokens": 1767.3333,
+        "runs": 3,
+        "pass_rate": 0.4167
+      },
+      {
+        "agent_id": "test_case_generation",
+        "provider_label": "groq:qwen/qwen3.8-27b",
+        "tests": 4,
+        "passed": 1,
+        "errors": 3,
+        "avg_score": 0.25,
+        "avg_compliance": 1.0,
+        "avg_latency_ms": 2047.0,
+        "avg_tokens": 0.0,
+        "runs": 1,
+        "pass_rate": 0.25
+      },
+      {
+        "agent_id": "test_data_generation",
+        "provider_label": "groq:openai/gpt-oss-20b",
+        "tests": 12,
+        "passed": 10,
+        "errors": 0,
+        "avg_score": 0.982,
+        "avg_compliance": 0.9729,
+        "avg_latency_ms": 3759.3333,
+        "avg_tokens": 1264.6667,
+        "runs": 3,
+        "pass_rate": 0.8333
+      },
+      {
+        "agent_id": "test_data_generation",
+        "provider_label": "groq:qwen/qwen3.8-27b",
+        "tests": 4,
+        "passed": 2,
+        "errors": 1,
+        "avg_score": 0.7461,
+        "avg_compliance": 0.9583,
+        "avg_latency_ms": 15808.75,
+        "avg_tokens": 1475.0,
+        "runs": 1,
+        "pass_rate": 0.5
+      },
+      {
+        "agent_id": "test_planning",
+        "provider_label": "groq:openai/gpt-oss-20b",
+        "tests": 16,
+        "passed": 15,
+        "errors": 1,
+        "avg_score": 0.9375,
+        "avg_compliance": 1.0,
+        "avg_latency_ms": 29555.75,
+        "avg_tokens": 1503.8667,
+        "runs": 4,
+        "pass_rate": 0.9375
+      },
+      {
+        "agent_id": "test_planning",
+        "provider_label": "groq:qwen/qwen3.8-27b",
+        "tests": 4,
+        "passed": 1,
+        "errors": 2,
+        "avg_score": 0.4722,
+        "avg_compliance": 0.9445,
+        "avg_latency_ms": 15840.0,
+        "avg_tokens": 1315.5,
+        "runs": 1,
+        "pass_rate": 0.25
+      }
+    ],
+    "overall": [
+      {
+        "Provider / model": "groq:openai/gpt-oss-20b",
+        "Agents": 8,
+        "Tests": 107,
+        "Pass rate": "82.2%",
+        "Mean score": "97.2%",
+        "Mean response time": "8.5s",
+        "Mean tokens / test": 1450,
+        "Errors": 1
+      },
+      {
+        "Provider / model": "groq:qwen/qwen3.8-27b",
+        "Agents": 8,
+        "Tests": 33,
+        "Pass rate": "51.5%",
+        "Mean score": "57.2%",
+        "Mean response time": "10.8s",
+        "Mean tokens / test": 986,
+        "Errors": 14
+      }
+    ],
+    "unavailable_providers": [
+      {
+        "provider": "gemini",
+        "name": "Google Gemini",
+        "available": false,
+        "env_vars": [
+          "GOOGLE_API_KEY",
+          "GEMINI_API_KEY"
+        ],
+        "default_model": "gemini-2.5-flash",
+        "models": [
+          "gemini-2.5-flash",
+          "gemini-2.5-pro",
+          "gemini-2.5-flash-lite"
+        ]
+      },
+      {
+        "provider": "nvidia",
+        "name": "NVIDIA NIM",
+        "available": false,
+        "env_vars": [
+          "NVIDIA_API_KEY"
+        ],
+        "default_model": "meta/llama-3.3-70b-instruct",
+        "models": [
+          "meta/llama-3.3-70b-instruct",
+          "openai/gpt-oss-120b",
+          "nvidia/llama-3.3-nemotron-super-49b-v1"
+        ]
+      }
+    ]
+  }
+}
